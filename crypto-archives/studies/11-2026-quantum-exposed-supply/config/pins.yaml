@@ -1,0 +1,6 @@
+# Data versions this study uses. Equity reference files do not apply.
+reference:
+  bigquery_dataset: bigquery-public-data.crypto_bitcoin
+  bigquery_project: rapid-spider-516206-e3
+study_asof: null   # set to the freshness MAX(block_timestamp) once pulled
+tag: null
