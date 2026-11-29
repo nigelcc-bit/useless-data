@@ -1,0 +1,25 @@
+{
+  "checked_utc": "2026-11-29",
+  "blocks": {
+    "max_block_timestamp": "2026-11-29 07:36:39+00:00",
+    "max_height": 978040,
+    "n_rows": 978041
+  },
+  "transactions": {
+    "max_block_timestamp": "2026-11-29 07:36:39+00:00",
+    "n_rows": 1488670975
+  },
+  "inputs": {
+    "max_block_timestamp": "2026-11-29 07:36:39+00:00",
+    "n_rows": 3582022818,
+    "source": "sum of n_inputs in 04_spent_by_type_monthly full run"
+  },
+  "outputs": {
+    "max_block_timestamp": "2026-11-29 07:36:39+00:00",
+    "n_rows": 4037959620,
+    "source": "sum of n_outputs in 03_created_by_type_monthly full run; excludes 3 unspendable coinbase rows"
+  },
+  "latest_complete_month_end": "2026-10-31",
+  "stale": false,
+  "rule": "STOP if latest block more than 2 days old"
+}
