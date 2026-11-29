@@ -1,0 +1,37 @@
+date,event,category,source_url,notes
+2019-05-23,Gidney & Ekera: RSA-2048 in 8 hours with 20M noisy qubits (arXiv 1905.09749),research estimate,https://arxiv.org/abs/1905.09749,
+2019-10-23,Google Sycamore quantum supremacy paper in Nature,hardware milestone,https://research.google/blog/quantum-supremacy-using-a-programmable-superconducting-processor/,IBM disputed
+2019-12-22,Deloitte: about 4M BTC (about 25%) vulnerable,research estimate,https://dailyhodl.com/2019/12/22/deloitte-warns-4000000-bitcoin-worth-28-6-billion-vulnerable-to-quantum-attack,Press date
+2021-11-14,Taproot activates at block 709632 (P2TR reveals key),BIP or governance,https://www.theblock.co/linked/124276/bitcoin-taproot-activated,
+2024-06-09,P2QRH BIP proposed on bitcoindev list (later BIP-360),BIP or governance,https://groups.google.com/g/bitcoindev/c/Aee8xKuIC2s,
+2024-08-13,NIST publishes FIPS 203/204/205,BIP or governance,https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards,
+2024-12-09,Google Willow 105-qubit chip; below-threshold error correction,hardware milestone,https://blog.google/technology/research/google-willow-quantum-chip/,
+2024-12-18,BIP-360 number assigned,BIP or governance,https://raw.githubusercontent.com/bitcoin/bips/master/bip-0360.mediawiki,Date from BIP file; timing uncertain
+2025-02-19,Microsoft Majorana 1 topological qubit chip,hardware milestone,https://azure.microsoft.com/en-us/blog/quantum/2025/02/19/microsoft-unveils-majorana-1-the-worlds-first-quantum-processor-powered-by-topological-qubits/,Claims disputed
+2025-02-19,BIP-360 major draft update posted,BIP or governance,https://groups.google.com/g/bitcoindev/c/oQKezDOc4us,Same day as Majorana 1
+2025-03-16,Lopp: Against Allowing Quantum Recovery of Bitcoin,BIP or governance,https://groups.google.com/g/bitcoindev/c/uUK6py0Yjq0,
+2025-05-09,BlackRock IBIT filing broadens quantum risk factor,major media,https://thequantuminsider.com/2025/05/13/blockrock-updates-bitcoin-etf-with-broadened-warning-about-quantum-computing/,Filing date from press; EDGAR not seen
+2025-05-21,Gidney: RSA-2048 with under 1M noisy qubits (arXiv 2505.15917),research estimate,https://arxiv.org/abs/2505.15917,
+2025-05,Chaincode Labs report: 20-50% potentially exposed,research estimate,https://chaincode.com/bitcoin-post-quantum.pdf,Day unverified
+2025-06-10,IBM Starling roadmap (200 logical qubits by 2029),hardware milestone,"https://newsroom.ibm.com/2025-06-10-IBM-Sets-the-Course-to-Build-Worlds-First-Large-Scale,-Fault-Tolerant-Quantum-Computer-at-New-IBM-Quantum-Data-Center",
+2025-07-12,Lopp: Post Quantum Migration Proposal (later BIP-361),BIP or governance,https://groups.google.com/g/bitcoindev/c/uEaf4bj07rE,
+2025-07-17,Presidio Quantum Bitcoin Summit: 6.51M BTC vulnerable,research estimate,https://presidiobitcoin.substack.com/p/insights-from-the-quantum-bitcoin,
+2025-10-22,Google Quantum Echoes verifiable advantage on Willow,hardware milestone,https://blog.google/innovation-and-ai/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/,
+2025-10-31,HRF report: 6.51M BTC vulnerable within 5 years,research estimate,https://hrf.org/latest/the-quantum-threat-to-bitcoin.,
+2025-11-05,Quantinuum Helios 98-qubit system,hardware milestone,https://www.hpcwire.com/2025/11/05/quantinuum-introduces-helios-quantum-system-as-roadmap-advances-toward-apollo/,
+2025-12-19,Major BIP-360 update (P2TSH/P2MR rename),BIP or governance,https://delvingbitcoin.org/t/major-bip-360-update/2170,
+2026-02-06,CoinShares: only about 10200 BTC pose real market risk,research estimate,https://www.theblock.co/post/388969/coinshares-says-only-10200-btc-face-real-quantum-risk-pushing-back-on-overblown-estimates,Date +/-2 days
+2026-02-11,BIP-360 merged as Draft; BIP-361 assigned,BIP or governance,https://www.spark.money/glossary/bip-360,Single secondary source
+2026-03-11,ARK/Unchained: 34.6% (6.9M BTC) potentially vulnerable,research estimate,https://cointelegraph.com/news/ark-bitcoin-quantum-risk-supply-bip-360,
+2026-03-31,Google Quantum AI: ECDLP-256 with under 500k physical qubits; 2029 PQC target,research estimate,https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/,
+2026-04-14,BIP-361 legacy signature sunset published,BIP or governance,https://www.theblock.co/news/ecosystems/2026-04-15-bitcoin-researchers-propose-phased-sunset-of-legacy-signatures-to-address-quantum-risks-397556,Article dated 04-15
+2026-04-24,Project Eleven Q-Day Prize (15-bit ECC key broken),hardware milestone,https://www.coindesk.com/tech/2026/04/24/researcher-wins-1-bitcoin-bounty-for-largest-quantum-attack-on-underlying-tech,
+2026-04,Presidio Quantum Readiness v1: about 6.5M BTC,research estimate,https://presidiobtc.github.io/bitcoin-quantum/presidio-bitcoin-quantum-readiness-v1-apr-2026.pdf,Day unverified
+2026-05-06,Project Eleven: Q-Day possibly by 2030,research estimate,https://www.theblock.co/news/ecosystems/2026-05-06-project-eleven-warns-quantum-moment-all-at-once-q-day-early-2030-400274,
+2026-05-20,Glassnode: 6.04M BTC (30.2%) exposed,research estimate,https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/,
+2026-06,Coinbase advisory board: about 7M BTC exposed,research estimate,https://www.theblock.co/post/404685/coinbase-quantum-report-flags-exchange-cold-wallets-among-millions-of-bitcoin-exposed-by-address-reuse,Day unverified
+2026-06-12,arXiv 2606.14484 Quantum Horizon: 2.3M irreducible,research estimate,https://arxiv.org/abs/2606.14484,
+2026-08-24,US Treasury Quantum-Readiness Task Force,BIP or governance,https://thequantuminsider.com/2026/08/24/u-s-treasury-announces-the-quantum-readiness-task-force/,
+2026-09-23,EU ESAs risk report flags quantum threat to blockchains,major media,https://cointelegraph.com/news/eu-watchdogs-quantum-computers-crypto-locks,
+2026-10-08,Schultze-Kraft: 6.26M BTC (31.2%) exposed,research estimate,https://thedefiant.io/news/security/glassnode-co-founder-counts-6-26-million-btc-with-exposed-public-keys,
+2026-11-10,Glassnode: 7.12M BTC (35.4%) exposed,research estimate,https://cryptobriefing.com/glassnode-bitcoin-public-key-exposure-quantum/,Press only

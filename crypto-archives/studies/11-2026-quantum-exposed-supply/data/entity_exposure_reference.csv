@@ -1,0 +1,8 @@
+entity,share_exposed_pct,asof,source,url,verified,notes
+Coinbase,5,2026-05-20,Glassnode report,https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/,secondary,Approximate. Reference only
+Binance,85,2026-05-20,Glassnode report via Decrypt,https://decrypt.co/368721/nearly-500b-bitcoin-exposed-future-quantum-computing-attacks-glassnode,secondary,Approximate. Reference only
+Bitfinex,100,2026-05-20,Glassnode report via Decrypt,https://decrypt.co/368721/nearly-500b-bitcoin-exposed-future-quantum-computing-attacks-glassnode,secondary,Reference only
+All labelled exchanges,50,2026-05-20,Glassnode via Blockspace,https://blockspace.media/insight/bitcoin-quantum-risk-glassnode-2026/,secondary,"About 1.63M BTC (page) vs 1.66M (press)"
+Coinbase,10,2026-10-08,Schultze-Kraft thread via Coinfomania,https://coinfomania.com/glassnode-reveals-6-26-million-btc-exposed-to-quantum/,secondary,Later snapshot
+Binance,83,2026-10-08,Schultze-Kraft thread via Coinfomania,https://coinfomania.com/glassnode-reveals-6-26-million-btc-exposed-to-quantum/,secondary,Later snapshot
+Bitfinex,100,2026-10-08,Schultze-Kraft thread via Coinfomania,https://coinfomania.com/glassnode-reveals-6-26-million-btc-exposed-to-quantum/,secondary,Later snapshot
