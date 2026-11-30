@@ -148,3 +148,25 @@ Each primary leg has 672 weekly reports, with no duplicates and no nulls in
 `lev_money_positions_long` / `lev_money_positions_short`. Net = long - short. The missing-data
 fallback for CFTC 2018-2021 is therefore not needed: F1 covers all 12 episodes, and H2 can run over
 the full 2018-01 to 2026-09 window. The latest report is 2026-11-17 (as of the pull).
+
+**A2 (30 Nov 2026, data mapping only; no flow, sentiment or positioning statistic computed).**
+The pack `positioning_retail_sentiment_pack.zip` (30 Nov 2026 pull) was received and unzipped into
+`data/raw/`. Only the CSVs are committed, keeping the pack's subfolders; its README is
+`data/raw/README_datapack.md`. The two `.xls` / `.xlsx` files were not committed. What was seen before
+writing A2: the README, headers, first rows, ticker lists and date ranges. No hypotheses,
+thresholds, lags or episodes change.
+
+| Measure | File (under `data/raw/`) | Columns / mapping |
+|---|---|---|
+| R1, R2 (primary) | `4_leveraged_etf_shares/proshares_geared_daily_shares_flows_2018_now.csv` (ProShares official, 2018-01-02 to 2026-11-27) | `shares_out` by `ticker`. R1 = TQQQ, QLD, UPRO, SSO; R2 = SQQQ, QID, SPXU, SDS. AUM weights (robustness) = `aum` on the high date. All 8 funds cover all 12 episodes. |
+| R1/R2 SOX variant (episodes 10-12 only) | `4_leveraged_etf_shares/reconstructed_shares_outstanding_from_flows_2025_now.csv` | `SOXL_shares_out_reconstructed` added to R1, `SOXS_shares_out_reconstructed` to R2. These are rebuilt from etf.com flows, anchored on Direxion 27 Nov holdings; the pack reports a max 0.45% error on a TQQQ test. |
+| F1 | `cftc_tff_futures_es_nq_2014_now.csv` (A1 pull) | net = `lev_money_positions_long` - `lev_money_positions_short`, codes 13874A + 209742. The pack's `1_hedge_fund_positioning/cftc_tff_equity_index_futures_weekly_2022_now.csv` is a cross-check only: identical on all 510 overlapping rows. |
+| S1 | `5_aaii/aaii_sentiment_weekly_1987_now.csv` | `bull_bear_spread` (fractions). `date` is the report date (1,703 Thursdays, 321 Fridays, 27 Wednesdays). Survey Wednesday = last Wednesday on or before `date`. The last row (2026-11-26) was appended by the pack from the AAII results page. |
+| NDX weekly return for S1 | `yahoo_ndx_daily_1985_now.csv` (new Yahoo pull, A2) | Close on the last session on or before the survey Wednesday, over the same 7 days earlier. Identical to `yahoo_ndx_daily.csv` on the overlap. |
+| H2 weekly alignment | — | CFTC report date (Tuesday) and AAII survey Wednesday are each mapped to the Friday of their week. dF1 = weekly change in net (NQ + ES) / trailing 156-week sd of the net level. dS1 = weekly change in the S1 residual. Window: weeks ending 2018-01-05 to 2026-09-25. |
+| H3 Nasdaq funds | ProShares file; `yahoo_ndx_daily.csv`; `yahoo_qqq_daily.csv` | TQQQ (3), QLD (2), QID (-2), SQQQ (-3). AUM(t-1) = `aum`; r(t) = NDX close-to-close. **No -1x Nasdaq fund (PSQ) is in the pack, so -1x is absent.** Denominator = QQQ close x volume. |
+| H3 S&P funds (dollars only) | ProShares file; `yahoo_gspc_daily.csv` (new Yahoo pull, A2) | UPRO (3), SSO (2), SDS (-2), SPXU (-3); r = S&P 500 close-to-close. SH (-1x) is not in the pack. |
+| H3 semis funds (proxy; 2025 on) | reconstructed shares file; `4_leveraged_etf_shares/yahoo_daily_close_split_adjusted.csv`; `yahoo_smh_daily.csv`, `yahoo_soxx_daily.csv` | SOXL (3), SOXS (-3). AUM(t-1) = reconstructed shares(t-1) x split-adjusted Yahoo close(t-1), with the close as a NAV proxy. r = `^SOX`. Denominator = SMH + SOXX close x volume. |
+| Fixture | `proshares_TQQQ_historical_nav_2010_now_upload.csv` (separate upload, ProShares historical NAV file) | Equal to the pack's TQQQ `shares_out` and `nav` on all 2,239 overlapping days; used as a test. |
+| 2026 descriptive and charts only | `2_retail_flow/retail_proxy_weekly_2025_now.csv` (`net_bullish_lev_flow_usd_m`), `1_hedge_fund_positioning/hf_positioning_quoted_figures_sep_nov_2026.csv`, `2_retail_flow/retail_flow_quoted_figures_sep_nov_2026.csv` | Timeline context only, never spliced into a series. |
+| Not used | Google Trends files, `proshares_bull_bear_indicator_daily_2010_now.csv`, `etfcom_daily_net_flows_usd_m_2025_now.csv`, and the ProShares USD, SSG, ROM, REW, ANTU, ANTY rows | Not named in the pre-registration. Using them would be a change of measure, not a mapping. |
