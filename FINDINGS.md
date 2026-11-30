@@ -1,6 +1,6 @@
 # Findings: useless-data
 
-Last updated: 2026-11-28
+Last updated: 2026-11-30
 
 Nothing here is a trading recommendation.
 
@@ -784,5 +784,55 @@ Status: complete | Run: 2026-11-28 | Source: studies/11-2026-growth-value-derati
   valid_until: 2027-01-08
   owner: fx-115
   links_to: [ud-growth-value-derating-inflated-estimates]
+  people: []
+```
+
+## studies/11-2026-retail-vs-funds-ai-selloff
+
+Status: complete | Run: 2026-11-30 | Source: studies/11-2026-retail-vs-funds-ai-selloff/RESULTS.md
+
+```yaml
+- id: ud-retail-vs-funds-ai-selloff-retail-absorbs
+  study: studies/11-2026-retail-vs-funds-ai-selloff
+  type: quant
+  region: US
+  topic: equities
+  hypothesis: In Nasdaq selloffs since 2018, retail investors bought leveraged long ETFs and sold leveraged inverse ETFs.
+  verdict: weak
+  finding: Partly. Leveraged long ETF shares rose in 8 of 12 selloffs and inverse shares fell in 11 of 12, but only the 3x funds grew consistently.
+  key_stats:
+    - "leveraged long shares rose in 8 of 12 selloffs, short of the 70% bar"
+    - "inverse shares fell in 11 of 12"
+    - "TQQQ shares rose in 11 of 12"
+  confidence: 45
+  numbers:
+    - "R1 rose in **8 of 12** episodes (67%), R2 fell in **11 of 12** (92%)"
+    - "R1 up in >= 70%"
+    - "only through the 3x funds"
+    - "TQQQ shares rose in **11 of 12** selloffs"
+  source_file: studies/11-2026-retail-vs-funds-ai-selloff/RESULTS.md
+  run_date: 2026-11-30
+  valid_until: 2026-12-18
+  owner: fx-115
+  links_to: [ud-retail-vs-funds-ai-selloff-funds-lead]
+  people: []
+- id: ud-retail-vs-funds-ai-selloff-funds-lead
+  study: studies/11-2026-retail-vs-funds-ai-selloff
+  type: quant
+  region: US
+  topic: equities
+  hypothesis: Hedge-fund futures positioning changes come before changes in retail investor sentiment.
+  verdict: inconclusive
+  finding: Unclear. Fund positioning and investor sentiment moved together in the same week, so weekly data cannot show which moved first.
+  key_stats:
+    - "same-week correlation -0.34 over 445 weeks"
+  confidence: 45
+  numbers:
+    - "(corr **-0.34**, NW t **-6.83**, n = **445** weeks)"
+  source_file: studies/11-2026-retail-vs-funds-ai-selloff/RESULTS.md
+  run_date: 2026-11-30
+  valid_until: 2026-12-18
+  owner: fx-115
+  links_to: [ud-retail-vs-funds-ai-selloff-retail-absorbs]
   people: []
 ```
