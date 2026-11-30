@@ -814,7 +814,7 @@ Status: complete | Run: 2026-11-30 | Source: studies/11-2026-retail-vs-funds-ai-
   run_date: 2026-11-30
   valid_until: 2026-12-18
   owner: fx-115
-  links_to: [ud-retail-vs-funds-ai-selloff-funds-lead, ud-retail-vs-funds-ai-selloff-2026-episode]
+  links_to: [ud-retail-vs-funds-ai-selloff-funds-lead]
   people: []
 - id: ud-retail-vs-funds-ai-selloff-funds-lead
   study: studies/11-2026-retail-vs-funds-ai-selloff
@@ -829,53 +829,6 @@ Status: complete | Run: 2026-11-30 | Source: studies/11-2026-retail-vs-funds-ai-
   confidence: 45
   numbers:
     - "(corr **-0.34**, NW t **-6.83**, n = **445** weeks)"
-  source_file: studies/11-2026-retail-vs-funds-ai-selloff/RESULTS.md
-  run_date: 2026-11-30
-  valid_until: 2026-12-18
-  owner: fx-115
-  links_to: [ud-retail-vs-funds-ai-selloff-retail-absorbs]
-  people: []
-- id: ud-retail-vs-funds-ai-selloff-mechanical-flow
-  study: studies/11-2026-retail-vs-funds-ai-selloff
-  type: quant
-  region: US
-  topic: equities
-  hypothesis: Daily rebalancing by leveraged Nasdaq ETFs is a sizeable share of QQQ trading, especially on big-move days.
-  verdict: prior-only
-  finding: Descriptive only, no test. Forced rebalancing is typically 6.0% of QQQ dollar volume, rising to 16.0% on days the index moves 3% or more.
-  key_stats:
-    - "typical day 6.0% of QQQ dollar volume"
-    - "16.0% on days the index moves 3% or more"
-    - "a 5% drop would force 11.0 billion dollars of selling, down from 15.1 at the October high"
-  confidence: null
-  numbers:
-    - "Rebalancing flow median **6.0%** of QQQ dollar volume; **16.0%** on days NDX moves 3% or more"
-    - "**-5% day scenario**"
-    - "| 2026-10-06 | **-15.1** |"
-    - "| 2026-11-27 | **-11.0** |"
-  source_file: studies/11-2026-retail-vs-funds-ai-selloff/RESULTS.md
-  run_date: 2026-11-30
-  valid_until: 2026-12-18
-  owner: fx-115
-  links_to: []
-  people: []
-- id: ud-retail-vs-funds-ai-selloff-2026-episode
-  study: studies/11-2026-retail-vs-funds-ai-selloff
-  type: quant
-  region: US
-  topic: equities
-  hypothesis: In the October to November 2026 Nasdaq selloff, retail bought leveraged long ETFs while hedge funds sold.
-  verdict: prior-only
-  finding: Descriptive only. TQQQ shares rose from 483m to 610m after the top, but leveraged ETF flow was net bearish around the October high.
-  key_stats:
-    - "TQQQ shares 483m to 610m from 6 Oct to 27 Nov"
-    - "net bearish leveraged ETF flow of 6.0 billion dollars in the three weeks to 9 Oct"
-    - "net buying of 25.0 billion dollars from the high to the 20 Nov low"
-  confidence: null
-  numbers:
-    - "**483m → 610m** (6 Oct to 27 Nov)"
-    - "| Net bullish leveraged-ETF flow, three weeks to 9 Oct | **-6.0bn** (net bearish around the high) |"
-    - "| Net bullish leveraged-ETF flow, weeks ending 9 Oct to 20 Nov | **+25.0bn**"
   source_file: studies/11-2026-retail-vs-funds-ai-selloff/RESULTS.md
   run_date: 2026-11-30
   valid_until: 2026-12-18

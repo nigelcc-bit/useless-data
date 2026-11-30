@@ -210,11 +210,24 @@ BH results:
 - **Rival 3: CFTC leveraged funds are hedgers.** Their net futures position mixes hedges and basis trades. A rise during selloffs (10 of 12) fits short hedges being covered as cash books shrink, not a directional view.
 - **Rival 4: the weekly grid is too coarse.** If the lead is a few days, it shows up only at lag 0, which is what H2 found.
 
+### Post-results note (30 Nov 2026)
+
+Written after the results; it changes no verdict.
+
+- **R1 > 0 means net retail dollars came in.** ETF shares are created only when an authorised participant delivers cash or securities for them. A rise in shares outstanding therefore requires new money, and it is not a mechanical by-product of the price move.
+  - This corrects the wording of Rival 2 above. A fixed-exposure holder topping up still has to put new dollars in; there is no share creation "without any new view" in the sense of no new money.
+  - The open question is **motive**: constant-exposure top-ups (holders restoring a target dollar exposure after the fund's price fell) versus conviction dip-buying.
+  - A dollar-flow decomposition (change in shares x NAV, split into the top-up needed to restore the pre-selloff dollar exposure and the remainder) can separate the two. It is a follow-up, not run here.
+- **The 3x vs 2x split is the substantive H1 result.** TQQQ shares rose in **11 of 12** selloffs; the 2x funds QLD and SSO rose in only **2 of 12** each. The equal-weight R1 verdict (WEAK) averages two different behaviours.
+- **H2's lag-0 correlation is negative** (corr -0.34): weeks when leveraged funds' net futures position rose (shorts covered) were weeks when AAII sentiment fell relative to returns. That is **consistent with funds covering into retail pessimism**. A weekly grid cannot order the two within the week, though, so it does not show who moved first.
+
 ## 10. Next step and repo path
 
 - **Re-read:** mid-December 2026, as above (`valid_until` 2026-12-18 in FINDINGS).
 - **Daily lead-lag:** a daily test with ProShares shares against daily futures positioning proxies would address Rival 4. CFTC is weekly, so it would need another fund-side series.
 - **Rival 2:** a dollar-exposure decomposition of R1 (shares x NAV x leverage) would separate mechanical share creation from new money.
+- **Daily lead-lag test:** daily leveraged-ETF flows (ProShares daily shares outstanding; etf.com daily flows in the pack) against daily hedge-fund proxies. CFTC is weekly only, so the fund side would come from a daily proxy, to be named and pre-registered before running.
+- **Semis pair:** add ProShares USD (2x) and SSG (-2x) semis funds, which are in the pack (2018 on) but were not in this pre-registration. That gives a full-history semis version of R1/R2, instead of SOXL/SOXS from 2025 only.
 - **Path:** `studies/11-2026-retail-vs-funds-ai-selloff/`. Rerun with `python run_all.py`; run tests with `python -m pytest -q tests`.
 
 ## Deviations from pre-registration
