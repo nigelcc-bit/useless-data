@@ -5,7 +5,7 @@ method, results, limitations, and reproduce commands.
 
 Slug: `{{STUDY_SLUG}}`
 
-**Status:** draft — pre-register before computing.
+**Status:** draft. Fill in `PREREG.md`, then run `python scripts/prereg.py lock <dir>` and commit the lock on its own, before computing anything.
 
 ## Final step
 
