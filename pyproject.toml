@@ -17,7 +17,13 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "linearmodels>=6.0", "arch>=7.0"]
+prereg = ["cipherlab @ git+https://github.com/nigelcc-bit/cipher-lab@v0.1.0"]
+dev = [
+    "pytest>=8.0",
+    "linearmodels>=6.0",
+    "arch>=7.0",
+    "cipherlab @ git+https://github.com/nigelcc-bit/cipher-lab@v0.1.0",
+]
 
 [project.scripts]
 ai-selloff-monitor = "src.monitor.leadership:main"
