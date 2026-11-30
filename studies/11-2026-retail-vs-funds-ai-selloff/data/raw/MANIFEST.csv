@@ -1,0 +1,5 @@
+file,source_url,pulled_utc,rows,first,last,sha256
+yahoo_ndx_daily.csv,https://query2.finance.yahoo.com/v8/finance/chart/%5ENDX?period1=1496275200&period2=1796098473&interval=1d&events=history%7Csplit,2026-11-30T04:14:33+00:00,2387,2017-06-01,2026-11-27,9b8f5d0144d9ae8928df4dba7982333f3ed4648716fa60029894ab89882d4dab
+yahoo_qqq_daily.csv,https://query2.finance.yahoo.com/v8/finance/chart/QQQ?period1=1496275200&period2=1796098475&interval=1d&events=history%7Csplit,2026-11-30T04:14:36+00:00,2387,2017-06-01,2026-11-27,92bba5c6c2bfb61a1ccb75d0b9fdca0c67f28615e78672a247939ad7fa006e60
+yahoo_smh_daily.csv,https://query2.finance.yahoo.com/v8/finance/chart/SMH?period1=1496275200&period2=1796098478&interval=1d&events=history%7Csplit,2026-11-30T04:14:38+00:00,2387,2017-06-01,2026-11-27,a2755d78e7758ed13ff529681a95963b7aba3635dda5d10aaed0ccf6e1422218
+yahoo_soxx_daily.csv,https://query2.finance.yahoo.com/v8/finance/chart/SOXX?period1=1496275200&period2=1796098480&interval=1d&events=history%7Csplit,2026-11-30T04:14:41+00:00,2387,2017-06-01,2026-11-27,5d27bde0e8024c1ea0da4c30ad312d6b4e7321d61b75b30f0f343b10a594982c
