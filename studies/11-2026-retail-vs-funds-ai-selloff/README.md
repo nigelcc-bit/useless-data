@@ -2,16 +2,33 @@
 
 Study 6: in AI-led Nasdaq selloffs, do funds lead and retail absorb, or does retail fear lead and funds amplify?
 
-**Status:** pre-registered (`PREREG.md`, 30 Nov 2026). Waiting on the data pack
-(`positioning_retail_sentiment_pack.zip`) and on CFTC 2018-2021 access. No flow, sentiment or
-positioning statistic has been computed.
+Pre-registered in [`PREREG.md`](PREREG.md) (30 Nov 2026, commit 0304cf9; data-mapping amendments A1 and A2). Full results: [`RESULTS.md`](RESULTS.md). Nothing here is a trading recommendation.
 
-Nothing here is a trading recommendation.
+## Answer
 
-## Done so far
+**H1 WEAK, H2 INCONCLUSIVE, H3 descriptive.**
 
-- `src/fetch_yahoo.py`: NDX, QQQ, SMH, SOXX daily OHLCV, 2017-06-01 to 2026-11-27 (`data/raw/MANIFEST.csv`).
-- `src/episodes.py`: the 12 pre-registered NDX episodes (`outputs/episodes.csv`, listed in PREREG).
+- **Retail leaned in, mostly through 3x funds.** In 12 Nasdaq-100 selloffs of 10% or more since 2018, leveraged long ETF shares (equal-weight R1) rose in 8 of 12, below the pre-set 70% bar. Inverse shares fell in 11 of 12.
+  - TQQQ alone rose in 11 of 12.
+  - The 2x funds QLD and SSO mostly shrank.
+- **No lead-lag found.** Hedge-fund futures positioning and AAII sentiment moved together within the same week (corr -0.34). The weekly data does not show either one moving first, so neither B ("funds first") nor A ("retail fear first") is shown.
+- **Mechanical flow is material.** Leveraged-ETF rebalancing is typically 6.0% of QQQ dollar volume, and 16.0% on days the Nasdaq-100 moves 3% or more. On 27 Nov positions, a -5% day would force about $11.0bn of Nasdaq-fund selling, down from $15.1bn at the 6 Oct high.
+- **Oct-Nov 2026 (descriptive only; seen before registration):**
+  - TQQQ shares rose from 483m to 610m.
+  - Leveraged-ETF flow was net bearish (-6.0bn) in the three weeks around the 6 Oct high.
+  - Dip-buying (+25.0bn) started in the week hedge-fund selling was first reported.
+
+Re-read due mid-December 2026, when JPM's November Retail Radar and Robinhood's November metrics are out.
+
+## Reproduce
+
+```bash
+cd studies/11-2026-retail-vs-funds-ai-selloff
+python run_all.py            # seed 7; writes outputs/ (tables, trials.csv, results.json, 6 charts)
+python -m pytest -q tests    # fixture gates: episodes, TQQQ file, CFTC splice, formula and lag checks
+```
+
+Data: `data/raw/` (pack CSVs, README_datapack.md, Yahoo and CFTC pulls; `MANIFEST.csv`). Fetch scripts: `src/fetch_yahoo.py`, `src/fetch_yahoo_extra.py`, `src/fetch_cftc.py`.
 
 ## Final step
 

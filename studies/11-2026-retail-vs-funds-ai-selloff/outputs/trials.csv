@@ -1,0 +1,20 @@
+trial_id,hypothesis,test,variant,statistic,n,raw_p,family,result,timestamp,bh_p
+1,H1,R1>0 share and R2<0 share,"primary (equal-weight, 12 episodes)","R1 up 8/12, R2 down 11/12",12,0.19384765625,BH,WEAK,2026-11-30T05:23:42Z,0.4523111979166667
+2,H1,R1>0 share and R2<0 share,robustness (AUM-weighted),"R1 up 11/12, R2 down 11/12",12,0.003173828125,,HOLDS,2026-11-30T05:23:42Z,
+3,H1,R1>0 share and R2<0 share,"robustness (SOXL/SOXS added; episodes 10-12, prior only n<8)","R1 up 2/3, R2 down 2/3",3,0.5,,PRIOR ONLY (n<8),2026-11-30T05:23:42Z,
+4,H2,cross-correlation dF1(w) vs dS1(w+k),lag -6,"corr -0.026, NW t -0.58",439,0.5616812124012369,BH,,2026-11-30T05:23:42Z,0.7148669976015742
+5,H2,cross-correlation dF1(w) vs dS1(w+k),lag -5,"corr +0.107, NW t +2.20",440,0.027630668680906283,BH,,2026-11-30T05:23:42Z,0.096707340383172
+6,H2,cross-correlation dF1(w) vs dS1(w+k),lag -4,"corr -0.008, NW t -0.16",441,0.8758648149673809,BH,,2026-11-30T05:23:42Z,0.9239562862439815
+7,H2,cross-correlation dF1(w) vs dS1(w+k),lag -3,"corr -0.008, NW t -0.16",442,0.8715906348868585,BH,,2026-11-30T05:23:42Z,0.9239562862439815
+8,H2,cross-correlation dF1(w) vs dS1(w+k),lag -2,"corr +0.081, NW t +1.67",443,0.09445612629232782,BH,,2026-11-30T05:23:42Z,0.26447715361851787
+9,H2,cross-correlation dF1(w) vs dS1(w+k),lag -1,"corr +0.027, NW t +0.59",444,0.5559527933632729,BH,,2026-11-30T05:23:42Z,0.7148669976015742
+10,H2,cross-correlation dF1(w) vs dS1(w+k),lag +0,"corr -0.337, NW t -6.83",445,8.32351819267282e-12,BH,peak lag,2026-11-30T05:23:42Z,1.1652925469741948e-10
+11,H2,cross-correlation dF1(w) vs dS1(w+k),lag +1,"corr -0.036, NW t -0.74",444,0.4576348528922076,BH,,2026-11-30T05:23:42Z,0.7148669976015742
+12,H2,cross-correlation dF1(w) vs dS1(w+k),lag +2,"corr +0.121, NW t +2.73",444,0.006415000864803921,BH,,2026-11-30T05:23:42Z,0.03587595615602626
+13,H2,cross-correlation dF1(w) vs dS1(w+k),lag +3,"corr +0.034, NW t +0.76",444,0.4459454161901739,BH,,2026-11-30T05:23:42Z,0.7148669976015742
+14,H2,cross-correlation dF1(w) vs dS1(w+k),lag +4,"corr -0.031, NW t -0.72",442,0.4741963251394812,BH,,2026-11-30T05:23:42Z,0.7148669976015742
+15,H2,cross-correlation dF1(w) vs dS1(w+k),lag +5,"corr +0.117, NW t +2.67",440,0.007687704890577056,BH,,2026-11-30T05:23:42Z,0.03587595615602626
+16,H2,cross-correlation dF1(w) vs dS1(w+k),lag +6,"corr -0.005, NW t -0.10",439,0.9239562862439815,BH,,2026-11-30T05:23:42Z,0.9239562862439815
+17,H3,rebalancing flow as % of QQQ dollar volume (descriptive),2018-now daily,median |flow| 6.03% of QQQ $vol; days with |NDX|>=3%: 16.0%,2238,,,"descriptive, no p-value",2026-11-30T05:23:42Z,
+18,H3,-5% day scenario,positions 2026-10-06 vs 2026-11-27,Nasdaq -15.1 -> -11.0 $bn; semis -8.7 -> -5.1 $bn,2,,,"descriptive, no p-value",2026-11-30T05:23:42Z,
+19,DESC,Oct-Nov 2026 episode,descriptive only (seen in chat before registration),TQQQ shares 483m -> 610m; net bullish lev flow high-to-low +25.0bn,7,,,"descriptive, no test",2026-11-30T05:23:43Z,
