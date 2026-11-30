@@ -8,7 +8,11 @@ not optional and apply study-by-study.
    are written into the study’s `RESULTS.md` (and/or `SPEC.md`) **before**
    the code that tests them runs. Every revision is dated and keeps the
    original text. Commit timestamps must show each freeze came before its
-   results.
+   results. Pre-registration files (`PREREG.md`, else `SPEC.md`) are
+   hash-locked with `scripts/prereg.py lock`; revisions are appended as a
+   dated section and re-locked with `scripts/prereg.py amend`. CI fails on a
+   changed lock or on results committed before the lock. Studies before
+   Dec 2026 are legacy and unlocked.
 
 2. **Fixtures are never adjusted.** Numbers verified against an external
    source are hard-coded in the study’s `config/fixtures.yaml`. If the

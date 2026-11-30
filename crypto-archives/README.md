@@ -2,6 +2,8 @@
 
 Crypto-economics studies and quick lookups, kept apart from the equity programme but run under the same conventions: dated folders in `studies/` (scaffolded from `../studies/_template`) and `quick-lookups/` (see `../quick-lookups/README.md`), pre-registration committed before results, every test counted, killed results reported as prominently as survivors, and the governing rules in [`../RESEARCH_PROTOCOL.md`](../RESEARCH_PROTOCOL.md). Nothing here is a trading recommendation.
 
+Pre-registrations are hash-locked with the same workflow as the equity studies: `python scripts/prereg.py lock|amend <study_dir>` (see `RESEARCH_PROTOCOL.md` rule 1).
+
 ## Studies
 
 | Name | Question | Status |

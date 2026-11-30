@@ -9,8 +9,19 @@ Nothing here is a trading recommendation.
 ## Start a new study
 
 ```bash
-python3 scripts/new_study.py <slug>   # → studies/YYYY-MM-<slug>/
+python3 scripts/new_study.py <slug>                 # → studies/MM-YYYY-<slug>/
+python3 scripts/new_study.py <slug> --area crypto   # → crypto-archives/studies/MM-YYYY-<slug>/
 ```
+
+Fill in that folder’s `PREREG.md`, then hash-lock it and commit the lock on
+its own, before computing anything:
+
+```bash
+python3 scripts/prereg.py lock <study_dir>    # needs the prereg extra: pip install -e ".[prereg]"
+```
+
+Later revisions are appended as a dated `## Revision` section and re-locked
+with `python3 scripts/prereg.py amend <study_dir>`.
 
 Edit that folder’s `SPEC.md` / `RESULTS.md` before computing. Point
 `config/pins.yaml` at the `core/reference/*_v…` versions you freeze.
