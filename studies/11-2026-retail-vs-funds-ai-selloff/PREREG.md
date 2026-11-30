@@ -131,4 +131,20 @@ The pack has not been seen, so file names, column names, the CFTC contract-name 
 
 ## Amendments
 
-(none yet)
+**A1 (30 Nov 2026, data mapping only; no flow computed).** Network access to
+`publicreporting.cftc.gov` was granted after registration. CFTC TFF futures-only rows (dataset
+gpe5-46if) were pulled from 2014-01-07 to 2026-11-17 (`data/raw/cftc_tff_futures_es_nq_2014_now.csv`;
+splice table `data/raw/cftc_splice_table.csv`). Splice on `market_and_exchange_names`, with the
+contract code constant:
+
+| Leg | Code | Name to 2022-02-01 | Name from 2022-02-08 |
+|---|---|---|---|
+| ES (primary) | 13874A | E-MINI S&P 500 STOCK INDEX - CHICAGO MERCANTILE EXCHANGE | E-MINI S&P 500 - CHICAGO MERCANTILE EXCHANGE |
+| NQ (primary) | 209742 | NASDAQ-100 STOCK INDEX (MINI) - CHICAGO MERCANTILE EXCHANGE | NASDAQ MINI - CHICAGO MERCANTILE EXCHANGE |
+| Micro ES (robustness) | 13874U | MICRO E-MINI S&P 500 INDEX (from 2020-07-28) | same |
+| Micro NQ (robustness) | 209747 | MICRO E-MINI NASDAQ-100 INDEX (from 2020-08-04) | same |
+
+Each primary leg has 672 weekly reports, with no duplicates and no nulls in
+`lev_money_positions_long` / `lev_money_positions_short`. Net = long - short. The missing-data
+fallback for CFTC 2018-2021 is therefore not needed: F1 covers all 12 episodes, and H2 can run over
+the full 2018-01 to 2026-09 window. The latest report is 2026-11-17 (as of the pull).
