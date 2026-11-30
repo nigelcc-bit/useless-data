@@ -1,0 +1,75 @@
+timestamp_utc,purpose,sql_file,kind,bytes_estimated,bytes_billed,job_id,note
+2026-11-29T07:35:03+00:00,probe: blocks max ts + count,inline,dry_run,15648544,0,,
+2026-11-29T07:35:03+00:00,probe: tx count+max,inline,dry_run,11909108904,0,,
+2026-11-29T07:35:09+00:00,probe: inputs count+max,inline,dry_run,28655779936,0,,
+2026-11-29T07:35:10+00:00,probe: outputs count+max,inline,dry_run,32303097504,0,,
+2026-11-29T07:35:10+00:00,probe: outputs created agg cols,inline,dry_run,312436593452,0,,
+2026-11-29T07:35:11+00:00,probe: outputs key cols,inline,dry_run,298803651912,0,,
+2026-11-29T07:35:11+00:00,probe: inputs spend cols,inline,dry_run,287774369046,0,,
+2026-11-29T07:35:12+00:00,probe: inputs key cols,inline,dry_run,264993589892,0,,
+2026-11-29T07:35:12+00:00,probe: tx hash ts,inline,dry_run,110159257362,0,,
+2026-11-29T07:35:12+00:00,probe: outputs 2009-12 filtered,inline,dry_run,1794857294,0,,
+2026-11-29T07:35:30+00:00,probe col outputs.block_timestamp,inline,dry_run,32303097504,0,,
+2026-11-29T07:35:31+00:00,probe col outputs.type,inline,dry_run,60035360070,0,,
+2026-11-29T07:35:31+00:00,probe col outputs.value,inline,dry_run,64606195008,0,,
+2026-11-29T07:35:31+00:00,probe col outputs.addresses,inline,dry_run,155491940870,0,,
+2026-11-29T07:35:32+00:00,probe col outputs.block_number,inline,dry_run,32303097504,0,,
+2026-11-29T07:35:33+00:00,probe col outputs.transaction_hash,inline,dry_run,266500554408,0,,
+2026-11-29T07:35:33+00:00,probe col outputs.index,inline,dry_run,32303097504,0,,
+2026-11-29T07:35:34+00:00,probe col inputs.block_timestamp,inline,dry_run,28655779936,0,,
+2026-11-29T07:35:34+00:00,probe col inputs.type,inline,dry_run,54295830494,0,,
+2026-11-29T07:35:35+00:00,probe col inputs.value,inline,dry_run,57295911328,0,,
+2026-11-29T07:35:35+00:00,probe col inputs.addresses,inline,dry_run,147526847288,0,,
+2026-11-29T07:35:36+00:00,probe col inputs.block_number,inline,dry_run,28655779936,0,,
+2026-11-29T07:35:37+00:00,probe col inputs.spent_transaction_hash,inline,dry_run,236345634228,0,,
+2026-11-29T07:35:37+00:00,probe col inputs.spent_output_index,inline,dry_run,28647955664,0,,
+2026-11-29T07:35:38+00:00,probe col inputs.transaction_hash,inline,dry_run,236410184472,0,,
+2026-11-29T07:35:38+00:00,probe col transactions.hash,inline,dry_run,98250148458,0,,
+2026-11-29T07:35:39+00:00,probe col transactions.block_timestamp,inline,dry_run,11909108904,0,,
+2026-11-29T07:35:39+00:00,probe col transactions.block_number,inline,dry_run,11909108904,0,,
+2026-11-29T07:37:26+00:00,"freshness: blocks max timestamp, count",01_freshness_blocks.sql,dry_run,15648544,0,,
+2026-11-29T07:37:47+00:00,"freshness: blocks max timestamp, count (backfilled: ledger write failed after job ran)",01_freshness_blocks.sql,run,20000000,15728640,373d12dd-8054-4bf9-ac86-40140e8a11f4,backfilled from jobs.list
+2026-11-29T07:37:49+00:00,"freshness: blocks (rerun, cache)",01_freshness_blocks.sql,dry_run,15648544,0,,
+2026-11-29T07:37:52+00:00,"freshness: blocks (rerun, cache)",01_freshness_blocks.sql,run,15648544,15728640,d4287064-9631-460e-8e5e-23950241346f,rows=1
+2026-11-29T07:38:00+00:00,TEST 2009-2012: created by type monthly,03_created_by_type_monthly.sql,dry_run,901911348,0,,
+2026-11-29T07:38:01+00:00,TEST 2009-2012: created by type monthly,03_created_by_type_monthly.sql,run,901911348,883949568,900bcec5-16c5-484f-83a6-275247e4d152,rows=130
+2026-11-29T07:38:02+00:00,TEST 2009-2012: spent by type monthly,04_spent_by_type_monthly.sql,dry_run,798852843,0,,
+2026-11-29T07:38:03+00:00,TEST 2009-2012: spent by type monthly,04_spent_by_type_monthly.sql,run,798852843,769654784,f2149e90-fa54-4cf6-845d-f29908805e12,rows=157
+2026-11-29T07:38:04+00:00,TEST 2009-2012: exposure by class x type x age monthly,06_exposure_monthly.sql,dry_run,6265118671,0,,
+2026-11-29T07:38:09+00:00,TEST 2009-2012: exposure by class x type x age monthly,06_exposure_monthly.sql,run,6265118671,6265241600,56143b3e-42a9-4134-9f18-18760a04820f,rows=363
+2026-11-29T07:38:32+00:00,issued supply: blocks per month,05_issued_blocks_monthly.sql,dry_run,15648640,0,,
+2026-11-29T07:38:37+00:00,issued supply: blocks per month,05_issued_blocks_monthly.sql,run,15648640,15728640,ff9386e2-c3f3-4058-90c1-13a208208eaa,rows=215
+2026-11-29T07:38:38+00:00,unspendable: genesis and BIP30 duplicate coinbases,07_special_coinbases.sql,dry_run,83422987,0,,
+2026-11-29T07:38:39+00:00,unspendable: genesis and BIP30 duplicate coinbases,07_special_coinbases.sql,run,83422987,28311552,336fada6-96c0-40c2-88d8-07bab4cf1268,rows=8
+2026-11-29T07:39:06+00:00,TEST 2009-2012 v2 (unspendable excluded): created by type,03_created_by_type_monthly.sql,dry_run,2757870642,0,,
+2026-11-29T07:39:07+00:00,TEST 2009-2012 v2 (unspendable excluded): created by type,03_created_by_type_monthly.sql,run,2757870642,2706374656,5f9e9fc6-b5de-4c96-95b9-673158a7787f,rows=130
+2026-11-29T07:39:08+00:00,TEST 2009-2012 v2 (unspendable excluded): exposure,06_exposure_monthly.sql,dry_run,6465762919,0,,
+2026-11-29T07:39:12+00:00,TEST 2009-2012 v2 (unspendable excluded): exposure,06_exposure_monthly.sql,run,6465762919,6466568192,bc87dc9d-0c6a-4311-96d7-cfa34a6210b5,rows=363
+2026-11-29T07:39:30+00:00,TEST 2009-2012 v3 (exclusion on scanned cols): created by type,03_created_by_type_monthly.sql,dry_run,901911348,0,,
+2026-11-29T07:39:31+00:00,TEST 2009-2012 v3 (exclusion on scanned cols): created by type,03_created_by_type_monthly.sql,run,901911348,883949568,4f7f1973-8725-43ad-9adb-2b95ccd99a71,rows=130
+2026-11-29T07:39:31+00:00,TEST 2009-2012 v3: exposure,06_exposure_monthly.sql,dry_run,6265118671,0,,
+2026-11-29T07:39:35+00:00,TEST 2009-2012 v3: exposure,06_exposure_monthly.sql,run,6265118671,6265241600,83026914-f51a-40fd-bba0-e6a8c98aeb0e,rows=363
+2026-11-29T07:39:47+00:00,DRY full history (to 2026-10-31): 03_created_by_type_monthly.sql,03_created_by_type_monthly.sql,dry_run,155387829268,0,,
+2026-11-29T07:39:48+00:00,DRY full history (to 2026-10-31): 04_spent_by_type_monthly.sql,04_spent_by_type_monthly.sql,dry_run,138967925222,0,,
+2026-11-29T07:39:48+00:00,DRY full history (to 2026-10-31): 06_exposure_monthly.sql,06_exposure_monthly.sql,dry_run,1042912872187,0,,
+2026-11-29T07:39:49+00:00,DRY full history (to 2026-10-31): 02_freshness_transactions.sql,02_freshness_transactions.sql,dry_run,11909312528,0,,
+2026-11-29T07:39:59+00:00,freshness: transactions count and max ts,02_freshness_transactions.sql,dry_run,11909312528,0,,
+2026-11-29T07:40:02+00:00,freshness: transactions count and max ts,02_freshness_transactions.sql,run,11909312528,11909726208,d04ce648-8b4c-48ec-801d-4fb27e0d82c9,rows=1
+2026-11-29T07:40:03+00:00,FULL: created by type monthly 2009-01..latest,03_created_by_type_monthly.sql,dry_run,156946996408,0,,
+2026-11-29T07:40:05+00:00,FULL: created by type monthly 2009-01..latest,03_created_by_type_monthly.sql,run,156946996408,156947709952,c4727313-47da-4cb5-9f52-cda8344739a0,rows=1415
+2026-11-29T07:40:06+00:00,FULL: spent by type monthly 2009-01..latest,04_spent_by_type_monthly.sql,dry_run,140249339459,0,,
+2026-11-29T07:40:09+00:00,FULL: spent by type monthly 2009-01..latest,04_spent_by_type_monthly.sql,run,140249339459,140250185728,e87b38d1-5256-470f-98c8-9885cb5134d8,rows=1338
+2026-11-29T07:42:02+00:00,DRY 2009-2012: exposure no-age flows,06b_exposure_noage_flows.sql,dry_run,3394657104,0,,
+2026-11-29T07:42:03+00:00,DRY full to 2026-10-31: exposure no-age flows,06b_exposure_noage_flows.sql,dry_run,594732403637,0,,
+2026-11-29T07:42:15+00:00,TEST 2009-2012: exposure no-age flows,06b_exposure_noage_flows.sql,dry_run,3394657104,0,,
+2026-11-29T07:42:17+00:00,TEST 2009-2012: exposure no-age flows,06b_exposure_noage_flows.sql,run,3394657104,3395289088,1388dc4b-69e1-41db-845b-95667cc2997b,rows=1920
+2026-11-29T07:42:34+00:00,DRY full: 08_p2pk_spends_after_2012.sql,08_p2pk_spends_after_2012.sql,dry_run,93279119538,0,,
+2026-11-29T07:42:34+00:00,DRY full: 09_dormant_spends_daily.sql,09_dormant_spends_daily.sql,dry_run,250686819190,0,,
+2026-11-29T07:42:51+00:00,TEST 2013: P2PK spends,08_p2pk_spends_after_2012.sql,dry_run,2009551833,0,,
+2026-11-29T07:42:53+00:00,TEST 2013: P2PK spends,08_p2pk_spends_after_2012.sql,run,2009551833,1974468608,e5a4acad-25b8-462e-aee8-be080ffb8b75,rows=21786
+2026-11-29T07:42:54+00:00,TEST 2009-2012 with 1y threshold: aged spends daily,09_dormant_spends_daily.sql,dry_run,2223427910,0,,
+2026-11-29T07:42:56+00:00,TEST 2009-2012 with 1y threshold: aged spends daily,09_dormant_spends_daily.sql,run,2223427910,2084569088,ba6b2630-cc08-437b-bad8-edc409611b2a,rows=646
+2026-11-29T07:43:05+00:00,FULL: P2PK spends 2013..2026-11-28,08_p2pk_spends_after_2012.sql,dry_run,93279119538,0,,
+2026-11-29T07:43:08+00:00,FULL: P2PK spends 2013..2026-11-28,08_p2pk_spends_after_2012.sql,run,93279119538,93263495168,7795e776-201c-487d-ac89-3d0dca1095b9,rows=111565
+2026-11-29T07:43:13+00:00,"FULL: spends of outputs aged >=10y, daily 2019-01-03..2026-11-28",09_dormant_spends_daily.sql,dry_run,250621606690,0,,
+2026-11-29T07:43:19+00:00,"FULL: spends of outputs aged >=10y, daily 2019-01-03..2026-11-28",09_dormant_spends_daily.sql,run,250621606690,250592886784,1003e893-877d-40c2-84e2-bc701f75ab4f,rows=2006
