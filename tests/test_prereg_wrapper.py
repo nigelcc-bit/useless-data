@@ -143,3 +143,14 @@ def test_retro_locked_study_is_skipped_by_order_check(repo):
     lock_and_commit(repo, "--retro")
     r = prereg(repo, "order-check", "--all")
     assert r.returncode == 0 and "SKIP (retro-lock)" in r.stdout
+
+
+def test_order_check_ignores_scaffolding_before_lock(repo):
+    out = repo / STUDY / "out"
+    out.mkdir()
+    (out / "tests_run.csv").write_text("test_id,hypothesis\n")  # template content, other folder
+    (repo / STUDY / "outputs" / ".gitkeep").write_text("")
+    commit_all(repo, "scaffolding")
+    lock_and_commit(repo)
+    r = prereg(repo, "order-check", "--all")
+    assert r.returncode == 0, r.stdout

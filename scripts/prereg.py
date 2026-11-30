@@ -216,11 +216,22 @@ def cmd_verify(studies: list[Path], root: Path) -> int:
     return 1 if bad else 0
 
 
+EMPTY_BLOB = "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"  # git hash of an empty file
+
+
+def _template_blobs(root: Path, commit: str) -> set[str]:
+    """Blob hashes of every file in studies/_template/ at ``commit`` (empty if absent)."""
+    out = git(root, "ls-tree", "-r", commit, "--", TEMPLATE, check=False)
+    return {line.split()[2] for line in out.splitlines() if line.strip()}
+
+
 def _results_commits(root: Path, study_rel: str) -> dict[str, list[str]]:
-    """commit -> files under outputs/ or out/ that it added or changed, excluding files that
-    still match the study template."""
+    """commit -> files under outputs/ or out/ that it added or changed. Ignores empty files
+    (e.g. .gitkeep) and files whose content still matches a studies/_template/ file (at that
+    commit or at HEAD), wherever they sit, since those are scaffolding rather than results."""
     paths = [f"{study_rel}/{d}" for d in RESULT_DIRS]
     log = git(root, "log", "--format=>%H", "--name-status", "--diff-filter=AMRC", "--", *paths)
+    head_tmpl = _template_blobs(root, "HEAD")
     out: dict[str, list[str]] = {}
     commit = None
     for line in log.splitlines():
@@ -230,11 +241,8 @@ def _results_commits(root: Path, study_rel: str) -> dict[str, list[str]]:
         if not line.strip() or commit is None:
             continue
         f = line.split("\t")[-1]
-        sub = f[len(study_rel) + 1:]
         blob = git(root, "rev-parse", f"{commit}:{f}", check=False).strip()
-        tmpl = {git(root, "rev-parse", f"{c}:{TEMPLATE}/{sub}", check=False).strip()
-                for c in (commit, "HEAD")}
-        if blob and blob in tmpl:
+        if blob == EMPTY_BLOB or blob in head_tmpl or blob in _template_blobs(root, commit):
             continue
         out.setdefault(commit, []).append(f)
     return out
