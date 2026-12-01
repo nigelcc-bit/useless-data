@@ -1,5 +1,8 @@
 # Testing the Nasdaq "bear trap"
 
+Run: 2026-11-10
+Last updated: 2026-12-01 (live 2026 case scored, FINDINGS brought to full-data verdicts)
+
 Separate study from [`2026-11-flush-or-regime`](../2026-11-flush-or-regime/). Asks whether a failed breakdown of a swing low (a "bear trap" / reclaim) carries forward-return information, and extends that with Tier 1 null / second-sweep / survival / panel tests.
 
 **Status:** interim — Study 1 write-up filed; **Tier 1 runnable code filed; not yet run on full 1950/1985–2026 clean data**. Nothing here is a trading recommendation.
@@ -94,3 +97,8 @@ AGENTS.md / run_all.sh / requirements.txt / pytest.ini
 
 - Project sibling: flush vs regime change (`studies/2026-11-flush-or-regime`)
 - Planned: Study 2 (macro/valuation scorecard), midterm-election side study
+
+## Changelog
+
+- 2026-11-10: study run (Study 1, full data; write-up compiled 13 Nov 2026).
+- 2026-12-01: interim live scoring of the 2026 Nasdaq case (retest and further 10% drop settled YES; 20% drawdown and regained high open until 2027-05-04) and FINDINGS updated to the full-data Study 1 verdicts. See [RESULTS.md](RESULTS.md).
