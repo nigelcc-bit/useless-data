@@ -1,6 +1,6 @@
 # Findings: useless-data
 
-Last updated: 2026-11-30
+Last updated: 2026-12-01
 
 Nothing here is a trading recommendation.
 
@@ -420,14 +420,18 @@ Status: interim | Run: 2026-11-10 | Source: RESULTS.md
   region: US
   topic: equities
   hypothesis: When the Nasdaq or S&P 500 climbs back above a broken low, returns afterwards beat those after similar drops.
-  verdict: interim
-  finding: So far, returns after an index climbed back above a broken low looked no better than after similar drops. Full-data tests are still pending.
+  verdict: killed
+  finding: On full data, returns after an index climbed back above a broken low matched similar drops. None of 36 tests was significant.
   key_stats:
-    - "best of 36 tests had a p-value of 0.09, not significant"
+    - "Nasdaq 120-day return +11.6% vs +10.0%, p 0.32"
+    - "S&P 120-day return +3.7% vs +3.6%, p 0.46"
+    - "smallest p-value 0.09 across 36 tests"
   confidence: null
   numbers:
     - "H0 not rejected"
-    - "min placebo p = 0.09 over 36 tests"
+    - "Nasdaq 120-day return: +11.6%, against +10.0% for all days 5-20% below their high (p = 0.32)"
+    - "S&P 120-day return: +3.7% against +3.6% (p = 0.46)"
+    - "Across 12 definitions and 3 horizons (36 tests), the smallest p-value is 0.09"
   source_file: studies/2026-11-testing-nasdaq-bear-trap/RESULTS.md
   run_date: 2026-11-10
   valid_until: null
@@ -440,15 +444,15 @@ Status: interim | Run: 2026-11-10 | Source: RESULTS.md
   region: US
   topic: equities
   hypothesis: Broken lows in the Nasdaq and S&P 500 are usually reclaimed within 10 days.
-  verdict: interim
-  finding: In the first study, broken lows were usually reclaimed within 10 days, 86% of the time for the Nasdaq and 78% for the S&P.
+  verdict: supported
+  finding: On full data, broken lows were usually reclaimed within 10 trading days, 86% of the time for the Nasdaq and 78% for the S&P.
   key_stats:
     - "Nasdaq 37 of 43 cases"
     - "S&P 67 of 86 cases"
   confidence: null
   numbers:
-    - "Nasdaq 86% (37/43)"
-    - "S&P 78% (67/86) within 10 days"
+    - "Nasdaq 100: 86% of breaks (37 of 43) were reclaimed within 10 trading days"
+    - "S&P 500: 78% (67 of 86)"
   source_file: studies/2026-11-testing-nasdaq-bear-trap/RESULTS.md
   run_date: 2026-11-10
   valid_until: null
@@ -461,18 +465,44 @@ Status: interim | Run: 2026-11-10 | Source: RESULTS.md
   region: US
   topic: equities
   hypothesis: After a reclaim, prices usually fall back to test the old low within 60 days.
-  verdict: interim
-  finding: In the first study, prices usually came back down to test the old low within 60 days, 72% of the time for the Nasdaq and 79% for the S&P.
+  verdict: supported
+  finding: On full data, prices usually closed back below the low of the break within 60 days, 72% of the time for the Nasdaq and 79% for the S&P.
   key_stats:
-    - "Nasdaq 72%, S&P 79%"
+    - "Nasdaq 26 of 36 cases with data"
+    - "S&P 53 of 67 cases"
   confidence: null
   numbers:
     - "Nasdaq 72%; S&P 79% within 60 days"
+    - "72% (26 of 36 with data)"
+    - "79% (53 of 67)"
   source_file: studies/2026-11-testing-nasdaq-bear-trap/RESULTS.md
   run_date: 2026-11-10
   valid_until: null
   owner: fx-115
   links_to: [ud-testing-nasdaq-bear-trap-reclaim-rate]
+  people: []
+- id: ud-testing-nasdaq-bear-trap-live-2026
+  study: studies/2026-11-testing-nasdaq-bear-trap
+  type: quant
+  region: US
+  topic: equities
+  hypothesis: After its 9 November 2026 reclaim, the Nasdaq 100 follows the usual pattern of a retest within 60 days.
+  verdict: interim
+  finding: The live case retested the sweep low and fell a further 10.3%. Whether it hits a 20% drawdown or regains its high stays open until 2027-05-04.
+  key_stats:
+    - "first close below 26,629.81 on 2026-11-19"
+    - "lowest close 25,028.98, above the 24,979.58 threshold"
+  confidence: null
+  numbers:
+    - "Lowest close 25,028.98 is -10.3% from the 27,907.63 reclaim close"
+    - "First close below the 26,629.81 sweep low on 2026-11-19 (26,517.05); lowest close 25,028.98 on 2026-11-20"
+    - "a close at or below 0.8 x H (24,979.58) within 120 days"
+    - "valid_until: 2027-05-04 (120 trading days after the reclaim)"
+  source_file: studies/2026-11-testing-nasdaq-bear-trap/RESULTS.md
+  run_date: 2026-12-01
+  valid_until: 2027-05-04
+  owner: fx-115
+  links_to: [ud-testing-nasdaq-bear-trap-retest-rate]
   people: []
 ```
 
