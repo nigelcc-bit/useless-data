@@ -37,12 +37,17 @@ is `studies/2026-11-flush-or-regime`.
 | [11-2026-fed-path-vs-term-premium](studies/11-2026-fed-path-vs-term-premium/) | Study 4: how much of the 2026 rise in the 10-year yield is the expected Fed path versus the term premium (ACM primary, Kim-Wright secondary), and is the mix unusual against past hiking cycles? | **Complete** (P1 live check pending 9 Dec 2026) — H1 path driven; H3, H4a, H4b, H5a killed (BH); H2, H5b prior only; [note](studies/11-2026-fed-path-vs-term-premium/NOTE.md) | — |
 | [11-2026-retail-vs-funds-ai-selloff](studies/11-2026-retail-vs-funds-ai-selloff/) | Study 6: in AI-led Nasdaq selloffs, do funds lead and retail absorb, or does retail fear lead and funds amplify? | **Complete** (re-read mid-Dec 2026): H1 weak (retail adds 3x longs, cuts inverse); H2 inconclusive (same-week link); H3 descriptive; [results](studies/11-2026-retail-vs-funds-ai-selloff/RESULTS.md) | — |
 
+## TradingView indicators
+
+[`tradingview-indicators/`](tradingview-indicators/) holds Pine Script indicators (seller-exhaustion set TD and T1 to T9). Each has a how-to-use page with the formula, what the numbers mean by asset class, and copy-paste code.
+
 ## Layout
 
 ```
 core/                 shared ingest, adjust, features, stats, reference YAML
 studies/<dated>/      one study: config, src, tests, docs, outputs, RESULTS
 studies/_template/    scaffold for scripts/new_study.py
+tradingview-indicators/  Pine Script indicators with how-to-use pages (formula, readings, asset-class notes)
 data/                 shared raw / processed (not study-local)
 tests/                generic gates (no study-specific fixtures)
 RESEARCH_PROTOCOL.md  programme rules
