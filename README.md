@@ -1,57 +1,70 @@
-# Equity research programme
+# useless-data
 
-Shared `core/` library and dated studies under `studies/`. Each study is a
-false-discovery controller: pre-register, count every test, kill what fails.
-Governing rules: [`RESEARCH_PROTOCOL.md`](RESEARCH_PROTOCOL.md).
+Pre-registered market research: equities, rates, AI-selloff positioning and crypto-economics. Every piece of work is a false-discovery controller: write the hypothesis and the kill rule first, count every test, and report what failed as prominently as what survived. Governing rules: [`RESEARCH_PROTOCOL.md`](RESEARCH_PROTOCOL.md). Every result is summarised in one machine-readable ledger, [`FINDINGS.md`](FINDINGS.md).
 
 Nothing here is a trading recommendation.
 
-## Start a new study
+## What is in the repo
+
+| Folder | What it holds |
+|---|---|
+| [`studies/`](studies/) | Full studies: pre-registration, code, tests, outputs, `RESULTS.md` |
+| [`quick-lookups/`](quick-lookups/) | Fast single-question reads, lighter than a study ([index](quick-lookups/README.md)) |
+| [`crypto-archives/`](crypto-archives/) | Crypto-economics studies and lookups, same rules ([readme](crypto-archives/README.md)) |
+| [`tradingview-indicators/`](tradingview-indicators/) | Pine Script indicators (seller-exhaustion set TD and T1 to T9), each with a how-to-use page |
+| [`core/`](core/) | Shared ingest, adjustment, features, statistics and reference YAML |
+| [`exports/`](exports/) | Machine-readable triggers read by Octopus Brain under its export contract |
+| [`scripts/`](scripts/) | `new_study.py`, `prereg.py` (hash-locked pre-registration), `check_findings.py` |
+| [`FINDINGS.md`](FINDINGS.md) | One section per study or lookup, validated in CI by `check_findings.py` |
+
+## Studies
+
+| Study | Question | Status |
+|---|---|---|
+| [2026-11-testing-nasdaq-bear-trap](studies/2026-11-testing-nasdaq-bear-trap/) | Does reclaiming a broken 6-month low ("bear trap") predict better returns than buying any similar dip? | **Historical tests final**: no forward-return edge in either index (36 tests, smallest p 0.09); reclaims 86% Nasdaq / 78% S&P; retests within 60 days 72% / 79%. **Live 2026 case interim**: retest and a further 10% leg both happened; 20% drawdown vs regained high open until 4 May 2027 |
+| [2026-11-flush-or-regime](studies/2026-11-flush-or-regime/) | After a violent AI-supply-chain decline, does the cross-section mean-revert (flush) or does leadership rotate (regime change)? | **Complete**: H1 inconclusive; H2 killed (K004); H3 unsupported (K003); H4 rejects; H5 prior only |
+| [11-2026-bandwidth-false-discovery](studies/11-2026-bandwidth-false-discovery/) | How much of a "pattern" found in stock data comes from the smoothing (KDE bandwidth) choice rather than real predictability? | **Complete**: spiky bandwidths manufacture fake edges on pure noise (supported); after costs every version lost 2005-2025 (killed); gross gap-down reversal weak; 2026 holdout inconclusive |
+| [11-2026-fed-path-vs-term-premium](studies/11-2026-fed-path-vs-term-premium/) | How much of the 2026 rise in the 10-year yield is the expected Fed path versus the term premium? | **Complete** (live check 9 Dec 2026): H1 path-driven; H3, H4a, H4b, H5a killed; H2, H5b prior only; [note](studies/11-2026-fed-path-vs-term-premium/NOTE.md) |
+| [11-2026-growth-value-derating](studies/11-2026-growth-value-derating/) | Why did the S&P 500 Growth forward P/E fall below Value's? | **Complete** (re-read after the 21 Dec 2026 style rebalance): rising forward EPS explains 95.5% of the de-rating; index reshuffle 5.7% (killed); pre-registered rule says inflated estimates (B) supported, at 50% confidence: cash conversion fell 21.1 points, but that metric cannot separate inflated earnings from heavy AI investment |
+| [11-2026-retail-vs-funds-ai-selloff](studies/11-2026-retail-vs-funds-ai-selloff/) | In AI-led Nasdaq selloffs, do funds lead and retail absorb, or does retail fear lead and funds amplify? | **Complete** (re-read mid-Dec 2026): H1 weak (retail adds 3x longs, cuts inverse); H2 inconclusive (same-week link only); H3 descriptive |
+| [crypto: 11-2026-quantum-exposed-supply](crypto-archives/studies/11-2026-quantum-exposed-supply/) | How much BTC is quantum-exposed, how has it changed since 2009, and how much is irreducible? | **In progress** (data phase): structural exposure 1.935M BTC passes its benchmark check; operational and total exposure blocked: the full-history query is over the BigQuery cap and awaits the owner's decision |
+
+## Quick lookups
+
+| Date | Lookup | Verdict |
+|---|---|---|
+| 2026-11-25 | [mu-regime-read](quick-lookups/2026-11-25-mu-regime-read/) | Weak (see RESULT.md) |
+| 2026-11-26 | [thanksgiving-week-drawdown](quick-lookups/2026-11-26-thanksgiving-week-drawdown/) | Interim: seasonal edge weak; correction-year effect inconclusive; year-end scored 4 Jan 2027 |
+| 2026-11-27 | [token-pricing](quick-lookups/2026-11-27-token-pricing/) | Killed as pre-registered (45%); reviewer reading weak; forward test from 10 Jan 2027 |
+
+## Scheduled re-checks
+
+| Date | What |
+|---|---|
+| 9 Dec 2026 | Fed path vs term premium: live check |
+| 18 Dec 2026 | Retail vs funds: re-read with JPM and Robinhood November data |
+| 4 Jan 2027 | Thanksgiving lookup: score year-end |
+| 8 Jan 2027 | Growth vs Value: re-read after the 21 Dec style rebalance |
+| 10 Jan 2027 | Token pricing: forward test |
+| 5 Feb / 4 May 2027 | Bear trap live case: 60-day and 120-day windows close |
+| 15 Feb 2027 | Micron regime read: finding expires (spell length re-checked weekly until then) |
+
+## How a study runs
 
 ```bash
 python3 scripts/new_study.py <slug>                 # → studies/MM-YYYY-<slug>/
 python3 scripts/new_study.py <slug> --area crypto   # → crypto-archives/studies/MM-YYYY-<slug>/
 ```
 
-Fill in that folder’s `PREREG.md`, then hash-lock it and commit the lock on
-its own, before computing anything:
+1. Fill in `PREREG.md` (question, hypotheses, verdict rules, number of tests), then hash-lock and commit it on its own, before computing anything:
+   ```bash
+   python3 scripts/prereg.py lock <study_dir>     # pip install -e ".[prereg]"
+   ```
+   Later changes go in a dated `## Revision` section, re-locked with `python3 scripts/prereg.py amend <study_dir>`.
+2. Run the code, log every test, write `RESULTS.md` (verdicts, trial ledger, kill conditions, rivals).
+3. Add the study's section to `FINDINGS.md` and run `python scripts/check_findings.py`.
 
-```bash
-python3 scripts/prereg.py lock <study_dir>    # needs the prereg extra: pip install -e ".[prereg]"
-```
-
-Later revisions are appended as a dated `## Revision` section and re-locked
-with `python3 scripts/prereg.py amend <study_dir>`.
-
-Edit that folder’s `SPEC.md` / `RESULTS.md` before computing. Point
-`config/pins.yaml` at the `core/reference/*_v…` versions you freeze.
-Set `AI_STUDY_DIR` if more than one study is active; otherwise the default
-is `studies/2026-11-flush-or-regime`.
-
-## Studies
-
-| Name | Question | Status | Tag |
-|---|---|---|---|
-| [2026-11-flush-or-regime](studies/2026-11-flush-or-regime/) | After a violent AI-supply-chain decline, does the cross-section mean-revert (flush) or does leadership rotate (regime change)? | **Complete** — H2 killed (K004); H3 unsupported (K003); H4 rejects; H5 prior only; P7 FDR/exhibits done | `flush-or-regime-v1` |
-| [2026-11-testing-nasdaq-bear-trap](studies/2026-11-testing-nasdaq-bear-trap/) | Does reclaiming a broken swing low (Nasdaq "bear trap") predict better-than-normal returns vs drawdown-matched days? | **Interim** — Study 1 filed; Tier 1 code filed (A–D); full-data run pending clean CSVs | — |
-| [11-2026-fed-path-vs-term-premium](studies/11-2026-fed-path-vs-term-premium/) | Study 4: how much of the 2026 rise in the 10-year yield is the expected Fed path versus the term premium (ACM primary, Kim-Wright secondary), and is the mix unusual against past hiking cycles? | **Complete** (P1 live check pending 9 Dec 2026) — H1 path driven; H3, H4a, H4b, H5a killed (BH); H2, H5b prior only; [note](studies/11-2026-fed-path-vs-term-premium/NOTE.md) | — |
-| [11-2026-retail-vs-funds-ai-selloff](studies/11-2026-retail-vs-funds-ai-selloff/) | Study 6: in AI-led Nasdaq selloffs, do funds lead and retail absorb, or does retail fear lead and funds amplify? | **Complete** (re-read mid-Dec 2026): H1 weak (retail adds 3x longs, cuts inverse); H2 inconclusive (same-week link); H3 descriptive; [results](studies/11-2026-retail-vs-funds-ai-selloff/RESULTS.md) | — |
-
-## TradingView indicators
-
-[`tradingview-indicators/`](tradingview-indicators/) holds Pine Script indicators (seller-exhaustion set TD and T1 to T9). Each has a how-to-use page with the formula, what the numbers mean by asset class, and copy-paste code.
-
-## Layout
-
-```
-core/                 shared ingest, adjust, features, stats, reference YAML
-studies/<dated>/      one study: config, src, tests, docs, outputs, RESULTS
-studies/_template/    scaffold for scripts/new_study.py
-tradingview-indicators/  Pine Script indicators with how-to-use pages (formula, readings, asset-class notes)
-data/                 shared raw / processed (not study-local)
-tests/                generic gates (no study-specific fixtures)
-RESEARCH_PROTOCOL.md  programme rules
-```
+Point `config/pins.yaml` at the `core/reference/*_v…` versions you freeze. Set `AI_STUDY_DIR` if more than one study is active.
 
 ## Install
 
@@ -60,33 +73,25 @@ python3 -m pip install -e ".[dev]"
 PYTHONPATH=.:studies/2026-11-flush-or-regime pytest
 ```
 
-## Findings
+## Findings ledger
 
-[`FINDINGS.md`](FINDINGS.md) summarises every study in one machine-readable
-file: one `## studies/<folder>` section per study, a
-`Status: complete | interim | Run: YYYY-MM-DD | Source: <file>` line, and one
-YAML block listing 3-8 findings. Killed and prior-only results are findings
-too.
+[`FINDINGS.md`](FINDINGS.md) holds one `## studies/<folder>` or `## quick-lookups/<folder>` section per piece of work, a `Status: complete | interim | Run: YYYY-MM-DD | Source: <file>` line, and one YAML block with 3-8 findings. Killed and prior-only results are findings too. Re-running a study replaces its section; ids stay the same so links keep working.
 
-Every finding has these fields (use `null` where not applicable). Read
-`hypothesis`, `verdict` and `finding` aloud together: they must make sense as
-a trio. Example: hypothesis "The 10-year yield broke away from the 2-year
-yield in 2026", verdict `killed`, finding "The 10-year and 2-year yields moved
-together about as closely as in a normal year."
+Every finding has these fields (use `null` where not applicable). Read `hypothesis`, `verdict` and `finding` aloud together: they must make sense as a trio.
 
 | Field | Meaning |
 |---|---|
 | `id` | `ud-<study-slug>-<short-key>`, unique and stable across re-runs |
-| `study` | `studies/<folder>` |
+| `study` | `studies/<folder>` or `quick-lookups/<folder>` |
 | `type` | `quant` |
 | `region` | `US` or `global` |
 | `topic` | e.g. `equities`, `ai-supply-chain`, `rates`, `methods` |
-| `hypothesis` | the statement that was **tested**, phrased positively (e.g. "The 10-year yield broke away from the 2-year yield in 2026") |
+| `hypothesis` | the statement that was tested, phrased positively |
 | `verdict` | `supported`, `killed`, `weak`, `prior-only`, `inconclusive` or `interim`; always refers to the hypothesis |
-| `finding` | what was actually concluded, one plain-English sentence for a non-expert, at most 30 words, results only, no advice. The only text a consumer speaks |
-| `key_stats` | 1-3 short, labelled, speakable stats (e.g. "R-squared 0.668, typical for a year"); no jargon labels or markdown |
+| `finding` | one plain-English sentence for a non-expert, at most 30 words, results only, no advice |
+| `key_stats` | 1-3 short, labelled, speakable stats; no jargon labels or markdown |
 | `confidence` | the study's own stated confidence, else `null` |
-| `numbers` | strings copied verbatim from `source_file` (no rounding or conversion; markdown such as `**` may stay). Every number in `finding` and `key_stats` must appear here |
+| `numbers` | strings copied verbatim from `source_file`; every number in `finding` and `key_stats` must appear here |
 | `source_file` | exact path of the file the numbers come from |
 | `run_date` | `YYYY-MM-DD` |
 | `valid_until` | `YYYY-MM-DD` if the result depends on live prices or a scheduled re-check, else `null` |
@@ -94,13 +99,9 @@ together about as closely as in a normal year."
 | `links_to` | ids of related findings, including `fw-...` ids in fed-watchers |
 | `people` | `[]` |
 
-**Replace on re-run.** Re-running a study replaces its section; it never
-adds a second one. Ids stay the same so links keep working.
+`python scripts/check_findings.py` fails if a block does not parse, a field is missing or invalid, `owner` is not a bot ID, `finding` is over 30 words, `key_stats` has markdown or more than 3 entries, an id or section is duplicated, a number is not found verbatim in its source file, a spoken number is missing from `numbers`, or a folder under `studies/` with a `RESULTS.md` (or a README `## Answer` section) has no section. It warns when `valid_until` has passed. CI runs it on every push.
 
-`python scripts/check_findings.py` fails if a block does not parse, a field
-is missing or invalid, `owner` is not a bot ID, `finding` is over 30 words,
-`key_stats` has markdown or more than 3 entries, an id or section is
-duplicated, a number is not found verbatim in its source file, a number
-spoken in `finding` or `key_stats` is missing from `numbers`, or a study
-with a `RESULTS.md` (or a README `## Answer` section) has no section. It warns when `valid_until` has passed.
-CI runs it on every push.
+## Related repos
+
+- [fed-watchers](https://github.com/nigelcc-bit/fed-watchers): Fed and macro studies (findings ids `fw-...`)
+- [octopus-brain](https://github.com/nigelcc-bit/octopus-brain): reads `exports/` to monitor the triggers these studies set
