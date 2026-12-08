@@ -1,0 +1,16 @@
+id: S4-T2
+study_repo: useless-data
+study_path: studies/11-2026-fed-path-vs-term-premium
+frozen_commit: c117d73
+frozen_date: 2026-11-19
+claim: "The term premium starts to move. ACM TP10 rises 50bp or more from its 13 Nov level of 0.72%, to 1.22% or higher, with Kim-Wright TP10 confirming (+50bp from 0.99%, to 1.49% or higher), by 31 Mar 2027."
+indicators: [acm_tp10, kw_tp10]
+test: all_at_or_above
+params: {levels: [1.22, 1.49]}
+threshold_direction: breach_if_true
+persistence_sessions: 5
+cadence: daily
+review_by: 2027-03-31
+visibility: public
+pre_registered: false
+notes: "Breach: ACM TP10 >= 1.22% AND KW TP10 >= 1.49% on the same session. The NOTE states the trigger as a +50bp change from fixed 13 Nov 2026 levels (0.72%, 0.99%), so the absolute levels are equivalent. Monitoring trigger added after results (not pre-registered); study reading: 2026 move to ~5% is a policy-path and real-rate repricing, not a term-premium blowout. Claim copied from NOTE.md trigger 2 (markdown bold removed); this wording replaced a level-percentile trigger in c117d73, so it is frozen there, not at the NOTE's first commit 42bb9e6."
