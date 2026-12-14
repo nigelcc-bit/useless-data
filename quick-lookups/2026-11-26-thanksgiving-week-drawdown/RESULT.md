@@ -146,3 +146,25 @@ The 2026 setup is recorded but not tested. Full table: `outputs/trials.csv`.
 - `run.py`: full pipeline (fetches Yahoo, about 15 seconds)
 - `data/`: closes and per-year event tables
 - `outputs/`: `trials.csv`, `results.json`, `c3_drawdown_years_gspc.csv`, `c2_rolling20_hit_rate.csv`, `c2_rolling_hit_rate.png`, `c1_week_vs_null.png`
+
+## 2026 outcome, rerun 1 (14 Dec 2026, late)
+
+The scheduled 2026-12-01 rerun, run on 14 Dec 2026. It is scored against the frozen 1950-2025 base rates. PREREG, the definitions and every 1950-2025 result are unchanged: the rerun's `trials.csv` is identical to the frozen one, and the 19,348 overlapping ^GSPC closes match exactly. **2026 is still not in any test.** This section is descriptive; it does not change any verdict.
+
+- **Data:** Yahoo ^GSPC and ^NDX through 2026-11-27 (Black Friday), via `python3 run.py --end 2026-11-27`.
+- **Outputs:** written to `data/rerun_2026-11-27/` and `outputs/rerun_2026-11-27/`, including `outcome_2026.json`. The frozen files were not overwritten.
+
+| S&P 500 | 2026 | Up? | Base rate up, 1950-2025 | 1950-2025 median | Where 2026 falls (76 years) |
+|---|---|---|---|---|---|
+| **Thanksgiving week** (close Fri 20 Nov to close Fri 27 Nov, 4 sessions) | **+5.60%** | **Up** | 69.7% (53 of 76) | +0.87% | **2nd highest**; only 2008 (+12.03%) was higher. Percentile rank 98.7; the 90th percentile is +2.39% |
+| Wednesday-before (25 Nov) | **-0.25%** | **Down** | 76.3% | +0.30% | Percentile rank 13.2; 66 of 76 years were higher |
+| Black Friday (27 Nov) | **+1.60%** | **Up** | 71.1% | +0.26% | **3rd highest**, behind 1971 (+1.78%) and 2007 (+1.69%). Percentile rank 97.4 |
+
+- **C1 (week):** the week was up, the outcome the 69.7% base rate favours. It is one observation. It is not added to the test sample and does not move the C1 verdict (**WEAK**).
+- **Where the week's gain came from:** almost all of it came before the holiday, with +3.94% from F0 to WB. Monday 23 Nov alone was about +4.7%. Black Friday added +1.60%.
+- **Wednesday-before:** went against its 76.3% base rate (down).
+- **Black Friday:** went with its 71.1% base rate, and was unusually large. That cuts against the C4 idea of a quiet Black Friday, although C4 is about the median absolute move and was already WEAK.
+- **Nasdaq-100 (secondary, descriptive):** week **+6.78%** (up), Black Friday +2.61%, Wednesday-before -0.64%.
+- **2026 entered the week in the 10-20% band** (S&P 500 drawdown -11.6% on F0). C3 (year-end close vs the Black Friday close of 7,297.49) is still open and is scored at the **2027-01-04** rerun against the frozen rates: 40.0% for correction years, 71.7% for other years.
+- **Late rerun:** this rerun was due on 2026-12-01 and ran on 14 Dec. The data stops at 27 Nov, so nothing after Black Friday was used. The Monday-after return is not part of this rerun.
+- **Code change:** `run.py` gained an optional `--end` flag. Its default (2026-11-25) reproduces the frozen run. With a later date, it writes to the `rerun_<end>` folders and adds `outcome_2026.json`. The definitions, seed, tests and sample were not changed.
