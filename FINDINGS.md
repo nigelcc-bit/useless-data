@@ -289,7 +289,7 @@ Status: complete | Run: 2026-11-19 | Source: RESULTS.md
     - "β **0.325**, **t 12.9**"
   source_file: studies/11-2026-fed-path-vs-term-premium/RESULTS.md
   run_date: 2026-11-19
-  valid_until: 2026-12-09
+  valid_until: null
   owner: fx-115
   links_to: []
   people: []

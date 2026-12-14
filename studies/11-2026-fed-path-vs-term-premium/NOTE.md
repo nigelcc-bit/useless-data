@@ -224,3 +224,9 @@ Recorded 14 Dec 2026. One observation, no inference.
 - **H5a:** the fitted line, from the 2-year's -5bp, implies an ACM term-premium change of -0.4bp. The actual change was -2.0bp.
 
 Under the rule above, trigger 4 firing counts against the path-driven reading. It is one day, and the term premium explained under a quarter of the headline move. The study's verdicts are unchanged.
+
+**Trigger 4: fired, low reliability.** It fired on the defined D1 measure. But ACM's fitted 10-year captured only 2.3bp of the 9bp par move. A gap that size occurs on 0.5% of days, and its cause was not checked. So the reading is fragile.
+
+**Follow-up:**
+- Check the ACM fitted-versus-par gap for 9 Dec. Is it data timing, or a problem with the fit?
+- Rerun P1 with Kim-Wright once FRED publishes 9 Dec.
