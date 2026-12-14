@@ -96,3 +96,35 @@ Descriptive only. This is not a test and nothing above changes. The original E10
 | Kim-Wright | 2025-12-31 | 0.57 | 41st | 82nd | 90th |
 
 The level is high for the post-2008 era. The full-sample percentile understates it because term premia have trended down since 1990. The ACM level was already at the 97th percentile since 2015 on 31 Dec 2025 and barely changed in 2026, consistent with H1 (ACM ΔTP10 -2.4bp).
+
+## Live check P1 (9 Dec 2026)
+
+Recorded 14 Dec 2026 with `python -m src.live_p1` (output in `out/live_p1.json`; a row is logged in `out/runs.csv`). PREREG P1: one observation, no inference. It is not a test and is not in the BH family.
+
+**Data:** a refresh in `data/raw/refresh_2026-12-14/`; the frozen files are not edited.
+- **ACM:** NY Fed `ACMTermPremium.xls`, pulled 14 Dec 2026, last date 2026-12-10. Against the frozen file over the 9,206 overlapping days, the largest revision is 0.70bp (TP10), 0.73bp (RNY10) and 0.03bp (Y10), all on 2022-04-01.
+- **FRED:** read through the FRED API (Firecrawl's FRED provider), because fredgraph.csv kept resetting the connection from this session. Vintages are 12-14 Dec 2026.
+- **Kim-Wright:** THREEFYTP10 was last published for 2026-12-04, so **KW is not available for 9 Dec**.
+
+| Series | 8 Dec | 9 Dec | Change (bp) |
+|---|---|---|---|
+| DGS2 | 4.83 | 4.78 | **-5** |
+| DGS10 | 5.01 | 4.92 | **-9** |
+| DFII10 (real) | 2.88 | 2.81 | **-7** |
+| T10YIE (breakeven) | 2.13 | 2.11 | **-2** |
+| ACMY10 (zero) | 4.977 | 4.954 | **-2.32** |
+| ACMRNY10 (expected path) | 4.362 | 4.359 | **-0.31** |
+| ACMTP10 | 0.615 | 0.595 | **-2.01** |
+
+- **ACM identity:** ΔY10 = ΔRNY10 + ΔTP10, with a residual of 0.00bp.
+- **Model-free identity:** ΔDGS10 = ΔDFII10 + ΔT10YIE, -9 = -7 + -2, with a residual of 0.
+- **D1 share (PREREG deviation D1, ACM):** |ΔTP10| / (|ΔTP10| + |ΔRNY10|) = **0.87**. The 1994-2025 FOMC-day mean is 0.525.
+- **Trigger 4 (NOTE): FIRED.** The D1 share is above 0.5, and ΔTP10 is negative, the same sign as both ΔDGS10 and ΔACMY10.
+- **Alternative ratios, for comparison only (not the pre-registered definition):**
+  - |ΔTP10| / |ΔDGS10| = **0.22**. On this definition, trigger 4 would not fire.
+  - |ΔTP10| / |ΔACMY10| = 0.87.
+- **Par versus zero gap:** ΔDGS10 - ΔACMY10 = **-6.7bp**. Since 1990, 0.49% of days had a gap at least this large (median 0.62bp, 99th percentile 5.15bp). In the frozen data to 17 Nov, 2026 had two such days, with a maximum of 7.8bp. The cause was not investigated.
+- **Size of the term-premium move:** the 2026 daily SD of ΔACMTP10 is 3.84bp, and 57.3% of 2026 days had a larger absolute move than 2.01bp.
+- **H5a comparison:** the fitted ΔACMTP10 = -0.201 + 0.042 x (-5) = **-0.41bp**, against an actual -2.01bp, a residual of -1.60bp. The H5a slope was killed (BH 0.791), so the fitted line is a reference, not a forecast.
+
+**No verdict changes.**
