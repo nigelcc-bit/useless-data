@@ -278,7 +278,7 @@ Status: complete | Run: 2026-11-19 | Source: RESULTS.md
   topic: rates
   hypothesis: On Fed decision days, the term premium responds to policy news in the 2-year yield.
   verdict: killed
-  finding: On Fed decision days the term premium barely moved with policy news under the main model. A second model disagrees, and one live check remains.
+  finding: On Fed decision days the term premium barely moved with policy news under the main model. A second model disagrees. December live check recorded, one fragile observation, verdict unchanged.
   key_stats:
     - "main model slope 0.042, close to zero"
     - "second model slope 0.325"
@@ -289,7 +289,7 @@ Status: complete | Run: 2026-11-19 | Source: RESULTS.md
     - "β **0.325**, **t 12.9**"
   source_file: studies/11-2026-fed-path-vs-term-premium/RESULTS.md
   run_date: 2026-11-19
-  valid_until: 2026-12-09
+  valid_until: null
   owner: fx-115
   links_to: []
   people: []

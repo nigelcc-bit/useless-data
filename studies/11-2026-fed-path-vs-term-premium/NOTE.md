@@ -196,3 +196,37 @@ Any one weakens the path-driven reading; 1 and 2 together would overturn it.
 - **Traceability.** Every number traces to `out/*.csv`, `out/exhibits/*.csv`, or `data/raw/` via `src/load.py`. Test ledger: `out/tests_run.csv`; kill log: `out/killed_hypotheses.md`.
 
 *Nothing here is a trading recommendation.*
+
+---
+
+## Live check P1 (9 Dec 2026)
+
+Recorded 14 Dec 2026. One observation, no inference.
+
+- **Data:**
+  - ACM: NY Fed file pulled 14 Dec. Its last date is 10 Dec.
+  - FRED: DGS10, DGS2, DFII10 and T10YIE as of 12-13 Dec.
+  - Kim-Wright: published only to 4 Dec, so it is **not available** for 9 Dec.
+- Changes are 9 Dec close versus 8 Dec close, in bp.
+
+| | 10-year | Expected path (ACM RNY10) | Term premium (ACM TP10) | Real (DFII10) | Breakeven (T10YIE) |
+|---|---|---|---|---|---|
+| Change | **-9 (DGS10)**; -2.3 (ACM zero) | **-0.3** | **-2.0** | **-7** | **-2** |
+
+- **Trigger 4 fired** on the definition this note uses.
+  - The D1 share is |ΔTP| / (|ΔTP| + |ΔRNY|) = 2.0 / (2.0 + 0.3) = **0.87**, above 0.5.
+  - The term premium fell, the same direction as the 10-year.
+- **The term-premium move was small.**
+  - ACM's term premium fell 2.0bp. That is about half of its 2026 daily standard deviation (3.8bp), and 57% of 2026 days had a bigger move.
+  - The ACM fitted 10-year zero yield fell only 2.3bp, against 9bp for the par yield. A gap that large (6.7bp) occurred on only 0.5% of days since 1990. Its cause was not checked here.
+  - Measured against the 9bp par move, the term premium is **0.22** of it.
+- **Model-free cross-check:** the 9bp fall was mostly real yield (-7bp), with breakeven -2bp.
+- **H5a:** the fitted line, from the 2-year's -5bp, implies an ACM term-premium change of -0.4bp. The actual change was -2.0bp.
+
+Under the rule above, trigger 4 firing counts against the path-driven reading. It is one day, and the term premium explained under a quarter of the headline move. The study's verdicts are unchanged.
+
+**Trigger 4: fired, low reliability.** It fired on the defined D1 measure. But ACM's fitted 10-year captured only 2.3bp of the 9bp par move. A gap that size occurs on 0.5% of days, and its cause was not checked. So the reading is fragile.
+
+**Follow-up:**
+- Check the ACM fitted-versus-par gap for 9 Dec. Is it data timing, or a problem with the fit?
+- Rerun P1 with Kim-Wright once FRED publishes 9 Dec.

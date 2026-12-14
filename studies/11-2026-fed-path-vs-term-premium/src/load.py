@@ -25,8 +25,8 @@ def fixtures() -> dict:
         return yaml.safe_load(f)
 
 
-def _daily(name: str) -> pd.DataFrame:
-    df = pd.read_csv(RAW / name, dtype=str, keep_default_na=False)
+def _daily(name: str, raw: Path = RAW) -> pd.DataFrame:
+    df = pd.read_csv(Path(raw) / name, dtype=str, keep_default_na=False)
     df["date"] = pd.to_datetime(df["date"], format="%Y-%m-%d")
     df = df.set_index("date")
     return df.apply(lambda s: pd.to_numeric(s.replace({"": None, ".": None}), errors="raise")).astype(float)
@@ -37,9 +37,9 @@ def fred() -> pd.DataFrame:
     return _daily("fred_daily.csv")
 
 
-def acm() -> pd.DataFrame:
-    """NY Fed ACM daily: ACMYnn, ACMTPnn, ACMRNYnn (n = 01..10)."""
-    return _daily("acm_daily.csv")
+def acm(raw: Path = RAW) -> pd.DataFrame:
+    """NY Fed ACM daily: ACMYnn, ACMTPnn, ACMRNYnn (n = 01..10). ``raw`` selects a refresh folder."""
+    return _daily("acm_daily.csv", raw)
 
 
 def kim_wright() -> pd.DataFrame:
