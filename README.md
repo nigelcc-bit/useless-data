@@ -23,6 +23,7 @@ Nothing here is a trading recommendation.
 |---|---|---|
 | [2026-11-testing-nasdaq-bear-trap](studies/2026-11-testing-nasdaq-bear-trap/) | Does reclaiming a broken 6-month low ("bear trap") predict better returns than buying any similar dip? | **Historical tests final**: no forward-return edge in either index (36 tests, smallest p 0.09); reclaims 86% Nasdaq / 78% S&P; retests within 60 days 72% / 79%. **Live 2026 case interim**: retest and a further 10% leg both happened; 20% drawdown vs regained high open until 4 May 2027 |
 | [2026-11-flush-or-regime](studies/2026-11-flush-or-regime/) | After a violent AI-supply-chain decline, does the cross-section mean-revert (flush) or does leadership rotate (regime change)? | **Complete**: H1 inconclusive; H2 killed (K004); H3 unsupported (K003); H4 rejects; H5 prior only |
+| [2026-11-exhaustion-model](studies/2026-11-exhaustion-model/) | After a fast drawdown, what separates exhaustion from escalation (Fed stance, VIX timing, credit, Korea exports vs a price-state baseline)? | **Complete** (underpowered by design; live checks 8 Feb and 24 Feb 2027): 0 of 69 tests survive BH; all layers killed or underpowered; H4 not run (data gap); [report](studies/2026-11-exhaustion-model/report/REPORT.md) |
 | [11-2026-bandwidth-false-discovery](studies/11-2026-bandwidth-false-discovery/) | How much of a "pattern" found in stock data comes from the smoothing (KDE bandwidth) choice rather than real predictability? | **Complete**: spiky bandwidths manufacture fake edges on pure noise (supported); after costs every version lost 2005-2025 (killed); gross gap-down reversal weak; 2026 holdout inconclusive |
 | [11-2026-fed-path-vs-term-premium](studies/11-2026-fed-path-vs-term-premium/) | How much of the 2026 rise in the 10-year yield is the expected Fed path versus the term premium? | **Complete** (live check 9 Dec 2026): H1 path-driven; H3, H4a, H4b, H5a killed; H2, H5b prior only; [note](studies/11-2026-fed-path-vs-term-premium/NOTE.md) |
 | [11-2026-growth-value-derating](studies/11-2026-growth-value-derating/) | Why did the S&P 500 Growth forward P/E fall below Value's? | **Complete** (re-read after the 21 Dec 2026 style rebalance): rising forward EPS explains 95.5% of the de-rating; index reshuffle 5.7% (killed); pre-registered rule says inflated estimates (B) supported, at 50% confidence: cash conversion fell 21.1 points, but that metric cannot separate inflated earnings from heavy AI investment |
@@ -47,6 +48,7 @@ Nothing here is a trading recommendation.
 | 8 Jan 2027 | Growth vs Value: re-read after the 21 Dec style rebalance |
 | 10 Jan 2027 | Token pricing: forward test |
 | 5 Feb / 4 May 2027 | Bear trap live case: 60-day and 120-day windows close |
+| 8 Feb / 24 Feb 2027 | Exhaustion model: live checks |
 | 15 Feb 2027 | Micron regime read: finding expires (spell length re-checked weekly until then) |
 
 ## How a study runs
