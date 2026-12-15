@@ -1,0 +1,9 @@
+bar,actual,threshold,classification,points,note
+EPS,2.04,BEAT >= 1.93; MISS <= 1.85 (bar 1.89),BEAT,1,scored (EPS direction)
+"Capex (cash, quarter, USD bn)",30.825,HOT > 26; CONTAINED <= 22 (bar 22),CAPEX HOT,-1,scored
+FCF = OCF - capex (USD bn),-24.418,BETTER > -12; WORSE < -17 (bar -14.4),FCF WORSE,-1,scored
+Outside funding,see data/funding_quotes.md,PREREG outside-funding rule,FUNDING WORSE,-1,scored; PENDING NIGEL REVIEW; alternative FUNDING HELD gives score -1
+Capex guide FY27 (USD bn),90-95,90-95 guide,held,,"recorded, not scored"
+RPO (USD bn),638,664 at end FQ1,-26bn q/q (-3.9%),,"descriptive, not scored"
+Funding score,-3,range -3 to +3,,-3,alternative reading -1
+EPS direction,+1,,BEAT,1,P2 testable if signs differ
