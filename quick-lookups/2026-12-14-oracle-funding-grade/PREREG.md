@@ -150,3 +150,12 @@ All figures are in USD. "Release" means Oracle's FQ2 FY27 press release (investo
 - The funding bar depends on management wording, which is a judgement call. The rule above fixes the categories in advance, but not the reading.
 - One-day windows are contaminated by any same-day macro or sector news on 15 Dec. Any such news found is listed next to the verdict.
 - RPO is descriptive only.
+
+## Deviation 15 Dec 2026 (data source only)
+
+Written about 00:05 UTC on 15 Dec 2026 (19:05 ET on 14 Dec), after the print and before the 15 Dec US open. No 15 Dec regular-session price has been seen.
+
+- **Price source changes from Yahoo Finance to Interactive Brokers** (IBKR connector, `get_price_history`, contract ORCL 272800 on NYSE/SMART), at Nigel's request. This applies to every price used for scoring: ORCL, SPY, IGV, SMH, the ^NDX robustness line and the peers, and to the 252-day estimation window. The after-hours move on 14 Dec is taken from IBKR bars with `outside_rth = true`.
+- IBKR daily bars are unadjusted for dividends. If an ex-dividend date falls inside the estimation window or the event window for any ticker, the run-2 script records it and adjusts that return by the cash dividend; it does not switch back to Yahoo.
+- If IBKR does not cover an instrument (e.g. the ^NDX index), run 2 uses the nearest IBKR listing (QQQ for ^NDX) and labels the substitution, or falls back to Yahoo for that instrument only and says so.
+- **Nothing else changes:** bars, thresholds, predictions, the return window, the model, the sector ETF (IGV), the robustness lines and the implied move of record (14.9%) are exactly as locked above.
