@@ -48,3 +48,20 @@ Release table footnote (4), a line that is non-zero for the first time in FQ2 FY
 - **WORSE leg is met (rule 3):** the company quantifies a specific vendor-financing arrangement, a $15.7bn committed supplier facility (5.5% fixed, five-year amortisation, secured on equipment), plus $25bn of contracted vendor financing in total, presented as deferring capex cash outlays. Neither amount was stated in the Investor Day release text. The release also shows the first non-zero line for a supplier credit agreement.
 - **Both ways, so WORSE takes precedence** (PREREG rule) -> **FUNDING WORSE**.
 - **Alternative reading, for Nigel:** management says the bridge total (~$110bn, ~50%) is unchanged and only the split is new. If "new or larger" is read as requiring a bigger total than the Investor Day bridge, the WORSE leg fails and the bar is **FUNDING HELD**. If the Investor Day chart already showed ~$25bn of vendor financing, that strengthens the HELD reading. Either way, the funding score stays negative (see `outputs/bars_classified.csv`), so the sign tested in P1 does not depend on this call.
+
+## Q4. 10-Q for FQ2 FY27 (added in run 2, 15 Dec 2026)
+
+- **Speaker:** Oracle Corporation, Form 10-Q for the quarter ended 30 Nov 2026, filed 15 Dec 2026 (accepted 21:10 UTC, after the scored 15 Dec close), accession 0001193125-26-497485
+- **Source:** https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm (read via the Firecrawl Alexandria SEC EDGAR provider; sec.gov is not reachable directly from this session)
+
+Notes to the financial statements:
+
+> "Supplier Credit Agreement During the second quarter of fiscal 2027, we entered into a secured delayed draw term loan credit agreement with a supplier that provides for aggregate commitments of up to $15.7 billion (the Supplier Credit Agreement). Borrowings may be drawn in separate tranches through March 29, 2029, subject to customary conditions. Each tranche matures five years after its funding date and is repayable in 20 equal quarterly installments of princip[al ...]"
+
+> "These borrowings bear interest at a fixed annual rate of 5.50% and may only be used to fund specified equipment purchases for approved data center deployments and related transaction costs and aggregate borrowings may not exceed the purchase price of the equipment acquired or to be acquired with such borrowings. Obligations under the Supplier Credit Agreement are secured by first-priority liens on the financed equipment [...]"
+
+MD&A:
+
+> "As of November 30, 2026, no borrowings were outstanding under the Supplier Credit Agreement."
+
+**Effect on the run 1 reading:** none applied. The 10-Q confirms the call's description of the facility (amount, rate, five-year amortisation, secured on equipment) and adds that it was entered into during FQ2 and was undrawn at quarter end. It is a new, quantified vendor-financing arrangement for capex, which is the WORSE leg as read in run 1; whether it is "new or larger" than the Investor Day bridge is still the open question for Nigel. The 10-Q's six-month capex (59,324m) and OCF (29,510m) less FQ1 match the release's FQ2 figures, so the capex and FCF bars are unchanged.
