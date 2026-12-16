@@ -1,5 +1,7 @@
 # Run 1 (15 Dec 2026, about 00:10 UTC): bars classified, day-1 return NOT scored
 
+Note (16 Dec 2026): the funding review is closed; see RESULT.md and data/funding_quotes.md. This file records run 1 as it stood on 15 Dec.
+
 Day-1 return, AR, P1-P3 need the 15 Dec US close and are run 2. Nothing here is a verdict.
 
 | Bar | Actual | Threshold | Classification |
