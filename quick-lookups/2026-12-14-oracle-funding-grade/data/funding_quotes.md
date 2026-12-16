@@ -1,4 +1,4 @@
-# PENDING NIGEL REVIEW
+# Reviewed by Nigel 16 Dec 2026: FUNDING WORSE kept as pre-registered (precedence rule); the 10-Q shows the $15.7bn facility undrawn, which favours the alternative HELD reading; neither reading changes P1 or P2.
 
 Funding quotes for the outside-funding bar, Oracle FQ2 FY27 (call 14 Dec 2026, 5pm ET). Pulled about 00:10 UTC 15 Dec 2026 (run 1). Nigel may replace any quote here with his own; the classification in `outputs/bars_classified.csv` must then be re-run against the replacement.
 

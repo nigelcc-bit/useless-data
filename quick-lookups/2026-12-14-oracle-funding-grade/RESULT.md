@@ -4,7 +4,7 @@ Run 2026-12-15 (run 2, after the US close). Pre-registration: [`PREREG.md`](PRER
 
 Nothing here is a trading recommendation.
 
-> **PENDING NIGEL REVIEW:** the outside-funding classification (FUNDING WORSE) rests on a judgement about management wording, and `data/funding_quotes.md` is still marked PENDING NIGEL REVIEW. Both verdicts below are the same under the alternative reading (FUNDING HELD), so the review cannot flip them.
+> **Reviewed by Nigel 16 Dec 2026: FUNDING WORSE kept as pre-registered (precedence rule); the 10-Q shows the $15.7bn facility undrawn, which favours the alternative HELD reading; neither reading changes P1 or P2.**
 
 ```
 VERDICT P1: CONTRADICTED-ONCE | n = 1
@@ -36,7 +36,7 @@ P3 (descriptive, no verdict label): SMALLER
 | EPS (non-GAAP diluted) | BEAT >= 1.93; MISS <= 1.85 (bar 1.89) | 2.04 | **BEAT** (+1 EPS direction) | Release |
 | Capex (cash, quarter) | HOT > 26bn; CONTAINED <= 22bn (bar 22bn) | 30.825bn | **CAPEX HOT** (-1) | Release; 10-Q six months 59,324 less FQ1 28,499 |
 | FCF = OCF - capex | BETTER > -12bn; WORSE < -17bn (bar -14.4bn) | -24.418bn (OCF 6.407bn) | **FCF WORSE** (-1) | Release; 10-Q six-month OCF 29,510 less FQ1 23,103 |
-| Outside funding | PREREG outside-funding rule | quotes in `data/funding_quotes.md` | **FUNDING WORSE** (-1), PENDING NIGEL REVIEW; alt. HELD (+1) | Release, call transcript (third party), 10-Q |
+| Outside funding | PREREG outside-funding rule | quotes in `data/funding_quotes.md` | **FUNDING WORSE** (-1), Reviewed by Nigel 16 Dec 2026: FUNDING WORSE kept as pre-registered (precedence rule); the 10-Q shows the $15.7bn facility undrawn, which favours the alternative HELD reading; neither reading changes P1 or P2; alt. HELD (+1) | Release, call transcript (third party), 10-Q |
 | FY27 capex guide | recorded | 90-95bn | held | Release |
 | RPO | descriptive | 638bn | -26bn q/q (-3.9%) | Release; 10-Q |
 | **Funding score** | -3 to +3 | **-3** (alt. -1) | negative either way | |
@@ -93,7 +93,7 @@ The broad tape was down (SPY -1.27%, ^NDX -0.86%), so the market factor worked a
 - **n = 1.** The verdicts are SUPPORTED-ONCE / CONTRADICTED-ONCE labels only. One contradiction does not show that funding never matters.
 - **FCF bar from one unnamed aggregator** (Seeking Alpha / Mott Capital summary of a paywalled article). The miss is large (-24.4bn vs WORSE < -17bn), so any reasonable bar gives the same class.
 - **Capex bar is guide arithmetic** (TIKR), not consensus. Compound's 30.0bn model would still classify 30.825bn as HOT under the frozen > 26bn threshold.
-- **Funding wording is a judgement**, PENDING NIGEL REVIEW; both readings give a negative funding score, so P1 and P2 do not depend on it.
+- **Funding wording is a judgement**, Reviewed by Nigel 16 Dec 2026: FUNDING WORSE kept as pre-registered (precedence rule); the 10-Q shows the $15.7bn facility undrawn, which favours the alternative HELD reading; neither reading changes P1 or P2; both readings give a negative funding score, so P1 and P2 do not depend on it.
 - **Data source amendment:** prices are IBKR daily closes, not Yahoo adjusted closes (PREREG deviation, 15 Dec, before the open). IBKR bars are unadjusted; dividends with ex-dates in the window were added back (ORCL 4 x 0.50, SPY 4, IGV 1, SMH 1; `data/ibkr_daily/dividends.csv`). None fall on 15 Dec.
 - Absolute bars ignore relief versus fears (see rival explanation). Positioning was not measured.
 - Same-day macro news could only be read from headlines.
