@@ -1,11 +1,15 @@
 """Thanksgiving week and drawdown at entry. See PREREG.md (frozen 2026-11-26).
 
-Run from this folder:  python3 run.py
+Run from this folder:  python3 run.py [--end YYYY-MM-DD]
+Default --end 2026-11-25 reproduces the frozen run. A later --end (rerun) writes to
+data/rerun_<end>/ and outputs/rerun_<end>/ and adds outcome_2026.json; the frozen
+files and the 1950-2025 definitions are untouched.
 Downloads Yahoo ^GSPC and ^NDX daily closes (cached in data/raw/, not committed),
 writes small CSVs to data/, tables/charts to outputs/. Seed 7, 10,000 resamples.
 """
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import json
 import time
@@ -24,12 +28,18 @@ HERE = Path(__file__).parent
 RAW = HERE / "data" / "raw"
 DATA = HERE / "data"
 OUT = HERE / "outputs"
+FROZEN_END = "2026-11-25"
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--end", default=FROZEN_END)
+END = _ap.parse_args().end
+if END != FROZEN_END:
+    DATA = DATA / f"rerun_{END}"
+    OUT = OUT / f"rerun_{END}"
 for d in (RAW, DATA, OUT):
     d.mkdir(parents=True, exist_ok=True)
 
 SEED = 7
 N_DRAWS = 10_000
-END = "2026-11-25"
 GSPC_YEARS = range(1950, 2026)          # 1950-2025
 SPLIT = 1987                            # halves: <=1987 vs >=1988
 DD_LO, DD_HI = -0.20, -0.10
@@ -40,7 +50,8 @@ TRIALS: list[dict] = []
 
 # ------------------------------------------------------------------ data
 def fetch(symbol: str, start: str, end: str) -> pd.Series:
-    cache = RAW / f"yahoo_{symbol.replace('^', '_')}.json"
+    suffix = "" if END == FROZEN_END else f"_{END}"
+    cache = RAW / f"yahoo_{symbol.replace('^', '_')}{suffix}.json"
     if not cache.exists():
         p1 = int(pd.Timestamp(start, tz="UTC").timestamp())
         p2 = int((pd.Timestamp(end, tz="UTC") + pd.Timedelta(days=1)).timestamp())
@@ -375,6 +386,9 @@ def main():
     fig.tight_layout()
     fig.savefig(OUT / "c1_week_vs_null.png", dpi=150)
 
+    if END != FROZEN_END:
+        outcome_2026(ev, nev, ev_test)
+
     pd.set_option("display.width", 220)
     print(T[["id", "n", "observed", "null_median", "raw_p", "bh_p", "effect_half1", "effect_half2",
              "verdict_rule", "alt_reading"]]
@@ -382,6 +396,30 @@ def main():
     print(T[T.claim == "C3"][["id", "dd_hits", "dd_n", "other_hits", "other_n", "post_mean",
                               "ci90_lo", "ci90_hi"]].round(4).to_string(index=False))
     print(json.dumps(summary, indent=2, default=str))
+
+
+def outcome_2026(ev, nev, ev_test):
+    """2026 rerun: score the week, WB and BF against the frozen 1950-2025 base rates. Not a test."""
+    e = ev.loc[2026]
+    if pd.isna(e.get("week_ret", np.nan)):
+        return
+    out = {"end": END, "f0": str(e.f0), "wb": str(e.wb), "bf": str(e.bf), "week_days": int(e.week_days)}
+    for col, label in [("week_ret", "week"), ("wb_ret", "wednesday_before"), ("bf_ret", "black_friday")]:
+        hist = ev_test[col].dropna()
+        v = float(e[col])
+        out[label] = {
+            "return": v, "up": bool(v > 0),
+            "base_rate_up_1950_2025": float((hist > 0).mean()), "base_n": int(len(hist)),
+            "hist_median": float(hist.median()), "hist_mean": float(hist.mean()),
+            "pct_rank_1950_2025": float((hist < v).mean() + 0.5 * (hist == v).mean()),
+            "years_higher": int((hist > v).sum()),
+            "hist_p10": float(hist.quantile(0.10)), "hist_p90": float(hist.quantile(0.90)),
+        }
+    ne = nev.loc[2026]
+    if not pd.isna(ne.get("week_ret", np.nan)):
+        out["ndx_week"] = {"return": float(ne.week_ret), "up": bool(ne.week_ret > 0)}
+    (OUT / "outcome_2026.json").write_text(json.dumps(out, indent=2))
+    print(json.dumps(out, indent=2))
 
 
 if __name__ == "__main__":

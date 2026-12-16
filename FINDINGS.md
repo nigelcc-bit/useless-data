@@ -278,7 +278,7 @@ Status: complete | Run: 2026-11-19 | Source: RESULTS.md
   topic: rates
   hypothesis: On Fed decision days, the term premium responds to policy news in the 2-year yield.
   verdict: killed
-  finding: On Fed decision days the term premium barely moved with policy news under the main model. A second model disagrees, and one live check remains.
+  finding: On Fed decision days the term premium barely moved with policy news under the main model. A second model disagrees. December live check recorded, one fragile observation, verdict unchanged.
   key_stats:
     - "main model slope 0.042, close to zero"
     - "second model slope 0.325"
@@ -289,7 +289,7 @@ Status: complete | Run: 2026-11-19 | Source: RESULTS.md
     - "β **0.325**, **t 12.9**"
   source_file: studies/11-2026-fed-path-vs-term-premium/RESULTS.md
   run_date: 2026-11-19
-  valid_until: 2026-12-09
+  valid_until: null
   owner: fx-115
   links_to: []
   people: []
@@ -913,5 +913,75 @@ Status: complete | Run: 2026-11-30 | Source: studies/11-2026-retail-vs-funds-ai-
   valid_until: 2026-12-18
   owner: fx-115
   links_to: [ud-retail-vs-funds-ai-selloff-retail-absorbs]
+  people: []
+```
+
+## quick-lookups/2026-12-15-bank-bear-signal
+
+Status: complete | Run: 2026-12-15 | Source: quick-lookups/2026-12-15-bank-bear-signal/RESULT.md
+
+```yaml
+- id: ud-bank-bear-signal-downside
+  study: quick-lookups/2026-12-15-bank-bear-signal
+  type: quant
+  region: US
+  topic: equities
+  hypothesis: After bank stocks enter a bear market while the S&P 500 does not, the S&P 500 does worse than on comparable days.
+  verdict: weak
+  finding: Mixed, since six-month returns were not worse after bank bears, but a further 10% S&P drop followed 7 of 18 episodes, against 22.2% of comparable days.
+  key_stats:
+    - "S&P up 6.8% on average over 126 days after episodes, 4.5% on comparable days"
+    - "further 10% fall after 7 of 18 episodes, 22.2% of comparable days"
+  confidence: 55
+  numbers:
+    - "the S&P 500 averaged **+6.8%** over 126 days after an episode start, against +4.5% on matched days"
+    - "a further fall of 10% or more within 126 days followed **7 of 18 episodes (38.9%)**, against **22.2%** of matched days"
+  source_file: quick-lookups/2026-12-15-bank-bear-signal/RESULT.md
+  run_date: 2026-12-15
+  valid_until: null
+  owner: fx-115
+  links_to: [ud-bank-bear-signal-live-2026, ud-bank-bear-signal-x-claims]
+  people: []
+- id: ud-bank-bear-signal-live-2026
+  study: quick-lookups/2026-12-15-bank-bear-signal
+  type: quant
+  region: US
+  topic: equities
+  hypothesis: A bank bear market without an S&P 500 bear market is under way in December 2026.
+  verdict: supported
+  finding: Yes, bank stocks are 23.4% below their August high while the broad market is 10.7% below its own, so a new episode has started.
+  key_stats:
+    - "bank index 23.4% below its high"
+    - "broad market 10.7% below its high"
+  confidence: null
+  numbers:
+    - "**-23.4%**"
+    - "**-10.7%**"
+  source_file: quick-lookups/2026-12-15-bank-bear-signal/RESULT.md
+  run_date: 2026-12-15
+  valid_until: null
+  owner: fx-115
+  links_to: [ud-bank-bear-signal-downside]
+  people: []
+- id: ud-bank-bear-signal-x-claims
+  study: quick-lookups/2026-12-15-bank-bear-signal
+  type: quant
+  region: US
+  topic: equities
+  hypothesis: The X scan's episode count and median bank-bear length match our own data.
+  verdict: inconclusive
+  finding: Not under our definitions, which give 19 episodes and a median bank bear of 115 trading days; the source's definitions are unknown.
+  key_stats:
+    - "19 episodes since 1994 under our rule"
+    - "median bank bear of 115 trading days"
+  confidence: null
+  numbers:
+    - "our rule finds 19 episodes since 1994"
+    - "**115 trading days**"
+  source_file: quick-lookups/2026-12-15-bank-bear-signal/RESULT.md
+  run_date: 2026-12-15
+  valid_until: null
+  owner: fx-115
+  links_to: [ud-bank-bear-signal-downside]
   people: []
 ```
