@@ -167,3 +167,14 @@ The live cross is re-read at 21, 63 and 126 sessions after its entry (close 16 D
 - **Breadth:** the "74 sessions of weak breadth" claim cannot be checked, because no constituent data is available here.
 - **Skipped skill:** regime-read is optional and is not used.
 - **Published figures:** all come from second-hand X posts. None is used as an input.
+
+## Deviation 17 Dec 2026 (D1, handling of unmatchable events)
+
+Written after the first run of `run.py` stopped with an error at the first matched comparison. `outputs/events.csv` had been written before the error but was not read; no test statistic had been computed.
+
+- **D1.** The first counted event in each index falls before 252 sessions of data exist, so it has no 252-session drawdown and no bucket:
+  - NDX: 1986-09-19;
+  - Composite: 1971-11-22.
+- These events are excluded from the P2 matched comparisons and from the further-downside line.
+- They stay in the P1 counts and in P3 and P4, which need no bucket.
+- Nothing else changes.
