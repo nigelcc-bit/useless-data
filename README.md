@@ -1,5 +1,7 @@
 # useless-data
 
+> **Part of Nigel's research stack.** Map of every repo: [ATLAS.md](https://github.com/nigelcc-bit/octopus-brain/blob/main/ATLAS.md). AI agents: read [AGENTS.md](AGENTS.md) first.
+
 Pre-registered market research: equities, rates, AI-selloff positioning and crypto-economics. Every piece of work is a false-discovery controller: write the hypothesis and the kill rule first, count every test, and report what failed as prominently as what survived. Governing rules: [`RESEARCH_PROTOCOL.md`](RESEARCH_PROTOCOL.md). Every result is summarised in one machine-readable ledger, [`FINDINGS.md`](FINDINGS.md).
 
 Nothing here is a trading recommendation.
