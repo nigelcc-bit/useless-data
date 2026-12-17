@@ -1,0 +1,142 @@
+{
+  "flags": {
+    "ndx_splice": {
+      "kill_triggered": true,
+      "dates": [
+        [
+          "2003-02-13",
+          1.406
+        ]
+      ],
+      "used": "Yahoo ^NDX for all dates"
+    },
+    "comp_cross_dates_fred_only": [],
+    "comp_cross_dates_yahoo_only": []
+  },
+  "p2_label": "SUPPORTED",
+  "n_primary_126": 25,
+  "event_counts": {
+    "NDX-21": {
+      "all_incl_live": 26,
+      "with_r252": 25
+    },
+    "NDX-0": {
+      "all_incl_live": 26,
+      "with_r252": 25
+    },
+    "COMP-21": {
+      "all_incl_live": 34,
+      "with_r252": 33
+    },
+    "COMP-0": {
+      "all_incl_live": 34,
+      "with_r252": 33
+    }
+  },
+  "p1": {
+    "TheStreet 22 Composite 1971-2022": {
+      "published": 22,
+      "W0": 32,
+      "W21": 32,
+      "within_2": {
+        "W0": false,
+        "W21": false
+      }
+    },
+    "Lucas Costa 24 NDX since 1986": {
+      "published": 24,
+      "W0": 25,
+      "W21": 25,
+      "within_2": {
+        "W0": true,
+        "W21": true
+      }
+    },
+    "AEY 25 NDX since 1986": {
+      "published": 25,
+      "W0": 25,
+      "W21": 25,
+      "within_2": {
+        "W0": true,
+        "W21": true
+      }
+    },
+    "Kev 13 NDX since 2006": {
+      "published": 13,
+      "W0": 13,
+      "W21": 13,
+      "within_2": {
+        "W0": true,
+        "W21": true
+      }
+    }
+  },
+  "live": {
+    "set": "NDX-21",
+    "date": "2026-12-15",
+    "close": 25728.48046875,
+    "drawdown_252": -0.17601548114712962,
+    "bucket": "15-20%",
+    "gap_50_200": -0.0037108508375448546,
+    "slope200_20": 0.0056705615665424425,
+    "ff_m1": 3.88,
+    "ff_m7": 3.63,
+    "hiking": true,
+    "live": true,
+    "r21": NaN,
+    "r63": NaN,
+    "r126": NaN,
+    "r252": NaN,
+    "fall10_63": NaN,
+    "maxdd_126": NaN,
+    "gap_rank_abs_desc": 1,
+    "n_gap_ranked": 26
+  },
+  "analogues": [
+    {
+      "date": "1994-05-13",
+      "drawdown_252": -0.12816346831955316,
+      "slope200_20": 0.0031317749306301046,
+      "hiking": true,
+      "r21": 0.04796252049517569,
+      "r63": 0.046020685143308704,
+      "r126": 0.12286057794871486,
+      "r252": 0.34910818472849514,
+      "maxdd_126": -0.02421698439691533,
+      "distance": 0.7168222055085138
+    },
+    {
+      "date": "2005-04-29",
+      "drawdown_252": -0.12698925124766058,
+      "slope200_20": -0.0012203660736839206,
+      "hiking": true,
+      "r21": 0.09537759992427364,
+      "r63": 0.13092556035171654,
+      "r126": 0.0936988769301157,
+      "r252": 0.18699039838011244,
+      "maxdd_126": 0.0,
+      "distance": 0.9602325473675122
+    },
+    {
+      "date": "2006-06-15",
+      "drawdown_252": -0.10530987533448466,
+      "slope200_20": -0.0008053740656864816,
+      "hiking": true,
+      "r21": -0.057907400616350246,
+      "r63": 0.04453429468666381,
+      "r126": 0.15393135165512817,
+      "r252": 0.24244967013036622,
+      "maxdd_126": -0.07099892718654577,
+      "distance": 1.1763177207505713
+    }
+  ],
+  "rechecks": {
+    "21 sessions": "2027-01-19",
+    "63 sessions": "2027-03-19",
+    "126 sessions": "2027-06-21"
+  },
+  "data_end": {
+    "NDX": "2026-12-16",
+    "COMP": "2026-12-16"
+  }
+}
