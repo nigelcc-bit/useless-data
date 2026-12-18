@@ -985,3 +985,91 @@ Status: complete | Run: 2026-12-15 | Source: quick-lookups/2026-12-15-bank-bear-
   links_to: [ud-bank-bear-signal-downside]
   people: []
 ```
+
+## quick-lookups/2026-12-18-nasdaq-death-cross
+
+Status: complete | Run: 2026-12-17 | Source: RESULT.md
+
+```yaml
+- id: ud-nasdaq-death-cross-vs-matched
+  study: quick-lookups/2026-12-18-nasdaq-death-cross
+  type: quant
+  region: US
+  topic: equities
+  hypothesis: After a Nasdaq-100 death cross, returns are no different from days with the same drawdown and no cross.
+  verdict: supported
+  finding: Supported, since one-year returns were 21.67% after crosses against 19.87% on similar-drawdown days, and none of 20 tests survived correction.
+  key_stats:
+    - "one-year return 21.67% after crosses, 19.87% on matched days"
+    - "none of 20 tests significant after correction"
+  confidence: null
+  numbers:
+    - "We get **+21.67%** after crosses against **+19.87%** on matched days, at 252 sessions"
+    - "None of the 20 tests survives correction."
+  source_file: quick-lookups/2026-12-18-nasdaq-death-cross/RESULT.md
+  run_date: 2026-12-17
+  valid_until: null
+  owner: fx-115
+  links_to: [ud-nasdaq-death-cross-rising-200, ud-nasdaq-death-cross-hiking, ud-nasdaq-death-cross-live-2026]
+  people: []
+- id: ud-nasdaq-death-cross-rising-200
+  study: quick-lookups/2026-12-18-nasdaq-death-cross
+  type: quant
+  region: US
+  topic: equities
+  hypothesis: Death crosses with a rising 200-day average are followed by higher six-month returns than those with a falling one.
+  verdict: killed
+  finding: No, the rising group did worse, 10.9% against 14.7% over six months, and the gap is within noise.
+  key_stats:
+    - "six-month return 10.9% with a rising average, 14.7% with a falling one"
+  confidence: null
+  numbers:
+    - "126d mean +10.9% rising vs +14.7% falling"
+  source_file: quick-lookups/2026-12-18-nasdaq-death-cross/RESULT.md
+  run_date: 2026-12-17
+  valid_until: null
+  owner: fx-115
+  links_to: [ud-nasdaq-death-cross-vs-matched]
+  people: []
+- id: ud-nasdaq-death-cross-hiking
+  study: quick-lookups/2026-12-18-nasdaq-death-cross
+  type: quant
+  region: US
+  topic: equities
+  hypothesis: Death crosses during a Fed hiking cycle are followed by weaker six-month returns than other crosses.
+  verdict: weak
+  finding: The direction fits, 4.3% against 15.8% over six months, but only 8 hiking crosses exist and one loss in 2000 drives the gap.
+  key_stats:
+    - "six-month return 4.3% in hiking cycles, 15.8% otherwise"
+    - "8 hiking-cycle crosses"
+  confidence: null
+  numbers:
+    - "126d mean +4.3% hiking vs +15.8% not"
+    - "**P4, hiking cycle (8 events):**"
+    - "The hiking group's mean is pulled down by 2000-09-22 (-52.1% at 126 sessions)"
+  source_file: quick-lookups/2026-12-18-nasdaq-death-cross/RESULT.md
+  run_date: 2026-12-17
+  valid_until: null
+  owner: fx-115
+  links_to: [ud-nasdaq-death-cross-vs-matched]
+  people: []
+- id: ud-nasdaq-death-cross-live-2026
+  study: quick-lookups/2026-12-18-nasdaq-death-cross
+  type: quant
+  region: US
+  topic: equities
+  hypothesis: A Nasdaq-100 death cross printed in December 2026.
+  verdict: supported
+  finding: Yes, in mid-December, with the index 17.6% below its high and the long-term average still rising; outcomes are re-checked from January.
+  key_stats:
+    - "index 17.6% below its high at the cross"
+  confidence: null
+  numbers:
+    - "**-17.6%**"
+  source_file: quick-lookups/2026-12-18-nasdaq-death-cross/RESULT.md
+  run_date: 2026-12-17
+  valid_until: 2027-01-19
+  owner: fx-115
+  links_to: [ud-nasdaq-death-cross-vs-matched]
+  people: []
+```
