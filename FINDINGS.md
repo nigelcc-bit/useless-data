@@ -1,6 +1,6 @@
 # Findings: useless-data
 
-Last updated: 2026-12-01
+Last updated: 2026-12-15
 
 Nothing here is a trading recommendation.
 
@@ -703,6 +703,55 @@ Status: complete | Run: 2026-11-27 | Source: quick-lookups/2026-11-27-token-pric
   valid_until: null
   owner: fx-115
   links_to: [ud-token-pricing-crack]
+  people: []
+```
+
+## quick-lookups/2026-12-14-oracle-funding-grade
+
+Status: complete | Run: 2026-12-15 | Source: quick-lookups/2026-12-14-oracle-funding-grade/RESULT.md
+
+```yaml
+- id: ud-oracle-funding-grade-p1-funding-sign
+  study: quick-lookups/2026-12-14-oracle-funding-grade
+  type: quant
+  region: US
+  topic: equities
+  hypothesis: On Oracle's December 2026 earnings, the next-day stock-specific return moved in the direction of the funding numbers.
+  verdict: killed
+  finding: No, for this one event. Every funding number came in worse than the bar, yet Oracle rose 11.02% more than the market and software stocks implied.
+  key_stats:
+    - "funding score -3 on a scale of -3 to +3"
+    - "stock-specific return +11.02%, 3.95 times a normal day's noise"
+  confidence: null
+  numbers:
+    - "Funding score -3 (alt. reading -1) | abnormal return +11.02%, z = +3.95 -> signs differ"
+    - "| **Funding score** | -3 to +3 |"
+  source_file: quick-lookups/2026-12-14-oracle-funding-grade/RESULT.md
+  run_date: 2026-12-15
+  valid_until: null
+  owner: fx-115
+  links_to: [ud-oracle-funding-grade-p2-eps-vs-funding]
+  people: []
+- id: ud-oracle-funding-grade-p2-eps-vs-funding
+  study: quick-lookups/2026-12-14-oracle-funding-grade
+  type: quant
+  region: US
+  topic: equities
+  hypothesis: When Oracle's earnings beat but its funding numbers disappointed, the stock followed the funding numbers rather than earnings.
+  verdict: killed
+  finding: No, for this one event. Earnings per share beat and the stock rose sharply, following earnings rather than the weak funding numbers.
+  key_stats:
+    - "earnings per share 2.04 against a 1.89 bar"
+    - "raw one-day gain 9.86%"
+  confidence: null
+  numbers:
+    - "| EPS (non-GAAP diluted) | BEAT >= 1.93; MISS <= 1.85 (bar 1.89) | 2.04 |"
+    - "| ORCL raw | **+9.86%** (98.60 to 108.32) |"
+  source_file: quick-lookups/2026-12-14-oracle-funding-grade/RESULT.md
+  run_date: 2026-12-15
+  valid_until: null
+  owner: fx-115
+  links_to: [ud-oracle-funding-grade-p1-funding-sign]
   people: []
 ```
 

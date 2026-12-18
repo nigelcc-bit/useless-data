@@ -1,0 +1,7 @@
+item,brief_value_usd_bn,tenq_value_usd_m,tenq_line,check
+capital_expenditures,28.5,-28499,Condensed Consolidated Statements of Cash Flows: Capital expenditures,match
+net_cash_operating_activities,23.1,23103,Condensed Consolidated Statements of Cash Flows: Net cash provided by operating activities,match
+fcf_ocf_minus_capex,-5.4,-5396,computed 23103 - 28499,match
+customer_prepayments_increase,11.4,11363,Increase in deferred revenues from customer prepayments with significant financing component,match
+remaining_performance_obligations,664,664000,Note: Remaining performance obligations were $664 billion as of August 31 2026,match
+atm_equity_net_proceeds,,19900,Stockholders equity note: ATM Program fully utilized; 141 million shares; net proceeds $19.9 billion,context

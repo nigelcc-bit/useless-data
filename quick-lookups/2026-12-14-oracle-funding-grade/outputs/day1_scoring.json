@@ -1,0 +1,71 @@
+{
+  "event": "2026-12-15",
+  "price_source": "IBKR get_price_history daily closes (PREREG deviation 15 Dec 2026)",
+  "r_orcl_raw": 0.098580121703854,
+  "model_igv": {
+    "sector_etf": "IGV",
+    "n_est": 252,
+    "alpha": -0.001922204149484586,
+    "b_m": 2.1450306251891305,
+    "b_s": 0.8237352342613349,
+    "r2": 0.4811281423158331,
+    "resid_sd": 0.027928428336203383,
+    "ar": 0.11021722759394645,
+    "z": 3.9464171154619825,
+    "expected": -0.011637105890092448
+  },
+  "robustness_smh": {
+    "sector_etf": "SMH",
+    "n_est": 252,
+    "alpha": -0.0024165885758644858,
+    "b_m": 1.985964163499255,
+    "b_s": 0.19528210020792613,
+    "r2": 0.3396072306309452,
+    "resid_sd": 0.03150776468007944,
+    "ar": 0.12382324518188827,
+    "z": 3.9299279539235177,
+    "expected": -0.025243123478034275
+  },
+  "robustness_orcl_minus_ndx": 0.1071383509942686,
+  "r_ndx": -0.00855822929041461,
+  "r_qqq": -0.008341247230136073,
+  "r_spy": -0.0127037838922901,
+  "r_igv": 0.006249999999999867,
+  "r_smh": -0.012774778249132313,
+  "funding_score": -3,
+  "funding_score_alt": -1,
+  "eps_direction": 1,
+  "P1": "CONTRADICTED-ONCE",
+  "P1_alt_reading": "CONTRADICTED-ONCE",
+  "P2": "CONTRADICTED-ONCE",
+  "P2_alt_reading": "CONTRADICTED-ONCE",
+  "P3": "SMALLER",
+  "P3_ratio": 0.6616115550594228,
+  "noise_flag_abs_z_lt_1": false,
+  "robustness_sign_flip": {
+    "smh": false,
+    "ndx": false
+  },
+  "peers": {
+    "NVDA": {
+      "r": -0.03559294612522246,
+      "minus_ndx": -0.027034716834807848
+    },
+    "AVGO": {
+      "r": 0.005256807997242374,
+      "minus_ndx": 0.013815037287656984
+    },
+    "MU": {
+      "r": 0.004880686811329804,
+      "minus_ndx": 0.013438916101744414
+    },
+    "CRWV": {
+      "r": 0.04273072060682703,
+      "minus_ndx": 0.05128894989724164
+    },
+    "AMD": {
+      "r": 0.017845777233782112,
+      "minus_ndx": 0.02640400652419672
+    }
+  }
+}
