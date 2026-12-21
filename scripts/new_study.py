@@ -4,8 +4,8 @@
 Usage:
     python scripts/new_study.py <slug> [--area {equity,crypto}]
 
-Creates studies/MM-YYYY-<slug>/ (equity, default) or
-crypto-archives/studies/MM-YYYY-<slug>/ (crypto) from studies/_template/ (UTC month-year).
+Creates studies/YYYY-MM-<slug>/ (equity, default) or
+crypto-archives/studies/YYYY-MM-<slug>/ (crypto) from studies/_template/ (UTC year-month).
 """
 
 from __future__ import annotations
@@ -39,10 +39,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"invalid slug: {args.slug!r} (use kebab-case)", file=sys.stderr)
         return 2
     if re.match(r"^\d{2}-\d{4}-", slug) or re.match(r"^\d{4}-\d{2}-", slug):
-        print("pass the slug only; MM-YYYY- is added automatically", file=sys.stderr)
+        print("pass the slug only; YYYY-MM- is added automatically", file=sys.stderr)
         return 2
 
-    stamp = datetime.now(timezone.utc).strftime("%m-%Y")
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m")
     parent = ROOT / ("crypto-archives/studies" if args.area == "crypto" else "studies")
     dest = parent / f"{stamp}-{slug}"
     if dest.exists():
