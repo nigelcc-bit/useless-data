@@ -6,6 +6,59 @@ Pre-registered market research: equities, rates, AI-selloff positioning and cryp
 
 Nothing here is a trading recommendation.
 
+## Where this fits
+
+Public. Never put licensed, private or raw vendor data here. The full map is in [ATLAS.md](https://github.com/nigelcc-bit/octopus-brain/blob/main/ATLAS.md). This repo is the highlighted box.
+
+```mermaid
+flowchart LR
+    subgraph M["Methods"]
+        SK["llm-skills<br/>methods as skills"]
+        EV["octopus-evolve<br/>gates for edits"]
+    end
+    subgraph R["Research repos (public, frozen claims)"]
+        UD["useless-data<br/>studies and lookups"]
+        FW["fed-watchers<br/>Fed and macro"]
+        CL["cipher-lab<br/>cryptography labs"]
+    end
+    subgraph P["Private"]
+        VA["octopus-vault<br/>private reports"]
+        FD["octopus-fd-cache<br/>private raw data"]
+        TR["octopus-trades<br/>advisory agents"]
+    end
+    subgraph B["Readers"]
+        OB["octopus-brain<br/>daily monitor and site"]
+        DB["weird-discord-bots<br/>Discord bots"]
+        GB["Grok bots<br/>Iris and roster"]
+    end
+    SK --> UD & FW & CL
+    UD & FW & CL -- "exports and FINDINGS.md, read only" --> OB
+    UD & FW & CL -- "FINDINGS.md raw URLs" --> DB & GB
+    OB -- "api JSON" --> DB & GB
+    OB --> VA
+    FD -- "derived results only" --> VA
+    VA -- "archive lookups, read only" --> TR
+    EV -. "gates edits" .-> DB & TR & GB
+    classDef here fill:#1f6feb,color:#ffffff,stroke:#0b3d91,stroke-width:3px
+    class UD here
+```
+
+Solid arrows are data flowing one way. Dotted arrows are checks. Grok bots are a separate bot team in the Grok app; their roster is drafted in `octopus-evolve/bots/` and they only read.
+
+### Who uses this repo
+
+| Who | How |
+|---|---|
+| Claude Code | Builds studies and quick lookups on a branch, opens a PR. Never pushes to `main`. |
+| Nigel | Reviews and merges with a merge commit. |
+| Octopus Brain | Reads `exports/` and `FINDINGS.md` to re-test frozen claims daily. Read only. |
+| Grok bots, Discord bots | Read `FINDINGS.md` through raw GitHub URLs. Read only. |
+| octopus-vault | Receives the long reports built on these lookups. Reports are filed there, not here. |
+
+### Start here
+
+`FINDINGS.md`, then the study table below. Method rules: `RESEARCH_PROTOCOL.md`.
+
 ## What is in the repo
 
 | Folder | What it holds |
