@@ -28,7 +28,7 @@ Part of Nigel's research stack. **Map of every repo and how they connect: [ATLAS
 | `exports/` | Machine-readable triggers for Octopus Brain (see its `docs/EXPORT_CONTRACT.md`) |
 | `scripts/` | `new_study.py`, `prereg.py`, `check_findings.py` (CI) |
 
-**Folder names:** new studies use `YYYY-MM-<slug>`. Older ones use `MM-YYYY-<slug>` (the `11` is the month, not a study number); they keep their names so links and pre-registration hashes stay valid.
+**Folder names (final rule, all repos):** studies and reports are `YYYY-MM-<slug>`; quick lookups and dated notes are `YYYY-MM-DD-<slug>`. `scripts/new_study.py` creates the right name. Five older studies keep their original `MM-YYYY-<slug>` names (the `11` is the month, not a study number): `studies/11-2026-bandwidth-false-discovery`, `11-2026-fed-path-vs-term-premium`, `11-2026-growth-value-derating`, `11-2026-retail-vs-funds-ai-selloff` and `crypto-archives/studies/11-2026-quantum-exposed-supply`. They are not renamed because their paths are cited by `FINDINGS.md`, `exports/hypotheses/*.yaml` (read by Octopus Brain), a filed vault report and the bots, and frozen records cannot be edited. Do not create new `MM-YYYY-` folders.
 
 
 ## Rules for agents

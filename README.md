@@ -109,8 +109,8 @@ Solid arrows are data flowing one way. Dotted arrows are checks. Grok bots are a
 ## How a study runs
 
 ```bash
-python3 scripts/new_study.py <slug>                 # → studies/MM-YYYY-<slug>/
-python3 scripts/new_study.py <slug> --area crypto   # → crypto-archives/studies/MM-YYYY-<slug>/
+python3 scripts/new_study.py <slug>                 # → studies/YYYY-MM-<slug>/
+python3 scripts/new_study.py <slug> --area crypto   # → crypto-archives/studies/YYYY-MM-<slug>/
 ```
 
 1. Fill in `PREREG.md` (question, hypotheses, verdict rules, number of tests), then hash-lock and commit it on its own, before computing anything:
