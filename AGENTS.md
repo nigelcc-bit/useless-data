@@ -38,3 +38,4 @@ Part of Nigel's research stack. **Map of every repo and how they connect: [ATLAS
 - Never invent numbers. Every number in a finding is copied from its source file.
 - Style: verdict first, numbers in bold, no em dashes, no emojis.
 - New work: `scripts/new_study.py`, then `scripts/prereg.py` before any outcome. Run `python scripts/check_findings.py` and the tests before opening a PR.
+- A challenge to a finished study (for example from Cora) either changes nothing (log it) or makes a new version: copy the old result to `versions/vN/`, keep the result file as the current version, and add a row to the study's `REVISIONS.md`. Never overwrite silently. Full rule: [`RESEARCH_REVISIONS.md`](RESEARCH_REVISIONS.md).
