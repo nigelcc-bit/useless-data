@@ -1,0 +1,4 @@
+# Set by the Stage 1 gates: CONFIRMATORY if G1 to G5 pass and the smallest average effect at which
+# H1 comes out SUPPORTED 80% of the time under the full rule (PREREG Revision 1) is 4.0 points or
+# less, otherwise DESCRIPTIVE. That effect is 4.5 points.
+mode: DESCRIPTIVE

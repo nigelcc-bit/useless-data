@@ -1,0 +1,8 @@
+{
+  "file": "PREREG.md",
+  "sha256": "81fbb876692a53979f058793caee6823b02f3eb5f9f32ab4e64311e1ec11afb0",
+  "algo": "sha256",
+  "canonicalisation": "lf+rstrip+eol/v2",
+  "committed_utc": "2026-12-22T14:23:02+00:00",
+  "cipherlab_version": "0.1.0"
+}

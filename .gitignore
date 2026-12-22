@@ -23,3 +23,6 @@ quick-lookups/*/data/raw_forward/**
 
 # skills unpacked locally from llm-skills; not committed
 .claude/skills/
+
+# studies: raw source documents and price payloads stay local (manifest is committed)
+studies/2026-12-capex-who-gets-paid/data/raw/**
