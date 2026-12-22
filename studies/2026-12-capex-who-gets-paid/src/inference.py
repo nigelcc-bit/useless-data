@@ -6,6 +6,8 @@ every draw. (core/stats/wild_cluster_bootstrap.py does not impose the null and i
 """
 from __future__ import annotations
 
+from functools import lru_cache
+
 import numpy as np
 
 from .config import B, SEED
@@ -13,8 +15,11 @@ from .config import B, SEED
 WEBB = np.array([-np.sqrt(1.5), -1.0, -np.sqrt(0.5), np.sqrt(0.5), 1.0, np.sqrt(1.5)])
 
 
+@lru_cache(maxsize=16)
 def webb_draws(g: int, b: int = B, seed: int = SEED) -> np.ndarray:
-    return np.random.default_rng(seed).choice(WEBB, size=(b, g))
+    v = np.random.default_rng(seed).choice(WEBB, size=(b, g))
+    v.setflags(write=False)
+    return v
 
 
 class WCR:

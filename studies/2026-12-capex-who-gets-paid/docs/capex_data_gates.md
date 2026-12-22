@@ -1,6 +1,6 @@
 # Data gates
 
-**Final, 22 Dec 2026: G1 to G5 pass, the detectable effect is 3.3 points, so the mode is `CONFIRMATORY`.** No event-window return has been computed or read.
+**Revised 22 Dec 2026 (PREREG Revision 1): G1 to G5 pass, but the detectable effect under the full verdict rule is 4.5 points, above the 4.0 limit. The mode is `DESCRIPTIVE`.** The first version used the p-value alone (3.3 points) and gave `CONFIRMATORY`. No event-window return has been computed or read.
 
 | Gate | Result | Evidence |
 |---|---|---|
@@ -9,7 +9,7 @@
 | **G3 group size** | **PASS** | 26 raise dates over 13 seasons; 15 no-change dates over 8 seasons |
 | **G4 prices** | **PASS** | No missing close at T or T+1; splits covered; TXN and ADI equal Nasdaq on all 20 test days |
 | **G5 clashes** | **PASS (flagged)** | `data/clashes.csv`: 21 dates of kind (a), 12 of kind (b), 4 of kind (c) |
-| **G6 power** | **PASS: 3.3 points** (limit 4.0) | `docs/capex_power.json` |
+| **G6 power** | **ABOVE LIMIT: 4.5 points** (limit 4.0); 3.3 on the p-value alone | `docs/capex_power.json` |
 | **G7 time mix** | **PASS (reported): strongly uneven** | Table below |
 
 ## G1 timing
@@ -61,7 +61,17 @@ Sources: Microsoft and Alphabet call transcripts from their own sites, Meta rele
 
 - Noise ratio, 2016 to 2022 reporting dates against other days (83 dates): `CUS_MEM` 1.13, `CUS_GPU` 0.80, `GPU_MEM` 1.04. The larger of the ratio and 1.0 is used.
 - Rejection rate at a true zero, nominal 5%: 5.5%, 4.5% and 4.9% for H1, H2 and H3. Chance that Romano-Wolf at 0.10 rejects anything when all three effects are zero: 9.7%.
-- H1 power at raw p <= 0.05: 48% for a true effect of 2 points, 76% for 3, 91% for 4. The 80% point is **3.3 points**. Requiring the Romano-Wolf p <= 0.10 as well moves it to 3.4 points.
+- The H1 test with calendar-year fixed effects (stability check 4) rejects 4.2% of the time at a true zero, nominal 5%.
+- 80% point for H1, by how much of the rule must hold:
+
+| Rule | 2 pts | 3 pts | 4 pts | 5 pts | Detectable effect |
+|---|---|---|---|---|---|
+| Raw p <= 0.05 only (old figure) | 47.6% | 75.5% | 90.8% | 96.6% | **3.3** |
+| Plus Romano-Wolf p <= 0.10 | 44.8% | 74.4% | 90.1% | 96.2% | 3.4 |
+| Plus stability checks 1 to 3 | 43.1% | 74.0% | 90.0% | 96.2% | 3.4 |
+| **Plus check 4: full rule, H1 SUPPORTED** | 27.7% | 52.1% | 73.3% | 86.1% | **4.5** |
+
+- The simulated effect sits in custom silicon, so H3 always has a true effect of zero. **H3 power is not estimated.**
 
 ## G7 time mix
 
@@ -72,4 +82,4 @@ Sources: Microsoft and Alphabet call transcripts from their own sites, Meta rele
 | 2025 | 0 | 3 | 8 |
 | 2026 | 1 | 1 | 8 |
 
-No year has only one type, but 8 of the 15 no-change dates are in 2023 and 25 of the 26 raise dates are in 2024 to 2026. **The contrast is therefore largely a comparison between years.** Robustness checks 4 and 5 (year effects, reshuffling within year) carry most of the weight on this point.
+No year has only one type, but 8 of the 15 no-change dates are in 2023 and 25 of the 26 raise dates are in 2024 to 2026. **The contrast is therefore largely a comparison between years.** Stability check 4 (calendar-year fixed effects) now guards the verdict against this; robustness check 5 reshuffles within year. 2023 and 2026 each allow only 9 shuffles.

@@ -1,11 +1,15 @@
 """G6 power calculation and verdict reachability. Uses non-event days only.
 
-    python -m src.power            # docs/capex_power.json (about 70 s)
+    python -m src.power            # docs/capex_power.json
     python -m src.power --reach    # docs/capex_verdict_reachability.md, uses the draws saved by the first
+
+Both use all CPU cores. Detectable effect = full rule: H1 comes out SUPPORTED (PREREG Revision 1).
 """
 from __future__ import annotations
 
 import json
+import os
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 import pandas as pd
@@ -102,75 +106,120 @@ def main():
     res = oos_residuals(store, SAMPLE_START, SAMPLE_END, OUTCOMES, store.guarded).dropna()
     d, seas = ev["RAISE"].to_numpy(), ev["season"].to_numpy()
     keys = list(OUTCOMES)
-    eng = {k: WCR(d, seas, 1 / var[k]) for k in keys}
     rng = np.random.default_rng(SEED)
     draw = season_block_sampler(res, ev, store, rng)
     noise = np.stack([draw() * np.column_stack([np.sqrt(var[k]) * scale[k] for k in keys]) for _ in range(N_SIM)])
+    np.save(DATA / "raw" / "noise.npy", noise)
     # The effect is placed in custom silicon: it enters CUS_MEM and CUS_GPU, not GPU_MEM.
-    power = {k: {} for k in keys}
-    both, fwer = {}, None
-    for eff in range(0, 9):
-        hit, sig, anyrej = {k: 0 for k in keys}, 0, 0
-        for s in range(N_SIM):
-            ts = {k: eng[k].tstats(noise[s, :, j] + (eff if k != "GPU_MEM" else 0) * d) for j, k in enumerate(keys)}
-            p, rw = raw_p(ts), romano_wolf(ts)
-            for k in keys:
-                hit[k] += p[k] <= P_MAX
-            sig += p["CUS_MEM"] <= P_MAX and rw["CUS_MEM"] <= RW_MAX
-            anyrej += min(rw.values()) <= RW_MAX
-        for k in keys:
-            power[k][eff] = hit[k] / N_SIM
-        both[eff] = sig / N_SIM
-        if eff == 0:
-            fwer = anyrej / N_SIM
-    mde, mde_both = eighty_point(power["CUS_MEM"]), eighty_point(both)
+    R = {e: simulate(e * d) for e in range(9)}
+    power = {k: {e: float(np.mean(R[e]["p"][:, j] <= P_MAX)) for e in R} for j, k in enumerate(keys[:2])}
+    both = {e: float(R[e]["sig"].mean()) for e in R}
+    three = {e: float(np.mean(verdicts(R[e], 3) == "SUPPORTED")) for e in R}
+    full = {e: float(np.mean(verdicts(R[e], 4) == "SUPPORTED")) for e in R}
+    fe = {e: float(R[e]["check4"].mean()) for e in R}
+    size_fe = float(np.mean(R[0]["p_fe"] <= P_MAX))
+    mde_p, mde_full = eighty_point(power["CUS_MEM"]), eighty_point(full)
     out = {"noise_ratio": nr, "scale_used": scale, "n_events": len(ev), "n_raise": int(d.sum()),
-           "seasons": int(len(np.unique(seas))), "n_sim": N_SIM, "bootstrap_draws": B, "power_at_p05": power,
+           "seasons": int(len(np.unique(seas))), "n_sim": N_SIM, "bootstrap_draws": B,
            "median_event_sd_after_scaling": {k: float(np.median(np.sqrt(var[k])) * scale[k]) for k in keys},
-           "size_at_zero": {k: power[k][0] for k in keys}, "H1_power_with_romano_wolf": both, "familywise_error_at_zero_rw10": fwer,
-           "detectable_effect_H1": float(mde), "detectable_effect_H1_with_romano_wolf": float(mde_both),
-           "within_limit": bool(mde <= MDE_LIMIT)}
+           "size_at_zero_p05": {k: float(np.mean(R[0]["p"][:, j] <= P_MAX)) for j, k in enumerate(keys)},
+           "size_at_zero_p05_H1_year_fixed_effects": size_fe,
+           "familywise_error_at_zero_rw10": float(np.mean(R[0]["rw_min"] <= RW_MAX)),
+           "note": "The simulated effect sits in custom silicon, so GPU_MEM (H3) always has a true effect of zero. H3 power is not estimated.",
+           "power_p05_only": power, "H1_p05_and_romano_wolf": both, "H1_supported_three_checks": three,
+           "H1_supported_full_rule": full, "H1_passes_check_4": fe,
+           "detectable_effect_H1_full_rule": finite(mde_full), "detectable_effect_H1_p_only": finite(mde_p),
+           "detectable_effect_H1_p_and_romano_wolf": finite(eighty_point(both)),
+           "detectable_effect_H1_three_checks": finite(eighty_point(three)),
+           "limit": MDE_LIMIT, "within_limit": bool(mde_full <= MDE_LIMIT)}
     (DOCS / "capex_power.json").write_text(json.dumps(out, indent=2) + "\n")
     print(json.dumps(out, indent=1))
-    np.save(DATA / "raw" / "noise.npy", noise)
 
 
-def reach_main():
+NAMES = ["DESCRIPTIVE ONLY", "FRAGILE", "SUPPORTED", "OPPOSITE SIGN", "NOT RESOLVED"]
+
+
+def finite(x):
+    """JSON has no infinity: None means 80% is not reached at any effect up to 8 points."""
+    return float(x) if np.isfinite(x) else None
+
+
+def _chunk(args):
+    """One block of simulations: H1's p, Romano-Wolf p and four checks through the locked code."""
+    shift, lo, hi = args
     _, ev, var = setup()
-    reach(ev, var, np.load(DATA / "raw" / "noise.npy"), list(OUTCOMES), ev["RAISE"].to_numpy(), ev["season"].to_numpy())
+    noise = np.load(DATA / "raw" / "noise.npy", mmap_mode="r")
+    keys, d, seas = list(OUTCOMES), ev["RAISE"].to_numpy(), ev["season"].to_numpy()
+    cl, yr, k = ev["clash_a"].to_numpy(bool), ev["event_date"].dt.year.to_numpy(), HYPOTHESES["H1"]
+    eng = {q: WCR(d, seas, 1 / var[q]) for q in keys}
+    out = []
+    for s in range(lo, hi):
+        ys = {q: noise[s, :, j] + (shift if q != "GPU_MEM" else 0) for j, q in enumerate(keys)}
+        ts = {q: eng[q].tstats(ys[q]) for q in keys}
+        p, rw = raw_p(ts), romano_wolf(ts)
+        c, det = stability(ys[k], d, seas, 1 / var[k], cl, yr, detail=True)
+        out.append([*(p[q] for q in keys), rw[k], min(rw.values()), eng[k].estimate(ys[k])[0], *c, det["p_year_fe"]])
+    return out
 
 
-def reach(ev, var, noise, keys, d, seas, n=400):
-    """Real event structure through the real verdict function. H1 and H2 effects are set to the
-    stated value; H3 = H1 - H2 follows the identity with noise, i.e. a true effect of 0."""
-    rows, cl = [], ev["clash_a"].to_numpy(bool)
-    raises = np.flatnonzero(d == 1)
-    eng = {k: WCR(d, seas, 1 / var[k]) for k in keys}
-    names = ["DESCRIPTIVE ONLY", "FRAGILE", "SUPPORTED", "OPPOSITE SIGN", "NOT RESOLVED"]
-    even = d.astype(float)
-    clash_only = d * cl * len(raises) / max(1, int((d * cl).sum()))     # same average effect, clash dates only
-    for mode, eff, shape, label in [("CONFIRMATORY", -8, even, "even"), ("CONFIRMATORY", 0, even, "even"), ("CONFIRMATORY", 8, even, "even"),
-                                    ("DESCRIPTIVE", 8, even, "even"), ("CONFIRMATORY", 3, even, "even"),
-                                    ("CONFIRMATORY", 3, clash_only, "all on memory-clash dates")]:
-        cnt = dict.fromkeys(names, 0)
-        for s in range(n):
-            ys = {k: noise[s, :, j] + (eff if k != "GPU_MEM" else 0) * shape for j, k in enumerate(keys)}
-            ts = {k: eng[k].tstats(ys[k]) for k in keys}
-            p, rw = raw_p(ts), romano_wolf(ts)
-            k = HYPOTHESES["H1"]
-            b = eng[k].estimate(ys[k])[0]
-            sig = p[k] <= P_MAX and rw[k] <= RW_MAX
-            st = all(stability(ys[k], d, seas, 1 / var[k], cl)) if sig else False
-            cnt[verdict(mode, b, p[k], rw[k], st)] += 1
-        rows.append((mode, eff, label, cnt))
+def simulate(shift, n=N_SIM) -> dict:
+    """`shift` (one number per date) is added to CUS_MEM and CUS_GPU in every simulation."""
+    w = os.cpu_count() or 1
+    cut = np.linspace(0, n, 4 * w + 1).astype(int)
+    with ProcessPoolExecutor(w) as ex:
+        a = np.array([r for ch in ex.map(_chunk, [(np.asarray(shift, float), i, j) for i, j in zip(cut, cut[1:])]) for r in ch])
+    return {"p": a[:, :3], "rw": a[:, 3], "rw_min": a[:, 4], "b": a[:, 5], "checks": a[:, 6:10].astype(bool),
+            "check4": a[:, 9].astype(bool), "p_fe": a[:, 10], "sig": (a[:, 0] <= P_MAX) & (a[:, 3] <= RW_MAX)}
+
+
+def verdicts(r: dict, n_checks: int, mode="CONFIRMATORY") -> np.ndarray:
+    return np.array([verdict(mode, b, p[0], rw, bool(c[:n_checks].all())) for b, p, rw, c in zip(r["b"], r["p"], r["rw"], r["checks"])])
+
+
+def year_gap(ev, w, target: float) -> tuple[np.ndarray, float]:
+    """A level shift for every 2024-2026 date against 2023, the same for raise and no-change dates,
+    sized so that the pooled b is `target` while every within-year effect is zero."""
+    late = (ev["event_date"].dt.year >= 2024).to_numpy(float)
+    d = ev["RAISE"].to_numpy()
+    step = target / WCR(d, ev["season"].to_numpy(), w, b=1).estimate(late)[0]
+    return step * late, float(step)
+
+
+def reach_main(n=N_SIM):
+    _, ev, var = setup()
+    d, cl = ev["RAISE"].to_numpy(), ev["clash_a"].to_numpy(bool)
+    clash_only = d * cl * d.sum() / (d * cl).sum()                     # same average effect, clash dates only
+    cases = [("CONFIRMATORY", "-8, even", -8 * d), ("CONFIRMATORY", "0", 0 * d), ("CONFIRMATORY", "+8, even", 8 * d),
+             ("DESCRIPTIVE", "+8, even", 8 * d), ("CONFIRMATORY", "+3, even", 3 * d),
+             ("CONFIRMATORY", "+3, all on memory-clash dates", 3 * clash_only)]
+    head = " | ".join(NAMES) + " |"
     L = ["# Verdict reachability (H1, simulated data)", "",
-         f"Real event dates, `RAISE` vector, seasons and weights; season-blocked non-event residuals; {n} simulations per row. "
-         "Written by `src/power.py`; no event-window return is used. In the +8 and -8 rows H1 and H2 carry the effect and H3 is zero.", "",
-         "| Mode | True average effect (pts) | How it is spread over raise dates | " + " | ".join(names) + " |", "|---|---|---|" + "---|" * 5]
-    for mode, eff, label, c in rows:
-        L.append(f"| {mode} | {eff:+d} | {label} | " + " | ".join(f"{c[x] / n:.1%}" for x in names) + " |")
-    ok = all(any(c[x] for *_, c in rows) for x in names)
-    L += ["", f"Every verdict row reached at least once: **{'yes' if ok else 'NO'}**."]
+         f"Real event dates, `RAISE` vector, seasons and weights; season-blocked non-event residuals; {n} simulations per row, through the "
+         "real verdict function with all four stability checks. Written by `src/power.py`; no event-window return is used. "
+         "H1 and H2 carry the effect and H3 is zero.", "",
+         "| Mode | True average effect (pts) and spread over raise dates | " + head, "|---|---|" + "---|" * 5]
+    seen = set()
+    row = lambda v: " | ".join(f"{np.mean(v == x):.1%}" for x in NAMES) + " |"  # noqa: E731
+    for mode, label, shift in cases:
+        v = verdicts(simulate(shift, n), 4, mode)
+        seen |= set(v)
+        L.append(f"| {mode} | {label} | {row(v)}")
+    L += ["", f"Every verdict row reached at least once: **{'yes' if seen == set(NAMES) else 'NO'}**.", "",
+          "## Pure year gap", "",
+          "Zero effect inside every calendar year. All 2024 to 2026 dates, raise and no-change alike, are shifted against 2023 by a constant "
+          "sized so that the pooled `b` is +3 or -3. Any SUPPORTED or OPPOSITE SIGN here is a false positive. `CONFIRMATORY` rule.", "",
+          "| Pooled b (pts) | Year shift (pts) | Checks used | " + head + " Wrong confirmatory verdicts |", "|---|---|---|" + "---|" * 6]
+    worst = 0.0
+    for target in (3, -3):
+        shift, step = year_gap(ev, 1 / var["CUS_MEM"], target)
+        r = simulate(shift, n)
+        for c in (3, 4):
+            v = verdicts(r, c)
+            bad = float(np.isin(v, ["SUPPORTED", "OPPOSITE SIGN"]).mean())
+            worst = max(worst, bad) if c == 4 else worst
+            L.append(f"| {target:+d} | {step:+.2f} | {'three' if c == 3 else 'four'} | {row(v)} {bad:.1%} |")
+    L += ["", f"Stop rule: with four checks, at most 10% of runs may be SUPPORTED or OPPOSITE SIGN. Largest share: **{worst:.1%}**, "
+          f"**{'within the rule' if worst <= 0.10 else 'STOP'}**."]
     (DOCS / "capex_verdict_reachability.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

@@ -96,6 +96,9 @@ def test_stage2_dry_run_on_simulated_prices(tmp_path, monkeypatch):
     assert res["H1"]["verdict"] == "SUPPORTED" and res["H1"]["b"] == pytest.approx(10, abs=2.5)
     assert res["H3"]["verdict"] == "NOT RESOLVED"
     assert {"H1", "H2", "H3", "M1"} <= set(t.index) and all(f"R{i}-H1" in t.index for i in range(1, 10))
+    assert len(res["H1"]["stability"]) == 4 and {"H1-S4", "H2-S4", "H3-S4"} <= set(t.index)
+    r8 = t.loc["R8-H1"]                                   # refit: estimate and interval, never a p-value
+    assert "Student-t refit" in r8["description"] and np.isnan(r8["raw_p"]) and r8["lo"] < r8["effect"] < r8["hi"]
     assert (tmp_path / "capex_events.csv").exists() and (tmp_path / "loso_h1.csv").exists()
 
 
@@ -113,12 +116,48 @@ def test_mode_follows_from_the_gates():
 
     import yaml
 
-    from src.config import DOCS, MDE_LIMIT
+    from src.config import DOCS, MDE_LIMIT, POWER
+    pw = json.loads((DOCS / "capex_power.json").read_text())
+    full = pw["detectable_effect_H1_full_rule"]
+    assert pw["limit"] == MDE_LIMIT == 4.0 and pw["within_limit"] == (full is not None and full <= MDE_LIMIT)
+    assert (pw["H1_supported_full_rule"]["4"] >= POWER) == pw["within_limit"]
     r = pd.read_csv(DATA / "releases.csv")
     s = regression_sample(EV)
     pc = pd.read_csv(DATA / "price_check_days.csv")
     ok = (r["timing_shown"].all() and (r["release_time_et"] >= "16:00").all() and len(r) == 64
           and all(((s["RAISE"] == v).sum() >= 8 and s.loc[s["RAISE"] == v, "season"].nunique() >= 5) for v in (0, 1))
           and pc[["TXN_diff_pct", "ADI_diff_pct"]].abs().max().max() < 0.5 and len(pc) == 20
-          and json.loads((DOCS / "capex_power.json").read_text())["detectable_effect_H1"] <= MDE_LIMIT)
+          and json.loads((DOCS / "capex_power.json").read_text())["within_limit"])
     assert yaml.safe_load((STUDY / "config" / "mode.yaml").read_text())["mode"] == ("CONFIRMATORY" if ok else "DESCRIPTIVE")
+
+
+def test_check_4_catches_a_pure_year_gap():
+    """No effect inside any year, a level shift from 2024: pooled b is +3, the fixed-effects b is 0."""
+    from src.power import year_gap
+    from src.stability import stability, year_dummies
+    S = regression_sample(EV)
+    d, g, yr, w = S["RAISE"].to_numpy(), S["season"].to_numpy(), S["event_date"].dt.year.to_numpy(), np.ones(len(S))
+    shift, _ = year_gap(S, w, 3)
+    assert WCR(d, g, w, b=9).estimate(shift)[0] == pytest.approx(3)
+    assert WCR(d, g, w, X0=year_dummies(yr), b=9).estimate(shift)[0] == pytest.approx(0, abs=1e-9)
+    noise = np.random.default_rng(3).normal(0, .2, len(S))
+    noise -= d * WCR(d, g, w, X0=year_dummies(yr), b=9).estimate(noise)[0]      # exactly zero within years
+    c, det = stability(shift + noise, d, g, w, S["clash_a"], yr, detail=True)
+    assert not c[3] and abs(det["b_year_fe"]) < 1e-9
+    c, det = stability(4 * d + noise, d, g, w, S["clash_a"], yr, detail=True)
+    assert all(c) and det["b_year_fe"] == pytest.approx(4)
+
+
+def test_size_of_the_year_fixed_effects_test():
+    from src.stability import year_dummies
+    S = regression_sample(EV)
+    m = WCR(S["RAISE"], S["season"], X0=year_dummies(S["event_date"].dt.year), b=1999)
+    rng = np.random.default_rng(13)
+    assert 0.03 <= np.mean([m.p_value(rng.normal(size=len(S))) <= 0.05 for _ in range(3000)]) <= 0.07
+
+
+def test_within_year_shuffle_counts():
+    from math import comb
+    S = regression_sample(EV)
+    n = {y: comb(len(g), int(g["RAISE"].sum())) for y, g in S.groupby(S["event_date"].dt.year)}
+    assert n == {2023: 9, 2024: 220, 2025: 165, 2026: 9}

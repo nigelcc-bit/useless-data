@@ -19,14 +19,14 @@ from .config import (AI_BASKET, AVGO_ONLY, B, DATA, HYPOTHESES, OUT, OUTCOMES, S
 from .events import load_events, regression_sample
 from .inference import WCR, romano_wolf
 from .prices import PriceStore, abnormal, fit_window, spread
-from .stability import enough, one_test, stability
+from .stability import enough, one_test, stability, year_dummies
 from .verdict import LEDGER_VALUE, verdict
 
 BASKET = (AI_BASKET, ("SPY",))
 
 
 def student_t_fit(y, d, w):
-    """R8: weighted Student-t regression by maximum likelihood; returns b, se, dof and tail weights."""
+    """R8, Student-t refit: weighted Student-t regression by maximum likelihood; returns b, se, dof and tail weights."""
     s = 1 / np.sqrt(np.asarray(w) / np.mean(w))
 
     def nll(th):
@@ -112,13 +112,15 @@ def main(argv=None):
         rw = romano_wolf({h: WCR(d, seas, 1 / S[k + "_var"].to_numpy()).tstats(S[k]) for h, k in HYPOTHESES.items()})
     for h, k in HYPOTHESES.items():
         r = fam[h]
-        checks, det = stability(S[k], d, seas, 1 / S[k + "_var"].to_numpy(), S["clash_a"], detail=True)
+        checks, det = stability(S[k], d, seas, 1 / S[k + "_var"].to_numpy(), S["clash_a"], yr, detail=True)
         v = verdict(mode, r["b"], r["p"], rw[h], all(checks))
         res[h] = r | {"outcome": k, "rw_p": float(rw[h]), "stability": checks, "verdict": v, "ledger_value": LEDGER_VALUE[v],
                       "influential_date": str(S["event_date"].iloc[det["influential_index"]].date()),
-                      "p_without_influential": det["p_without_influential"], "b_without_clash_a": det["b_without_clash_a"]}
+                      "p_without_influential": det["p_without_influential"], "b_without_clash_a": det["b_without_clash_a"],
+                      "b_year_fe": det["b_year_fe"], "p_year_fe": det["p_year_fe"]}
         led[list(HYPOTHESES).index(h)]["rw_p"] = float(rw[h])
         log(f"{h}-S2", h, "stability: most influential date dropped", {"b": np.nan, "p": det["p_without_influential"], "n": r["n"] - 1}, "stability")
+        log(f"{h}-S4", h, "stability: calendar-year fixed effects", {"b": det["b_year_fe"], "p": det["p_year_fe"], "n": r["n"]}, "stability")
         if h == "H1":
             pd.Series(det["loso"], name="b").rename_axis("season_dropped").to_csv(OUT / "loso_h1.csv")
     res["M1"] = log("M1", "M1", "AI basket minus SPY", one_test(S["M1"], d, seas, 1 / S["M1_var"].to_numpy()), "signal-check")
@@ -130,15 +132,15 @@ def main(argv=None):
         if h == "H1":
             log("R2-H1", h, "AVGO alone as custom silicon", one_test(S["AVGO_MEM"], d, seas, 1 / S["AVGO_MEM_var"].to_numpy()), "robustness")
         log(f"R3-{h}", h, "unweighted", one_test(y, d, seas), "robustness")
-        X0 = pd.get_dummies(yr).to_numpy(float)
+        X0 = year_dummies(yr)
         log(f"R4-{h}", h, "calendar-year fixed effects", one_test(y, d, seas, w, X0=X0), "robustness")
         log(f"R5-{h}", h, "RAISE permuted within calendar year", {"b": res[h]["b"], "p": permutation_p(y, d, w, yr) if enough(d) else np.nan, "n": len(y)}, "robustness")
         log(f"R6-{h}", h, "Type F events removed", ok(~S["has_F"].to_numpy(bool)), "robustness")
         log(f"R7-{h}", h, "all G5 clash dates removed", ok(~S[["clash_a", "clash_b", "clash_c"]].any(axis=1).to_numpy()), "robustness")
         b, se, nu, tw = student_t_fit(y, d, w)
         low = [str(S["event_date"].iloc[i].date()) for i in np.argsort(tw)[:5]]
-        log(f"R8-{h}", h, f"Student-t errors (dof {nu:.1f}); lowest-weight dates {', '.join(low)}",
-            {"b": b, "p": float(2 * stats.norm.sf(abs(b / se))), "n": len(y), "lo": b - 1.96 * se, "hi": b + 1.96 * se}, "robustness")
+        log(f"R8-{h}", h, f"Student-t refit (dof {nu:.1f}); normal-approximation interval; lowest-weight dates {', '.join(low)}",
+            {"b": b, "p": np.nan, "n": len(y), "lo": b - 1.96 * se, "hi": b + 1.96 * se}, "robustness")
         Q = regression_sample(E, "signal_noQ")
         log(f"R9-{h}", h, "word-only (Type Q) codes set to 0", one_test(Q[k], Q["RAISE"], Q["season"], 1 / Q[k + "_var"].to_numpy()), "robustness")
     pd.DataFrame(led).to_csv(OUT / "tests_run.csv", index=False)

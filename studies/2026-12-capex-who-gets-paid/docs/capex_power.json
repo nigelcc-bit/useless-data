@@ -32,7 +32,20 @@
   "seasons": 16,
   "n_sim": 2000,
   "bootstrap_draws": 9999,
-  "power_at_p05": {
+  "median_event_sd_after_scaling": {
+    "CUS_MEM": 2.9579055496544555,
+    "CUS_GPU": 2.395248807950924,
+    "GPU_MEM": 3.051938254820473
+  },
+  "size_at_zero_p05": {
+    "CUS_MEM": 0.0545,
+    "CUS_GPU": 0.0445,
+    "GPU_MEM": 0.0485
+  },
+  "size_at_zero_p05_H1_year_fixed_effects": 0.0415,
+  "familywise_error_at_zero_rw10": 0.097,
+  "note": "The simulated effect sits in custom silicon, so GPU_MEM (H3) always has a true effect of zero. H3 power is not estimated.",
+  "power_p05_only": {
     "CUS_MEM": {
       "0": 0.0545,
       "1": 0.164,
@@ -54,30 +67,9 @@
       "6": 0.976,
       "7": 0.9865,
       "8": 0.992
-    },
-    "GPU_MEM": {
-      "0": 0.0485,
-      "1": 0.0485,
-      "2": 0.0485,
-      "3": 0.0485,
-      "4": 0.0485,
-      "5": 0.0485,
-      "6": 0.0485,
-      "7": 0.0485,
-      "8": 0.0485
     }
   },
-  "median_event_sd_after_scaling": {
-    "CUS_MEM": 2.9579055496544555,
-    "CUS_GPU": 2.395248807950924,
-    "GPU_MEM": 3.051938254820473
-  },
-  "size_at_zero": {
-    "CUS_MEM": 0.0545,
-    "CUS_GPU": 0.0445,
-    "GPU_MEM": 0.0485
-  },
-  "H1_power_with_romano_wolf": {
+  "H1_p05_and_romano_wolf": {
     "0": 0.044,
     "1": 0.143,
     "2": 0.4485,
@@ -88,8 +80,43 @@
     "7": 0.9935,
     "8": 0.999
   },
-  "familywise_error_at_zero_rw10": 0.097,
-  "detectable_effect_H1": 3.295081967213115,
-  "detectable_effect_H1_with_romano_wolf": 3.3566878980891723,
-  "within_limit": true
+  "H1_supported_three_checks": {
+    "0": 0.018,
+    "1": 0.134,
+    "2": 0.4315,
+    "3": 0.74,
+    "4": 0.8995,
+    "5": 0.962,
+    "6": 0.982,
+    "7": 0.9935,
+    "8": 0.999
+  },
+  "H1_supported_full_rule": {
+    "0": 0.0075,
+    "1": 0.0775,
+    "2": 0.277,
+    "3": 0.521,
+    "4": 0.733,
+    "5": 0.861,
+    "6": 0.9235,
+    "7": 0.9585,
+    "8": 0.9765
+  },
+  "H1_passes_check_4": {
+    "0": 0.0935,
+    "1": 0.1895,
+    "2": 0.381,
+    "3": 0.596,
+    "4": 0.7755,
+    "5": 0.884,
+    "6": 0.9355,
+    "7": 0.963,
+    "8": 0.9775
+  },
+  "detectable_effect_H1_full_rule": 4.5234375,
+  "detectable_effect_H1_p_only": 3.295081967213115,
+  "detectable_effect_H1_p_and_romano_wolf": 3.3566878980891723,
+  "detectable_effect_H1_three_checks": 3.376175548589342,
+  "limit": 4.0,
+  "within_limit": false
 }
