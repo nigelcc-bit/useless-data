@@ -1,0 +1,33 @@
+event_date,kind,name,time_et,source
+2023-04-25,a,SKHYNIX,2023-04-25 20:00,company site
+2023-04-26,a,SAMSUNG,2023-04-26 19:40,newsroom earnings tag page
+2023-04-27,b,INTC,2023-04-27 16:01,company site
+2023-07-25,a,SKHYNIX,2023-07-25 19:10,company site
+2023-07-25,c,FOMC,2023-07-26 14:00,federalreserve.gov calendar (fed-path study)
+2023-07-26,a,SAMSUNG,2023-07-26 19:40,newsroom earnings tag page
+2023-10-25,a,SKHYNIX,2023-10-25 19:00,company site
+2023-10-26,b,INTC,2023-10-26 16:01,company site
+2024-01-30,b,AMD,2024-01-30 16:15,company site
+2024-01-30,a,SAMSUNG,2024-01-30 19:40,newsroom listing and IR notice of 4Q 2023 release
+2024-01-30,c,FOMC,2024-01-31 14:00,federalreserve.gov calendar (fed-path study)
+2024-04-24,a,SKHYNIX,2024-04-24 19:00,company site
+2024-04-25,b,INTC,2024-04-25 16:01,company site
+2024-04-30,b,AMD,2024-04-30 16:15,company site
+2024-04-30,c,FOMC,2024-05-01 14:00,federalreserve.gov calendar (fed-path study)
+2024-07-30,b,AMD,2024-07-30 16:15,company site
+2024-07-30,a,SAMSUNG,2024-07-30 19:40,newsroom listing
+2024-07-30,c,FOMC,2024-07-31 14:00,federalreserve.gov calendar (fed-path study)
+2024-08-01,b,INTC,2024-08-01 16:01,company site
+2024-10-29,b,AMD,2024-10-29 16:15,company site
+2024-10-30,a,SAMSUNG,2024-10-30 19:40,newsroom global listing
+2024-10-31,b,INTC,2024-10-31 16:01,company site
+2025-02-04,b,AMD,2025-02-04 16:15,company site
+2025-04-24,b,INTC,2025-04-24 16:01,company site
+2025-07-23,a,SKHYNIX,2025-07-23 18:37,company site
+2025-07-30,a,SAMSUNG,2025-07-30 19:40,newsroom page
+2025-10-29,a,SAMSUNG,2025-10-29 19:40,newsroom page
+2026-01-28,a,SAMSUNG,2026-01-28 19:40,newsroom page
+2026-04-29,a,SAMSUNG,2026-04-29 19:40,newsroom page
+2026-07-29,a,SAMSUNG,2026-07-29 19:40,newsroom page
+2026-10-28,a,SAMSUNG,2026-10-28 19:40,newsroom page
+2026-10-29,b,INTC,2026-10-29 16:01,company site

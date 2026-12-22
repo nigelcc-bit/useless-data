@@ -1,0 +1,68 @@
+{
+  "noise_ratio": {
+    "CUS_MEM": {
+      "sd_event": 2.5164975637132403,
+      "sd_non_event": 2.2288858431552,
+      "ratio": 1.129038336100201,
+      "n_event": 83,
+      "n_non_event": 1485
+    },
+    "CUS_GPU": {
+      "sd_event": 1.7920108249313043,
+      "sd_non_event": 2.2423522043242228,
+      "ratio": 0.7991656357442574,
+      "n_event": 83,
+      "n_non_event": 1485
+    },
+    "GPU_MEM": {
+      "sd_event": 2.8583423406431163,
+      "sd_non_event": 2.7400149105361282,
+      "ratio": 1.0431849584657316,
+      "n_event": 83,
+      "n_non_event": 1485
+    }
+  },
+  "scale_used": {
+    "CUS_MEM": 1.129038336100201,
+    "CUS_GPU": 1.0,
+    "GPU_MEM": 1.0431849584657316
+  },
+  "n_events": 41,
+  "n_raise": 26,
+  "seasons": 16,
+  "n_sim": 2000,
+  "bootstrap_draws": 9999,
+  "power_at_p05": {
+    "CUS_MEM": {
+      "0": 0.0545,
+      "1": 0.164,
+      "2": 0.4765,
+      "3": 0.755,
+      "4": 0.9075,
+      "5": 0.9655,
+      "6": 0.9825,
+      "7": 0.994,
+      "8": 0.999
+    },
+    "CUS_GPU": {
+      "0": 0.0445,
+      "8": 0.992
+    },
+    "GPU_MEM": {
+      "0": 0.0485,
+      "8": 0.998
+    }
+  },
+  "median_event_sd_after_scaling": {
+    "CUS_MEM": 2.9579055496544555,
+    "CUS_GPU": 2.395248807950924,
+    "GPU_MEM": 3.051938254820473
+  },
+  "size_at_zero": {
+    "CUS_MEM": 0.0545,
+    "CUS_GPU": 0.0445,
+    "GPU_MEM": 0.0485
+  },
+  "detectable_effect_H1": 3.295081967213115,
+  "within_limit": true
+}

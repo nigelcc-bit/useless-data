@@ -81,6 +81,25 @@ jobs:
       - name: Run tests
         run: pytest -q
 
+  capex-study:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studies/2026-12-capex-who-gets-paid
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: studies/2026-12-capex-who-gets-paid/requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run tests
+        run: pytest -q
+
   findings-check:
     runs-on: ubuntu-latest
     steps:

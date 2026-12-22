@@ -1,0 +1,44 @@
+reporter,report_date,target_fy,statement_type,low,high,midpoint,prior_midpoint,base_prev,direction,prior_source,quote_under_15_words,notes
+GOOGL,2023-02-02,2023,Q,,,,,,unclear,,for 2023 we expect total capex to be generally in line with 2022,Q; C8; first statement about 2023: none in the 2022 documents
+GOOGL,2023-04-25,2023,Q,,,,,,higher,GOOGL_2022-Fourth_call,for 2023 we now expect total capex to be modestly higher than in 2022,Q; was generally in line with 2022
+GOOGL,2023-07-25,2023,Q,,,,,,same,GOOGL_2023-First_call,consistent with the comments we’ve made previously that we expected 2023 to be higher,Q; reaffirmed in Q&A; Q2 step-up was lower than anticipated but the year view was not cut
+GOOGL,2023-07-25,2024,Q,,,,,,unclear,,increasing through the back half of 2023 and continuing to grow in 2024,Q; C2; first statement about 2024; wording is about technical infrastructure but given as the answer on total capex; general growth
+GOOGL,2023-10-24,2023,N,,,,,,,,,N; C1; only Q4 2023 guidance (technical infrastructure investment increasing in the fourth quarter); no full-year 2023 total
+GOOGL,2023-10-24,2024,Q,,,,,,same,GOOGL_2023-Second_call,2024 aggregate CapEx will be above the full year 2023,Q; C2; prior was continuing to grow in 2024; general growth repeated
+GOOGL,2024-01-30,2024,Q,,,,,,higher,GOOGL_2023-Third_call,"In 2024, we expect investment in CapEx will be notably larger than in 2023",Q; C6; CFO contrasts with last quarter (continue to grow); now notably larger
+GOOGL,2024-04-25,2024,F,48,48,48,,,,,we expect quarterly CapEx throughout the year to be roughly at or above the,F; C3; C4; sentence ends Q1 level; Q1 actual 12; sum 4 x 12 = 48 (at or above uses X); MISSING ACTUALS: 2023 and 2022 full-year capex not in any document (only Q3 2023 = 8 and Q4 2023 = 11 are stated); company said premature to comment on 2025
+GOOGL,2024-07-23,2024,R,48,48,48,48,,,GOOGL_2024-First_call,we continue to expect quarterly CapEx throughout the year to be roughly at or,R; C5; same floor reaffirmed (above the Q1 CapEx of 12) so midpoint kept at 4 x 12 = 48; doubt: actuals plus floor would be 12 + 13 + 12 + 12 = 49
+GOOGL,2024-10-29,2024,R,51,51,51,48,,,GOOGL_2024-Second_call,we expect quarterly CapEx in the fourth quarter to be at similar levels to,R; C4; sentence ends Q3; sum 12 + 13 + 13 + 13 = 51; next-quarter guidance about 13; doubt: similar levels taken as equal to Q3
+GOOGL,2024-10-29,2025,Q,,,,,,unclear,,"As we think into 2025, we do see an increase coming in 2025",Q; C2; C6; first statement about 2025; general growth; adds likely not the same percent step-up as 2023 to 2024
+GOOGL,2025-02-04,2025,F,75,75,75,52,,,GOOGL_2024-Fourth_call,We expect to invest approximately $75 billion in CapEx in 2025,F; C3; 2024 actual = 12 + 13 + 13 + 14 = 52 (rounded quarters from the four 2024 calls); MISSING ACTUAL: 2023 full-year capex not in any document (only Q3 2023 = 8 and Q4 2023 = 11); next quarter 16 to 18
+GOOGL,2025-04-24,2025,R,75,75,75,75,,,GOOGL_2024-Fourth_call,We still expect to invest approximately $75 billion in CapEx this year,R; reaffirmed
+GOOGL,2025-07-23,2025,R,85,85,85,75,,,GOOGL_2025-First_call,we now expect to invest approximately $85 billion in CapEx in 2025,R
+GOOGL,2025-07-23,2026,Q,,,,,,unclear,,"Looking out to 2026, we expect a further increase in CapEx",Q; C2; first statement about 2026; general growth
+GOOGL,2025-10-29,2025,R,91,93,92,85,,,GOOGL_2025-Second_call,We now expect CapEx to be in the range of $91 billion to,R; range 91 to 93
+GOOGL,2025-10-29,2026,Q,,,,,,higher,GOOGL_2025-Second_call,"Looking out to 2026, we expect a significant increase in CapEx",Q; C2; C6; prior was a further increase; now a significant increase; doubt: stronger wording but the company does not itself say it changed; alternative is unclear
+GOOGL,2026-02-04,2026,F,175,185,180,91.4,52,,GOOGL_2025-Fourth_call,we expect CapEx to be in the range of $175 billion to $185,F; C3; 2025 actual 91.4 stated in this call; 2024 = 12 + 13 + 13 + 14 = 52 from the four 2024 calls
+GOOGL,2026-04-29,2026,R,180,190,185,180,,,GOOGL_2025-Fourth_call,updating our full year 2026 CapEx guidance range to $180 to $190 billion,R; increase is to include investment related to the Intersect acquisition; reported capex definition unchanged so kept as R; doubt: scope change
+GOOGL,2026-04-29,2027,Q,,,,,,unclear,,we expect our 2027 CapEx to significantly increase compared to 2026,Q; C2; first statement about 2027; general growth
+GOOGL,2026-07-22,2026,R,195,205,200,185,,,GOOGL_2026-First_call,we are updating our full year 2026 CapEx guidance range to,R; range 195 to 205; up from 180 to 190
+GOOGL,2026-07-22,2027,Q,,,,,,same,GOOGL_2026-First_call,we continue to expect our CapEx to increase significantly in 2027,Q; C2; reaffirmed
+GOOGL,2026-10-28,2026,R,195,205,200,200,,,GOOGL_2026-Second_call,full‑year 2026 CapEx guidance range of $195‑$205 billion remain unchanged,R; reaffirmed; quote keeps the non-breaking hyphens of the document
+GOOGL,2026-10-28,2027,Q,,,,,,same,GOOGL_2026-Second_call,We continue to expect our CapEx to increase significantly in 2027,Q; C2; reaffirmed
+MSFT,2023-01-24,2023,N,,,,,,,,,N; C1; only next quarter: sequential increase
+MSFT,2023-04-25,2023,N,,,,,,,,,N; C1; only next quarter: material sequential increase; spend to date 6.6 + 6.8 + 7.8 = 21.2; Q4 vague so no C4 total; no total capex statement about FY24
+MSFT,2023-07-25,2024,Q,,,,,,unclear,,We expect capital expenditures to increase sequentially each quarter through the year,Q; first statement about FY24; general growth; next quarter: sequential increase
+MSFT,2023-10-24,2024,N,,,,,,,,,N; C1; only next quarter: sequential increase
+MSFT,2024-01-30,2024,N,,,,,,,,,N; C1; only next quarter: material sequential increase; third-party delivery slipped from Q2 to Q3
+MSFT,2024-04-25,2024,N,,,,,,,,,N; C1; only next quarter: material sequential increase; spend to date 11.2 + 11.5 + 14 = 36.7; Q4 vague so no C4 total; the over 50 figure is an analyst remark
+MSFT,2024-04-25,2025,Q,,,,,,unclear,,we expect FY25 capital expenditures to be higher than FY24,Q; C2; first statement about FY25; general growth
+MSFT,2024-07-30,2025,Q,,,,,,same,MSFT_FY2024Q3_call,FY25 capital expenditures expected to be higher than FY24,Q; same statement repeated; next quarter: sequential increase
+MSFT,2024-10-30,2025,N,,,,,,,,,N; C1; only next quarter: sequential increase; Q&A remark that capex growth will slow over time has no year
+MSFT,2025-01-29,2025,F,87.8,87.8,87.8,55.7,31.9,,MSFT_FY2024Q4_call,We expect quarterly spend in Q3 and Q4 to remain at similar levels as,F; C3; C4; C7; sum 20 + 22.6 + 22.6 + 22.6 = 87.8; FY24 = 11.2 + 11.5 + 14 + 19 = 55.7; FY23 = 6.6 + 6.8 + 7.8 + 10.7 = 31.9 (quarterly calls); doubt: similar levels taken as equal to Q2
+MSFT,2025-01-29,2026,Q,,,,,,unclear,,the growth rate will be lower than FY25,Q; C2; C6; first statement about FY26; growth slower than FY25
+MSFT,2025-04-30,2025,R,87.8,87.8,87.8,87.8,,,MSFT_FY2025Q2_call,H2 capex in total remains unchanged from our January H2 guidance,R; C5; H2 = 2 x 22.6 = 45.2; Q3 actual 21.4; next quarter: sequential increase
+MSFT,2025-04-30,2026,Q,,,,,,same,MSFT_FY2025Q2_call,our earlier comments on FY26 capital expenditures remain unchanged,Q; C2; reaffirmed: will grow at a lower rate than FY25
+MSFT,2025-07-30,2026,Q,,,,,,same,MSFT_FY2025Q3_call,"as we shared last quarter, will moderate compared to FY25",Q; reaffirmed: growth rate moderates; H1 growth above H2; next quarter over 30
+MSFT,2025-10-29,2026,Q,,,,,,higher,MSFT_FY2025Q4_call,we now expect the FY26 growth rate to be higher than FY25,Q; C6; explicit reversal of growth lower than FY25; next quarter: sequential increase
+MSFT,2026-01-28,2026,N,,,,,,,,,N; C1; only next quarter: sequential decrease; conditional remark that rising memory prices would impact capex
+MSFT,2026-04-29,2026,F,144.3,144.3,144.3,88.2,55.7,,MSFT_FY2025Q4_call,We expect CapEx spend to increase to over $40 billion,F; C3; C4; C7; sum 34.9 + 37.5 + 31.9 + 40 = 144.3 (over 40 uses 40); FY25 = 20 + 22.6 + 21.4 + 24.2 = 88.2; FY24 = 55.7; also first calendar 2026 guide of roughly 190 (incl. about 25 component pricing); calendar year is not a fiscal year so no row
+MSFT,2026-07-29,2027,Q,,,,,,unclear,,we expect FY27 capital expenditures will grow year-over-year,Q; C7; first statement about FY27; general growth; definition shift: useful life change moves some leases from finance to operating from FY27; calendar 2026 guide 190 becomes about 175 for that reason and is otherwise unchanged; next quarter over 50; doubt: NA considered
+MSFT,2026-10-28,2027,Q,,,,,,unclear,MSFT_FY2026Q4_call,"In the second half of the fiscal year, we currently expect CapEx spend to",Q; C4; sentence ends accelerate; 45.2 actual + over 50 next quarter + vague H2 so no total; calendar 2026 cut from about 175 to about 170 because third-party capacity slipped into H2 FY27

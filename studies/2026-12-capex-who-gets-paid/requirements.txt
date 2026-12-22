@@ -1,0 +1,10 @@
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+statsmodels>=0.14
+pyarrow>=17.0
+matplotlib>=3.9
+pyyaml>=6.0
+requests>=2.32
+pytest>=8.0
+cipherlab @ git+https://github.com/nigelcc-bit/cipher-lab@v0.1.0

@@ -1,0 +1,65 @@
+reporter,report_date,release_time_et,evidence,evidence_url,timing_ok,timing_shown
+MSFT,2023-01-24,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2023/01/10/microsoft-announces-quarterly-earnings-release-date-54/,True,True
+META,2023-02-01,16:05,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2023/Meta-Reports-Fourth-Quarter-and-Full-Year-2022-Results/default.aspx,True,True
+AMZN,2023-02-02,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2023/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx,True,True
+GOOGL,2023-02-02,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2023/Alphabet-Announces-Fourth-Quarter-and-Fiscal-Year-2022-Results-02-02-2023/default.aspx,True,False
+GOOGL,2023-04-25,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2023/Alphabet-Announces-First-Quarter-2023-Results-04-25-2023/default.aspx,True,False
+MSFT,2023-04-25,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2023/04/11/microsoft-announces-quarterly-earnings-release-date-55/,True,True
+META,2023-04-26,16:09,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2023/Meta-Reports-First-Quarter-2023-Results/default.aspx,True,True
+AMZN,2023-04-27,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2023/Amazon-com-Announces-First-Quarter-Results/default.aspx,True,True
+GOOGL,2023-07-25,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2023/Alphabet-Announces-Second-Quarter-2023-Results-07-25-2023/default.aspx,True,False
+MSFT,2023-07-25,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2023/07/11/microsoft-announces-quarterly-earnings-release-date-56/,True,True
+META,2023-07-26,16:05,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2023/Meta-Reports-Second-Quarter-2023-Results/default.aspx,True,True
+AMZN,2023-08-03,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2023/Amazon.com-Announces-Second-Quarter-Results/default.aspx,True,True
+GOOGL,2023-10-24,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2023/Alphabet-Announces-Third-Quarter-2023-Results-10-24-2023/default.aspx,True,False
+MSFT,2023-10-24,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2023/10/10/microsoft-announces-quarterly-earnings-release-date-57/,True,True
+META,2023-10-25,16:16,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2023/Meta-Reports-Third-Quarter-2023-Results/default.aspx,True,True
+AMZN,2023-10-26,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2023/Amazon-com-Announces-Third-Quarter-Results/default.aspx,True,True
+GOOGL,2024-01-30,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2024/Alphabet-Announces-Fourth-Quarter-2023-and-Fiscal-Year-Results-01-30-2024/default.aspx,True,False
+MSFT,2024-01-30,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2024/01/16/microsoft-announces-quarterly-earnings-release-date-58/,True,True
+AMZN,2024-02-01,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx,True,True
+META,2024-02-01,16:05,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Reports-Fourth-Quarter-and-Full-Year-2023-Results-Initiates-Quarterly-Dividend/default.aspx,True,True
+META,2024-04-24,16:05,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Reports-First-Quarter-2024-Results/default.aspx,True,True
+GOOGL,2024-04-25,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2024/Alphabet-Announces-First-Quarter-2024-Results-04-25-2024/default.aspx,True,False
+MSFT,2024-04-25,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2024/04/11/microsoft-announces-quarterly-earnings-release-date-59/,True,True
+AMZN,2024-04-30,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-First-Quarter-Results-68b9258cd/default.aspx,True,True
+GOOGL,2024-07-23,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2024/Alphabet-Announces-Second-Quarter-2024-Results-07-23-2024/default.aspx,True,False
+MSFT,2024-07-30,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2024/07/16/microsoft-announces-quarterly-earnings-release-date-60/,True,True
+META,2024-07-31,16:05,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Reports-Second-Quarter-2024-Results/default.aspx,True,True
+AMZN,2024-08-01,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-Second-Quarter-Results/default.aspx,True,True
+GOOGL,2024-10-29,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2024/Alphabet-Announces-Third-Quarter-2024-Results-10-29-2024/default.aspx,True,False
+META,2024-10-30,16:05,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Reports-Third-Quarter-2024-Results/default.aspx,True,True
+MSFT,2024-10-30,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2024/10/10/microsoft-announces-quarterly-earnings-release-date-61/,True,True
+AMZN,2024-10-31,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-Third-Quarter-Results/default.aspx,True,True
+META,2025-01-29,16:39,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-Fourth-Quarter-and-Full-Year-2024-Results/default.aspx,True,True
+MSFT,2025-01-29,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2025/01/09/microsoft-announces-quarterly-earnings-release-date-62/,True,True
+GOOGL,2025-02-04,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2025/Alphabet-Announces-Fourth-Quarter-2024-and-Fiscal-Year-Results-02-04-2025/default.aspx,True,False
+AMZN,2025-02-06,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx,True,True
+GOOGL,2025-04-24,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2025/Alphabet-Announces-First-Quarter-2025-Results-04-24-2025/default.aspx,True,False
+META,2025-04-30,16:05,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-First-Quarter-2025-Results/default.aspx,True,True
+MSFT,2025-04-30,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2025/04/09/microsoft-announces-quarterly-earnings-release-date-63/,True,True
+AMZN,2025-05-01,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-First-Quarter-Results/default.aspx,True,True
+GOOGL,2025-07-23,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2025/Alphabet-Announces-Second-Quarter-2025-Results/default.aspx,True,False
+META,2025-07-30,16:05,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-Second-Quarter-2025-Results/default.aspx,True,True
+MSFT,2025-07-30,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2025/07/09/microsoft-announces-quarterly-earnings-release-date-64/,True,True
+AMZN,2025-07-31,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Second-Quarter-Results/default.aspx,True,True
+GOOGL,2025-10-29,16:01,company time stamp (shown in Pacific time),https://abc.xyz/investor/news/news-details/2025/Alphabet-Announces-Third-Quarter-2025-Results-2025-mIRgD3AI4A/default.aspx,True,True
+META,2025-10-29,16:05,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-Third-Quarter-2025-Results/default.aspx,True,True
+MSFT,2025-10-29,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2025/10/08/microsoft-announces-quarterly-earnings-release-date-65/,True,True
+AMZN,2025-10-30,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Third-Quarter-Results/default.aspx,True,True
+META,2026-01-28,16:01,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx,True,True
+MSFT,2026-01-28,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2026/01/07/microsoft-announces-quarterly-earnings-release-date-66/,True,True
+GOOGL,2026-02-04,16:01,company time stamp (shown in Pacific time),https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-Fourth-Quarter-2025-and-Fiscal-Year-Results-2026-KEvZIMKBLS/default.aspx,True,True
+AMZN,2026-02-05,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx,True,True
+AMZN,2026-04-29,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-First-Quarter-Results/default.aspx,True,True
+GOOGL,2026-04-29,16:01,company time stamp (shown in Pacific time),https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-First-Quarter-2026-Results-2026-X-ge4Dm6bf/default.aspx,True,True
+META,2026-04-29,16:01,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-First-Quarter-2026-Results/default.aspx,True,True
+MSFT,2026-04-29,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2026/04/08/microsoft-announces-quarterly-earnings-release-date-67/,True,True
+GOOGL,2026-07-22,16:01,company time stamp (shown in Pacific time),https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-Second-Quarter-2026-Results-2026-Y3uQ6H4ZJa/default.aspx,True,True
+META,2026-07-29,16:01,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Second-Quarter-2026-Results/default.aspx,True,True
+MSFT,2026-07-29,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2026/07/08/microsoft-announces-quarterly-earnings-release-date-68/,True,True
+AMZN,2026-07-30,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Second-Quarter-Results/default.aspx,True,True
+META,2026-10-21,16:01,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx,True,True
+GOOGL,2026-10-28,16:01,company time stamp (shown in Pacific time),https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-Third-Quarter-2026-Results-2026-FCcqxfIfmh/default.aspx,True,True
+MSFT,2026-10-28,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2026/10/07/microsoft-announces-quarterly-earnings-release-date-69/,True,True
+AMZN,2026-10-29,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx,True,True
