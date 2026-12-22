@@ -232,3 +232,61 @@ If a group falls below 8 dates on either side, the events are printed and no p-v
 **Authorship.** All scripts and both coding passes were written by Claude Code. Nigel wrote the study brief and ran `src/timing.py` against SEC. Source files and hashes: `data/raw_manifest.csv`.
 
 Nothing here is a trading recommendation.
+
+## Revision 1, 22 Dec 2026
+
+**Why.** Cora reviewed the design in PR #50 and asked for changes. Cora raised every point below. **No result existed at the time:** no return from T to T+5 of any sample event had been computed, and `--stage2` had not been used. Nothing above this heading was edited. Where this revision differs from the text above, this revision applies.
+
+**Consequence: the mode changes from `CONFIRMATORY` to `DESCRIPTIVE`.** Every hypothesis will be reported as DESCRIPTIVE ONLY (`prior-only`), whatever Stage 2 shows.
+
+### 1. Stability check 4 (H1, H2 and H3)
+
+Add to the three checks in section 6: **the calendar-year fixed effects estimate keeps the sign of `b`, and its restricted-bootstrap raw p is 0.10 or less.** Same weights, season clusters, draws and seed as the main test, with a dummy for each calendar year in place of the intercept. All four checks are needed. A failure means FRAGILE under the existing verdict table, whose p conditions are unchanged. Robustness check 4 reports the same regression in full.
+
+### 2. Detectable effect and mode
+
+The detectable effect is now **the smallest average effect at which H1 comes out SUPPORTED under the full rule (raw p, Romano-Wolf p and all four stability checks) in 80% of simulations**, interpolated between whole points as before. If it is above 4.0 points the mode is `DESCRIPTIVE`. The 4.0 limit, the 80% level and every p threshold are unchanged. The verdict rule is run as if the mode were `CONFIRMATORY`.
+
+| Definition | Detectable effect |
+|---|---|
+| Old: raw p <= 0.05 only | 3.3 points |
+| **New: full rule** | **4.5 points** |
+
+At a true effect of 4 points H1 comes out SUPPORTED in 73.3% of 2,000 simulations; at 5 points, 86.1%. **4.5 is above 4.0, so the mode is `DESCRIPTIVE`.**
+
+- `config/mode.yaml` is changed to match. In this mode the only verdict that can be given is DESCRIPTIVE ONLY. Estimates, intervals, p-values and all four checks are still reported, but no hypothesis can be called supported or killed.
+- In section 9, "effects smaller than about 3.3 points could be missed" becomes "about 4.5 points".
+- The G6 row in section 4 ("PASS", 3.3 points) is replaced by this section.
+
+### 3. Pure year-gap test
+
+`docs/capex_verdict_reachability.md` is rerun with four checks and 2,000 simulations per row (400 before), and gains a test with **zero effect inside every calendar year**. All 2024 to 2026 dates, raise and no-change alike, are shifted against 2023 by a constant (4.82 points up or down) sized so that the pooled `b` is +3 or -3. Any SUPPORTED or OPPOSITE SIGN verdict is then false.
+
+| Pooled `b` | Verdict | Three checks | Four checks |
+|---|---|---|---|
+| +3 | SUPPORTED | **41.6%** | **4.5%** |
+| -3 | OPPOSITE SIGN | **41.3%** | **4.8%** |
+
+The rule set in advance was to stop if four checks gave more than 10%. They do not. With three checks, the first version of this design would have called a pure year gap a real effect about four times in ten.
+
+These figures use the `CONFIRMATORY` verdict rule. Under it all five verdicts are still reached. They replace the FRAGILE shares quoted in section 6: with four checks an even 3-point effect is FRAGILE in 22.3% of runs, and one that sits only on memory-clash dates in 38.4%.
+
+### 4. Robustness check 8
+
+Renamed **"Student-t refit"**. It reports the estimate and a normal-approximation 95% interval, and lists the most down-weighted dates. It has **no p-value**.
+
+### 5. When rule C9 was added
+
+Section 2 says rule C9 was added "after coding pass 1 was complete". That wording is wrong. The codebook wording, "after both passes", is right. On 22 Dec 2026 (UTC, from the coding session's log):
+
+- **12:43:** both coders had finished their original passes (85 rows each).
+- **12:45:** agreement was computed (85 of 85 codes) and the coded rows were read. Rule C9 was then written, after reading Microsoft's calendar-2026 statements, including the October 2026 cut.
+- **12:45 to 12:46:** each coder was asked separately to apply C9 and wrote its own file (`pass_A_c9.csv`, `pass_B_c9.csv`, three rows each). Raise, no-change and cut dates were first counted after that.
+
+So the 88-of-88 agreement is 85 rows coded before C9 plus 3 coded under it. **The author of the rule knew what the affected statements said**, though not any stock return. Git cannot show this order, because the codebook and all pass files entered the repository together in commit `3fb04e4`; the session log is not in the repository.
+
+### 6. Further disclosures
+
+- **Few shuffles in two years.** Robustness check 5 reshuffles `RAISE` within calendar year. 2023 (1 raise, 8 no-change) and 2026 (8 raise, 1 no-change) allow only **9 arrangements each**; 2024 allows 220 and 2025 allows 165. Check 5, and the year fixed effects in check 4, therefore rest mostly on 2024 and 2025.
+- **H3 power is not estimated.** The simulated effect sits in custom silicon, so it enters `CUS_MEM` and `CUS_GPU` but not `GPU_MEM`. The power file gives only the false-positive rate for H3.
+- **Who wrote the brief.** The study brief was drafted by Nigel's Claude research desk, not by Nigel. Section 9 says "Nigel wrote the study brief"; that is wrong.
