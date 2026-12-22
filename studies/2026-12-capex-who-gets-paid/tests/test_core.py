@@ -142,3 +142,27 @@ def test_influence_is_exact_deletion():
     (("CONFIRMATORY", 9, .2, .3, True), "NOT RESOLVED"), (("CONFIRMATORY", 9, .04, .12, True), "NOT RESOLVED")])
 def test_verdict(args, exp):
     assert verdict(*args) == exp
+
+
+# ---- Romano-Wolf stepdown
+def test_romano_wolf_matches_a_hand_worked_case():
+    from src.inference import romano_wolf
+    a, b = np.array([1., 2., 3., 0.]), np.array([0., 5., 1., 0.])
+    # largest |t| is a = 2.5: max(a, b) = 1, 5, 3, 0 -> 2 of 4 at or above -> 3/5
+    # then b = 0.5 alone: 0, 5, 1, 0 -> 2 of 4 -> 3/5
+    assert romano_wolf({"a": (2.5, a), "b": (0.5, b)}) == {"a": 0.6, "b": 0.6}
+
+
+def test_romano_wolf_properties_and_shared_draws():
+    from src.inference import romano_wolf
+    rng = np.random.default_rng(8)
+    d, g = np.tile([0, 1, 1], 12), np.repeat(np.arange(12), 3)
+    x, z = rng.normal(size=36) + 1.5 * d, rng.normal(size=36)
+    ys = {"H2": x, "H3": z, "H1": x + z}
+    eng = {k: WCR(d, g, rng.uniform(.5, 2, 36), b=999) for k in ys}
+    assert all(np.array_equal(eng["H1"].V, e.V) for e in eng.values())
+    ts = {k: eng[k].tstats(ys[k]) for k in ys}
+    rw, raw = romano_wolf(ts), {k: eng[k].p_value(ys[k]) for k in ys}
+    assert all(rw[k] >= raw[k] - 1e-12 for k in ys)
+    o = sorted(ys, key=lambda k: -ts[k][0])
+    assert rw[o[0]] <= rw[o[1]] <= rw[o[2]] and rw[o[2]] <= 3 * max(raw.values())

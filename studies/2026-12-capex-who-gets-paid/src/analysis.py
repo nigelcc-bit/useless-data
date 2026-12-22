@@ -15,10 +15,9 @@ import pandas as pd
 import yaml
 from scipy import optimize, stats
 
-from . import config  # noqa: F401  puts core/ on the path
-from .config import (AI_BASKET, AVGO_ONLY, B, DATA, HYPOTHESES, OUT, OUTCOMES, Q_BH, SEED, STUDY)
+from .config import (AI_BASKET, AVGO_ONLY, B, DATA, HYPOTHESES, OUT, OUTCOMES, SEED, STUDY)
 from .events import load_events, regression_sample
-from core.stats.fdr import benjamini_hochberg  # noqa: E402
+from .inference import WCR, romano_wolf
 from .prices import PriceStore, abnormal, fit_window, spread
 from .stability import enough, one_test, stability
 from .verdict import LEDGER_VALUE, verdict
@@ -100,7 +99,7 @@ def main(argv=None):
 
     def log(tid, hyp, desc, r, fam):
         led.append({"test_id": tid, "hypothesis": hyp, "description": desc, "status": "run" if np.isfinite(r["p"]) else "no p-value",
-                    "raw_p": r["p"], "bh_p": np.nan, "effect": r["b"], "n": r["n"], "notes": r.get("note", ""),
+                    "raw_p": r["p"], "bh_p": np.nan, "rw_p": np.nan, "effect": r["b"], "n": r["n"], "notes": r.get("note", ""),
                     "raw_p_num": r["p"], "family": fam, **{k: r.get(k) for k in ("lo", "hi", "n_raise", "n_nochange", "seasons", "max_weight")}})
         return r
 
@@ -108,15 +107,17 @@ def main(argv=None):
     for h, k in HYPOTHESES.items():
         r = log(h, h, f"b in {k}", one_test(S[k], d, seas, 1 / S[k + "_var"].to_numpy()), "confirmatory")
         fam[h] = r
-    bh = benjamini_hochberg(pd.Series({h: fam[h]["p"] for h in fam}).fillna(1.0), q=Q_BH)["bh_p"]
+    rw = dict.fromkeys(fam, 1.0)
+    if enough(d):    # same season draws for all three tests: same clusters, same seed
+        rw = romano_wolf({h: WCR(d, seas, 1 / S[k + "_var"].to_numpy()).tstats(S[k]) for h, k in HYPOTHESES.items()})
     for h, k in HYPOTHESES.items():
         r = fam[h]
         checks, det = stability(S[k], d, seas, 1 / S[k + "_var"].to_numpy(), S["clash_a"], detail=True)
-        v = verdict(mode, r["b"], r["p"], bh[h], all(checks))
-        res[h] = r | {"outcome": k, "bh_p": float(bh[h]), "stability": checks, "verdict": v, "ledger_value": LEDGER_VALUE[v],
+        v = verdict(mode, r["b"], r["p"], rw[h], all(checks))
+        res[h] = r | {"outcome": k, "rw_p": float(rw[h]), "stability": checks, "verdict": v, "ledger_value": LEDGER_VALUE[v],
                       "influential_date": str(S["event_date"].iloc[det["influential_index"]].date()),
                       "p_without_influential": det["p_without_influential"], "b_without_clash_a": det["b_without_clash_a"]}
-        led[list(HYPOTHESES).index(h)]["bh_p"] = float(bh[h])
+        led[list(HYPOTHESES).index(h)]["rw_p"] = float(rw[h])
         log(f"{h}-S2", h, "stability: most influential date dropped", {"b": np.nan, "p": det["p_without_influential"], "n": r["n"] - 1}, "stability")
         if h == "H1":
             pd.Series(det["loso"], name="b").rename_axis("season_dropped").to_csv(OUT / "loso_h1.csv")

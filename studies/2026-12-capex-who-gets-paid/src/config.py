@@ -24,5 +24,5 @@ HYPOTHESES = {"H1": "CUS_MEM", "H2": "CUS_GPU", "H3": "GPU_MEM"}
 WINDOW, GAP, MIN_DAYS = 120, 6, 100   # 120 trading days ending at T-6; >= 100 valid
 GUARD_AFTER = 5                       # returns dated T..T+5 are locked in Stage 1
 B, SEED = 9_999, 20261222
-Q_BH, P_MAX, P_STABLE, MIN_GROUP = 0.10, 0.05, 0.10, 8
+RW_MAX, P_MAX, P_STABLE, MIN_GROUP = 0.10, 0.05, 0.10, 8
 MDE_LIMIT, N_SIM, POWER = 4.0, 2_000, 0.80

@@ -36,7 +36,8 @@ def main():
         rows.append(c.reindex(st.days[pick]).round(2).rename(f"{tk}_yahoo_close"))
     t = pd.concat(rows, axis=1).rename_axis("date")
     t["TXN_second_source"] = t["ADI_second_source"] = ""
-    t.to_csv(DATA / "price_check_days.csv")
+    if not (DATA / "price_check_days.csv").exists():     # never overwrite a completed check
+        t.to_csv(DATA / "price_check_days.csv")
 
     man = []
     for f in sorted((DATA / "raw").rglob("*")):

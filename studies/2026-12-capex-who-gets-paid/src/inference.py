@@ -48,7 +48,8 @@ class WCR:
         s = self.M @ (self.dt * e)
         return b, float(np.sqrt(self.adj * (s @ s)) / self.S)
 
-    def p_value(self, y, b0: float = 0.0) -> float:
+    def tstats(self, y, b0: float = 0.0) -> tuple[float, np.ndarray]:
+        """|t| for H0: b = b0 and its bootstrap draws with that null imposed."""
         yt = np.asarray(y, float) * self.sw - b0 * self.d
         u = yt - self.X0 @ (self.pinv0 @ yt)                    # restricted residuals
         b, se = self.estimate(np.asarray(y, float) - b0 * self.d / self.sw)
@@ -62,6 +63,10 @@ class WCR:
         with np.errstate(divide="ignore", invalid="ignore"):
             ts = np.abs(bs / ses)
         ts = np.where(np.isfinite(ts), ts, np.inf)
+        return float(t), ts
+
+    def p_value(self, y, b0: float = 0.0) -> float:
+        t, ts = self.tstats(y, b0)
         return float((1 + np.sum(ts >= t - 1e-12)) / (len(self.V) + 1))
 
     def interval(self, y, level=0.95, span=60.0, tol=1e-3) -> tuple[float, float]:
@@ -91,3 +96,22 @@ class WCR:
         H = np.einsum("ij,ji->i", X, np.linalg.pinv(X))
         e = yt - self.X0 @ (self.pinv0 @ yt) - self.dt * b
         return self.dt * e / (self.S * np.clip(1 - H, 1e-9, None))
+
+
+def romano_wolf(stats: dict) -> dict:
+    """Romano-Wolf stepdown adjusted p-values from {name: (|t|, bootstrap |t| draws)}.
+
+    Every hypothesis must use the same Webb draws, row by row, so the dependence between tests is
+    kept. Step k compares the k-th largest |t| with the maximum over the hypotheses not yet passed.
+    (core/stats/romano_wolf.py simulates equicorrelated normals instead and is not used.)
+    """
+    names = sorted(stats, key=lambda k: -stats[k][0])
+    B = {len(stats[k][1]) for k in names}
+    if len(B) != 1:
+        raise ValueError("all hypotheses need the same bootstrap draws")
+    out, prev = {}, 0.0
+    for i, k in enumerate(names):
+        mx = np.max([stats[j][1] for j in names[i:]], axis=0)
+        prev = max(prev, (1 + np.sum(mx >= stats[k][0] - 1e-12)) / (len(mx) + 1))
+        out[k] = float(prev)
+    return out

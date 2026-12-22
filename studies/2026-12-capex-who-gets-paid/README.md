@@ -2,7 +2,7 @@
 
 **Question.** On the trading day after Microsoft, Alphabet, Amazon or Meta raises its capex plan, does a custom-silicon basket (AVGO, MRVL) outperform memory (MU), compared with reporting days when plans did not change?
 
-**Status.** Stage 1 (design), in progress. Not locked. No event-day return has been computed.
+**Status.** Stage 1 (design). Mode `CONFIRMATORY`. No event-day return has been computed. Pre-registration: [`PREREG.md`](PREREG.md).
 
 - Data gates: [`docs/capex_data_gates.md`](docs/capex_data_gates.md)
 - Signal codebook: [`docs/capex_codebook.md`](docs/capex_codebook.md); ledger: [`data/capex_guidance_ledger.csv`](data/capex_guidance_ledger.csv); hand-check sheet: [`docs/capex_signal_spotcheck.md`](docs/capex_signal_spotcheck.md)
@@ -12,7 +12,7 @@
 
 ```bash
 cd studies/2026-12-capex-who-gets-paid
-python -m src.build_ledger && python -m src.gates    # ledger, releases, clashes, events
+python -m src.build_ledger && python -m src.gates    # ledger, releases, clashes, events (needs the raw pages)
 python -m src.power && python -m src.power --reach   # G6 and reachability, about 2 minutes
 python -m pytest
 ```

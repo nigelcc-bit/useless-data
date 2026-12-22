@@ -1,0 +1,3 @@
+# Set by the Stage 1 gates under the rule fixed in advance: CONFIRMATORY if G1 to G5 pass and the
+# H1 effect detected 80% of the time is 4.0 points or less, otherwise DESCRIPTIVE.
+mode: CONFIRMATORY

@@ -10,12 +10,10 @@ import json
 import numpy as np
 import pandas as pd
 
-from . import config  # noqa: F401  puts core/ on the path
-from .config import (B, DATA, DOCS, GUARD_AFTER, HYPOTHESES, MDE_LIMIT, N_SIM, OUTCOMES, P_MAX, POWER, Q_BH,
+from .config import (B, DATA, DOCS, GUARD_AFTER, HYPOTHESES, MDE_LIMIT, N_SIM, OUTCOMES, P_MAX, POWER, RW_MAX,
                      SAMPLE_END, SAMPLE_START, SEED)
 from .events import load_events, regression_sample
-from .inference import WCR
-from core.stats.fdr import benjamini_hochberg  # noqa: E402
+from .inference import WCR, romano_wolf
 from .prices import PriceStore, design, fit_window, spread
 from .stability import stability
 from .verdict import verdict
@@ -75,6 +73,18 @@ def season_block_sampler(res: pd.DataFrame, ev: pd.DataFrame, store, rng):
     return draw
 
 
+def raw_p(ts: dict) -> dict:
+    return {k: float((1 + np.sum(d >= t - 1e-12)) / (len(d) + 1)) for k, (t, d) in ts.items()}
+
+
+def eighty_point(pw: dict) -> float:
+    """Smallest effect with 80% power, linear between whole points."""
+    for e in range(1, 9):
+        if pw[e] >= POWER:
+            return e - 1 + (POWER - pw[e - 1]) / (pw[e] - pw[e - 1])
+    return float("inf")
+
+
 def setup():
     ev_all = load_events()
     rel = pd.read_csv(DATA / "releases.csv")
@@ -96,24 +106,29 @@ def main():
     rng = np.random.default_rng(SEED)
     draw = season_block_sampler(res, ev, store, rng)
     noise = np.stack([draw() * np.column_stack([np.sqrt(var[k]) * scale[k] for k in keys]) for _ in range(N_SIM)])
+    # The effect is placed in custom silicon: it enters CUS_MEM and CUS_GPU, not GPU_MEM.
     power = {k: {} for k in keys}
+    both, fwer = {}, None
     for eff in range(0, 9):
-        for j, k in enumerate(keys):
-            if k != "CUS_MEM" and eff not in (0, 8):
-                continue
-            ps = np.array([eng[k].p_value(noise[s, :, j] + eff * d) for s in range(N_SIM)])
-            power[k][eff] = float(np.mean(ps <= P_MAX))
-    # smallest effect with 80% power, linear interpolation between whole points
-    pw = power["CUS_MEM"]
-    mde = np.inf
-    for e in range(1, 9):
-        if pw[e] >= POWER:
-            mde = e - 1 + (POWER - pw[e - 1]) / (pw[e] - pw[e - 1])
-            break
+        hit, sig, anyrej = {k: 0 for k in keys}, 0, 0
+        for s in range(N_SIM):
+            ts = {k: eng[k].tstats(noise[s, :, j] + (eff if k != "GPU_MEM" else 0) * d) for j, k in enumerate(keys)}
+            p, rw = raw_p(ts), romano_wolf(ts)
+            for k in keys:
+                hit[k] += p[k] <= P_MAX
+            sig += p["CUS_MEM"] <= P_MAX and rw["CUS_MEM"] <= RW_MAX
+            anyrej += min(rw.values()) <= RW_MAX
+        for k in keys:
+            power[k][eff] = hit[k] / N_SIM
+        both[eff] = sig / N_SIM
+        if eff == 0:
+            fwer = anyrej / N_SIM
+    mde, mde_both = eighty_point(power["CUS_MEM"]), eighty_point(both)
     out = {"noise_ratio": nr, "scale_used": scale, "n_events": len(ev), "n_raise": int(d.sum()),
            "seasons": int(len(np.unique(seas))), "n_sim": N_SIM, "bootstrap_draws": B, "power_at_p05": power,
            "median_event_sd_after_scaling": {k: float(np.median(np.sqrt(var[k])) * scale[k]) for k in keys},
-           "size_at_zero": {k: power[k][0] for k in keys}, "detectable_effect_H1": float(mde),
+           "size_at_zero": {k: power[k][0] for k in keys}, "H1_power_with_romano_wolf": both, "familywise_error_at_zero_rw10": fwer,
+           "detectable_effect_H1": float(mde), "detectable_effect_H1_with_romano_wolf": float(mde_both),
            "within_limit": bool(mde <= MDE_LIMIT)}
     (DOCS / "capex_power.json").write_text(json.dumps(out, indent=2) + "\n")
     print(json.dumps(out, indent=1))
@@ -140,13 +155,13 @@ def reach(ev, var, noise, keys, d, seas, n=400):
         cnt = dict.fromkeys(names, 0)
         for s in range(n):
             ys = {k: noise[s, :, j] + (eff if k != "GPU_MEM" else 0) * shape for j, k in enumerate(keys)}
-            p = pd.Series({k: eng[k].p_value(ys[k]) for k in keys})
-            bh = benjamini_hochberg(p, q=Q_BH)["bh_p"]
+            ts = {k: eng[k].tstats(ys[k]) for k in keys}
+            p, rw = raw_p(ts), romano_wolf(ts)
             k = HYPOTHESES["H1"]
             b = eng[k].estimate(ys[k])[0]
-            sig = p[k] <= 0.05 and bh[k] <= 0.10
+            sig = p[k] <= P_MAX and rw[k] <= RW_MAX
             st = all(stability(ys[k], d, seas, 1 / var[k], cl)) if sig else False
-            cnt[verdict(mode, b, p[k], bh[k], st)] += 1
+            cnt[verdict(mode, b, p[k], rw[k], st)] += 1
         rows.append((mode, eff, label, cnt))
     L = ["# Verdict reachability (H1, simulated data)", "",
          f"Real event dates, `RAISE` vector, seasons and weights; season-blocked non-event residuals; {n} simulations per row. "

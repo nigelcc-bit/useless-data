@@ -97,3 +97,28 @@ def test_stage2_dry_run_on_simulated_prices(tmp_path, monkeypatch):
     assert res["H3"]["verdict"] == "NOT RESOLVED"
     assert {"H1", "H2", "H3", "M1"} <= set(t.index) and all(f"R{i}-H1" in t.index for i in range(1, 10))
     assert (tmp_path / "capex_events.csv").exists() and (tmp_path / "loso_h1.csv").exists()
+
+
+def test_both_passes_apply_the_calendar_year_rule():
+    """Rule C9 (added after the first coding pass): each pass coded it separately, with equal codes."""
+    from src.build_ledger import load_pass
+    a, b = load_pass("A"), load_pass("B")
+    ia, ib = ([k for k in p.index if k[2].startswith("CY")] for p in (a, b))
+    assert ia == ib == [("MSFT", d, "CY2026") for d in ("2026-04-29", "2026-07-29", "2026-10-28")]
+    assert a.loc[ia, "code"].tolist() == b.loc[ib, "code"].tolist() == [1, 0, -1]
+
+
+def test_mode_follows_from_the_gates():
+    import json
+
+    import yaml
+
+    from src.config import DOCS, MDE_LIMIT
+    r = pd.read_csv(DATA / "releases.csv")
+    s = regression_sample(EV)
+    pc = pd.read_csv(DATA / "price_check_days.csv")
+    ok = (r["timing_shown"].all() and (r["release_time_et"] >= "16:00").all() and len(r) == 64
+          and all(((s["RAISE"] == v).sum() >= 8 and s.loc[s["RAISE"] == v, "season"].nunique() >= 5) for v in (0, 1))
+          and pc[["TXN_diff_pct", "ADI_diff_pct"]].abs().max().max() < 0.5 and len(pc) == 20
+          and json.loads((DOCS / "capex_power.json").read_text())["detectable_effect_H1"] <= MDE_LIMIT)
+    assert yaml.safe_load((STUDY / "config" / "mode.yaml").read_text())["mode"] == ("CONFIRMATORY" if ok else "DESCRIPTIVE")

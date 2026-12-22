@@ -1,65 +1,65 @@
 reporter,report_date,release_time_et,evidence,evidence_url,timing_ok,timing_shown
-MSFT,2023-01-24,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2023/01/10/microsoft-announces-quarterly-earnings-release-date-54/,True,True
-META,2023-02-01,16:05,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2023/Meta-Reports-Fourth-Quarter-and-Full-Year-2022-Results/default.aspx,True,True
-AMZN,2023-02-02,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2023/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx,True,True
-GOOGL,2023-02-02,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2023/Alphabet-Announces-Fourth-Quarter-and-Fiscal-Year-2022-Results-02-02-2023/default.aspx,True,False
-GOOGL,2023-04-25,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2023/Alphabet-Announces-First-Quarter-2023-Results-04-25-2023/default.aspx,True,False
-MSFT,2023-04-25,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2023/04/11/microsoft-announces-quarterly-earnings-release-date-55/,True,True
-META,2023-04-26,16:09,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2023/Meta-Reports-First-Quarter-2023-Results/default.aspx,True,True
-AMZN,2023-04-27,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2023/Amazon-com-Announces-First-Quarter-Results/default.aspx,True,True
-GOOGL,2023-07-25,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2023/Alphabet-Announces-Second-Quarter-2023-Results-07-25-2023/default.aspx,True,False
-MSFT,2023-07-25,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2023/07/11/microsoft-announces-quarterly-earnings-release-date-56/,True,True
-META,2023-07-26,16:05,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2023/Meta-Reports-Second-Quarter-2023-Results/default.aspx,True,True
-AMZN,2023-08-03,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2023/Amazon.com-Announces-Second-Quarter-Results/default.aspx,True,True
-GOOGL,2023-10-24,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2023/Alphabet-Announces-Third-Quarter-2023-Results-10-24-2023/default.aspx,True,False
-MSFT,2023-10-24,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2023/10/10/microsoft-announces-quarterly-earnings-release-date-57/,True,True
-META,2023-10-25,16:16,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2023/Meta-Reports-Third-Quarter-2023-Results/default.aspx,True,True
-AMZN,2023-10-26,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2023/Amazon-com-Announces-Third-Quarter-Results/default.aspx,True,True
-GOOGL,2024-01-30,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2024/Alphabet-Announces-Fourth-Quarter-2023-and-Fiscal-Year-Results-01-30-2024/default.aspx,True,False
-MSFT,2024-01-30,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2024/01/16/microsoft-announces-quarterly-earnings-release-date-58/,True,True
-AMZN,2024-02-01,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx,True,True
-META,2024-02-01,16:05,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Reports-Fourth-Quarter-and-Full-Year-2023-Results-Initiates-Quarterly-Dividend/default.aspx,True,True
-META,2024-04-24,16:05,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Reports-First-Quarter-2024-Results/default.aspx,True,True
-GOOGL,2024-04-25,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2024/Alphabet-Announces-First-Quarter-2024-Results-04-25-2024/default.aspx,True,False
-MSFT,2024-04-25,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2024/04/11/microsoft-announces-quarterly-earnings-release-date-59/,True,True
-AMZN,2024-04-30,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-First-Quarter-Results-68b9258cd/default.aspx,True,True
-GOOGL,2024-07-23,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2024/Alphabet-Announces-Second-Quarter-2024-Results-07-23-2024/default.aspx,True,False
-MSFT,2024-07-30,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2024/07/16/microsoft-announces-quarterly-earnings-release-date-60/,True,True
-META,2024-07-31,16:05,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Reports-Second-Quarter-2024-Results/default.aspx,True,True
-AMZN,2024-08-01,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-Second-Quarter-Results/default.aspx,True,True
-GOOGL,2024-10-29,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2024/Alphabet-Announces-Third-Quarter-2024-Results-10-29-2024/default.aspx,True,False
-META,2024-10-30,16:05,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Reports-Third-Quarter-2024-Results/default.aspx,True,True
-MSFT,2024-10-30,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2024/10/10/microsoft-announces-quarterly-earnings-release-date-61/,True,True
-AMZN,2024-10-31,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-Third-Quarter-Results/default.aspx,True,True
-META,2025-01-29,16:39,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-Fourth-Quarter-and-Full-Year-2024-Results/default.aspx,True,True
-MSFT,2025-01-29,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2025/01/09/microsoft-announces-quarterly-earnings-release-date-62/,True,True
-GOOGL,2025-02-04,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2025/Alphabet-Announces-Fourth-Quarter-2024-and-Fiscal-Year-Results-02-04-2025/default.aspx,True,False
-AMZN,2025-02-06,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx,True,True
-GOOGL,2025-04-24,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2025/Alphabet-Announces-First-Quarter-2025-Results-04-24-2025/default.aspx,True,False
-META,2025-04-30,16:05,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-First-Quarter-2025-Results/default.aspx,True,True
-MSFT,2025-04-30,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2025/04/09/microsoft-announces-quarterly-earnings-release-date-63/,True,True
-AMZN,2025-05-01,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-First-Quarter-Results/default.aspx,True,True
-GOOGL,2025-07-23,,NOT SHOWN: company page has a date but no time,https://abc.xyz/investor/news/news-details/2025/Alphabet-Announces-Second-Quarter-2025-Results/default.aspx,True,False
-META,2025-07-30,16:05,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-Second-Quarter-2025-Results/default.aspx,True,True
-MSFT,2025-07-30,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2025/07/09/microsoft-announces-quarterly-earnings-release-date-64/,True,True
-AMZN,2025-07-31,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Second-Quarter-Results/default.aspx,True,True
-GOOGL,2025-10-29,16:01,company time stamp (shown in Pacific time),https://abc.xyz/investor/news/news-details/2025/Alphabet-Announces-Third-Quarter-2025-Results-2025-mIRgD3AI4A/default.aspx,True,True
-META,2025-10-29,16:05,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-Third-Quarter-2025-Results/default.aspx,True,True
-MSFT,2025-10-29,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2025/10/08/microsoft-announces-quarterly-earnings-release-date-65/,True,True
-AMZN,2025-10-30,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Third-Quarter-Results/default.aspx,True,True
-META,2026-01-28,16:01,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx,True,True
-MSFT,2026-01-28,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2026/01/07/microsoft-announces-quarterly-earnings-release-date-66/,True,True
-GOOGL,2026-02-04,16:01,company time stamp (shown in Pacific time),https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-Fourth-Quarter-2025-and-Fiscal-Year-Results-2026-KEvZIMKBLS/default.aspx,True,True
-AMZN,2026-02-05,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx,True,True
-AMZN,2026-04-29,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-First-Quarter-Results/default.aspx,True,True
-GOOGL,2026-04-29,16:01,company time stamp (shown in Pacific time),https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-First-Quarter-2026-Results-2026-X-ge4Dm6bf/default.aspx,True,True
-META,2026-04-29,16:01,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-First-Quarter-2026-Results/default.aspx,True,True
-MSFT,2026-04-29,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2026/04/08/microsoft-announces-quarterly-earnings-release-date-67/,True,True
-GOOGL,2026-07-22,16:01,company time stamp (shown in Pacific time),https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-Second-Quarter-2026-Results-2026-Y3uQ6H4ZJa/default.aspx,True,True
-META,2026-07-29,16:01,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Second-Quarter-2026-Results/default.aspx,True,True
-MSFT,2026-07-29,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2026/07/08/microsoft-announces-quarterly-earnings-release-date-68/,True,True
-AMZN,2026-07-30,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Second-Quarter-Results/default.aspx,True,True
-META,2026-10-21,16:01,company time stamp,https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx,True,True
-GOOGL,2026-10-28,16:01,company time stamp (shown in Pacific time),https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-Third-Quarter-2026-Results-2026-FCcqxfIfmh/default.aspx,True,True
-MSFT,2026-10-28,after close,company notice: results 'after the close of the market' on this date,https://news.microsoft.com/source/2026/10/07/microsoft-announces-quarterly-earnings-release-date-69/,True,True
-AMZN,2026-10-29,16:01,company time stamp,https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx,True,True
+MSFT,2023-01-24,16:28,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/789019/000119312523014230/0001193125-23-014230-index.htm,True,True
+META,2023-02-01,16:22,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1326801/000132680123000008/0001326801-23-000008-index.htm,True,True
+AMZN,2023-02-02,16:08,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1018724/000101872423000002/0001018724-23-000002-index.htm,True,True
+GOOGL,2023-02-02,16:01,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1652044/000165204423000013/0001652044-23-000013-index.htm,True,True
+GOOGL,2023-04-25,16:01,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1652044/000165204423000041/0001652044-23-000041-index.htm,True,True
+MSFT,2023-04-25,16:03,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/789019/000119312523115280/0001193125-23-115280-index.htm,True,True
+META,2023-04-26,16:18,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1326801/000132680123000063/0001326801-23-000063-index.htm,True,True
+AMZN,2023-04-27,16:10,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1018724/000101872423000006/0001018724-23-000006-index.htm,True,True
+GOOGL,2023-07-25,16:01,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1652044/000165204423000067/0001652044-23-000067-index.htm,True,True
+MSFT,2023-07-25,16:02,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/789019/000095017023034400/0000950170-23-034400-index.htm,True,True
+META,2023-07-26,16:06,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1326801/000132680123000089/0001326801-23-000089-index.htm,True,True
+AMZN,2023-08-03,16:09,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1018724/000101872423000010/0001018724-23-000010-index.htm,True,True
+GOOGL,2023-10-24,16:01,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1652044/000165204423000088/0001652044-23-000088-index.htm,True,True
+MSFT,2023-10-24,16:03,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/789019/000095017023054848/0000950170-23-054848-index.htm,True,True
+META,2023-10-25,16:20,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1326801/000132680123000100/0001326801-23-000100-index.htm,True,True
+AMZN,2023-10-26,16:14,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1018724/000101872423000016/0001018724-23-000016-index.htm,True,True
+GOOGL,2024-01-30,16:01,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1652044/000165204424000014/0001652044-24-000014-index.htm,True,True
+MSFT,2024-01-30,16:03,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/789019/000095017024008809/0000950170-24-008809-index.htm,True,True
+AMZN,2024-02-01,16:06,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1018724/000101872424000006/0001018724-24-000006-index.htm,True,True
+META,2024-02-01,16:10,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1326801/000132680124000010/0001326801-24-000010-index.htm,True,True
+META,2024-04-24,16:07,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1326801/000132680124000044/0001326801-24-000044-index.htm,True,True
+GOOGL,2024-04-25,16:01,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1652044/000165204424000047/0001652044-24-000047-index.htm,True,True
+MSFT,2024-04-25,16:03,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/789019/000095017024048268/0000950170-24-048268-index.htm,True,True
+AMZN,2024-04-30,16:10,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1018724/000101872424000081/0001018724-24-000081-index.htm,True,True
+GOOGL,2024-07-23,16:01,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1652044/000165204424000076/0001652044-24-000076-index.htm,True,True
+MSFT,2024-07-30,16:03,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/789019/000095017024087835/0000950170-24-087835-index.htm,True,True
+META,2024-07-31,16:11,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1326801/000132680124000065/0001326801-24-000065-index.htm,True,True
+AMZN,2024-08-01,16:06,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1018724/000101872424000128/0001018724-24-000128-index.htm,True,True
+GOOGL,2024-10-29,16:01,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1652044/000165204424000115/0001652044-24-000115-index.htm,True,True
+META,2024-10-30,16:08,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1326801/000132680124000077/0001326801-24-000077-index.htm,True,True
+MSFT,2024-10-30,16:04,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/789019/000095017024118955/0000950170-24-118955-index.htm,True,True
+AMZN,2024-10-31,16:13,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1018724/000101872424000158/0001018724-24-000158-index.htm,True,True
+META,2025-01-29,16:47,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1326801/000132680125000014/0001326801-25-000014-index.htm,True,True
+MSFT,2025-01-29,16:08,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/789019/000095017025010484/0000950170-25-010484-index.htm,True,True
+GOOGL,2025-02-04,16:01,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1652044/000165204425000010/0001652044-25-000010-index.htm,True,True
+AMZN,2025-02-06,16:09,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1018724/000101872425000002/0001018724-25-000002-index.htm,True,True
+GOOGL,2025-04-24,16:01,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1652044/000165204425000040/0001652044-25-000040-index.htm,True,True
+META,2025-04-30,16:16,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1326801/000132680125000050/0001326801-25-000050-index.htm,True,True
+MSFT,2025-04-30,16:06,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/789019/000095017025061032/0000950170-25-061032-index.htm,True,True
+AMZN,2025-05-01,16:15,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1018724/000101872425000034/0001018724-25-000034-index.htm,True,True
+GOOGL,2025-07-23,16:01,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1652044/000165204425000056/0001652044-25-000056-index.htm,True,True
+META,2025-07-30,16:13,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1326801/000162828025036719/0001628280-25-036719-index.htm,True,True
+MSFT,2025-07-30,16:08,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/789019/000095017025100226/0000950170-25-100226-index.htm,True,True
+AMZN,2025-07-31,16:13,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1018724/000101872425000084/0001018724-25-000084-index.htm,True,True
+GOOGL,2025-10-29,16:01,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1652044/000165204425000087/0001652044-25-000087-index.htm,True,True
+META,2025-10-29,16:08,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1326801/000162828025047114/0001628280-25-047114-index.htm,True,True
+MSFT,2025-10-29,16:07,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/789019/000119312525256310/0001193125-25-256310-index.htm,True,True
+AMZN,2025-10-30,16:13,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1018724/000101872425000121/0001018724-25-000121-index.htm,True,True
+META,2026-01-28,16:04,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1326801/000162828026003832/0001628280-26-003832-index.htm,True,True
+MSFT,2026-01-28,16:04,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/789019/000119312526027198/0001193125-26-027198-index.htm,True,True
+GOOGL,2026-02-04,16:01,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/0001652044-26-000012-index.htm,True,True
+AMZN,2026-02-05,16:25,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000002/0001018724-26-000002-index.htm,True,True
+AMZN,2026-04-29,16:18,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000012/0001018724-26-000012-index.htm,True,True
+GOOGL,2026-04-29,16:01,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000043/0001652044-26-000043-index.htm,True,True
+META,2026-04-29,16:05,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1326801/000162828026028364/0001628280-26-028364-index.htm,True,True
+MSFT,2026-04-29,16:03,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/789019/000119312526191457/0001193125-26-191457-index.htm,True,True
+GOOGL,2026-07-22,16:01,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/0001652044-26-000066-index.htm,True,True
+META,2026-07-29,16:03,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1326801/000162828026050596/0001628280-26-050596-index.htm,True,True
+MSFT,2026-07-29,16:04,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/0001193125-26-323632-index.htm,True,True
+AMZN,2026-07-30,16:06,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000024/0001018724-26-000024-index.htm,True,True
+META,2026-10-21,16:03,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/0001628280-26-066700-index.htm,True,True
+GOOGL,2026-10-28,16:01,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/0001652044-26-000080-index.htm,True,True
+MSFT,2026-10-28,16:04,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/0001193125-26-436122-index.htm,True,True
+AMZN,2026-10-29,16:05,8-K acceptance time,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/0001018724-26-000038-index.htm,True,True

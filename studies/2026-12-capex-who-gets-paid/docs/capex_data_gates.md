@@ -1,29 +1,20 @@
 # Data gates
 
-**Status 22 Dec 2026: NOT FINAL.** G1 and parts of G4 and G5 are open. `PREREG.md` is not written up or locked until they close, because G1 to G5 decide the study's mode. No event-window return has been computed or read.
+**Final, 22 Dec 2026: G1 to G5 pass, the detectable effect is 3.3 points, so the mode is `CONFIRMATORY`.** No event-window return has been computed or read.
 
-| Gate | Status | Evidence |
+| Gate | Result | Evidence |
 |---|---|---|
-| **G1 timing** | **OPEN: 53 of 64 shown** | `data/releases.csv`. No release is shown at any time before 16:00 ET. Not shown: 11 Alphabet reports, 2023-02-02 to 2025-07-23 |
-| **G2 guidance coverage** | **PASS: 64 of 64** | `data/capex_guidance_ledger.csv`, table below |
+| **G1 timing** | **PASS: 64 of 64** | SEC 8-K acceptance times, `data/releases.csv` and `data/sec_8k_202.csv`; earliest 16:01 ET |
+| **G2 guidance coverage** | **PASS: 64 of 64** | `data/capex_guidance_ledger.csv` |
 | **G3 group size** | **PASS** | 26 raise dates over 13 seasons; 15 no-change dates over 8 seasons |
-| **G4 prices** | **OPEN: one check left** | No missing close at T or T+1. Second-source check of TXN and ADI not done |
-| **G5 clashes** | **OPEN: four companies left** | `data/clashes.csv`. WDC, SNDK, AVGO and NVDA dates not yet sourced |
-| **G6 power** | **3.3 points detectable** (limit 4.0) | `docs/capex_power.json` |
-| **G7 time mix** | **Reported: strongly uneven** | Table below |
-
-If G1 to G5 all pass, the mode is `CONFIRMATORY`. If any fails, it is `DESCRIPTIVE`.
+| **G4 prices** | **PASS** | No missing close at T or T+1; splits covered; TXN and ADI equal Nasdaq on all 20 test days |
+| **G5 clashes** | **PASS (flagged)** | `data/clashes.csv`: 21 dates of kind (a), 12 of kind (b), 4 of kind (c) |
+| **G6 power** | **PASS: 3.3 points** (limit 4.0) | `docs/capex_power.json` |
+| **G7 time mix** | **PASS (reported): strongly uneven** | Table below |
 
 ## G1 timing
 
-| Reporter | Shown | How |
-|---|---|---|
-| META | 16 of 16 | Company time stamp, 16:01 to 16:39 ET |
-| AMZN | 16 of 16 | Company time stamp, 16:01 ET |
-| MSFT | 16 of 16 | Company notice naming the exact date and "after the close of the market" |
-| GOOGL | 5 of 16 | Company time stamp, 13:01 Pacific (16:01 ET), from Oct 2025 |
-
-For the other 11, Alphabet's page gives a date only. The release PDFs checked (all but the first) were created between 09:49 and 15:50 ET that day, and its calls began at 16:30 or 17:00 ET. That fits an after-close release but does not prove one. The 8-K acceptance time settles it: `python -m src.timing`, which needs a contact in `SEC_USER_AGENT`.
+Every one of the 64 releases has an 8-K (item 2.02) accepted by SEC between 16:01 and 16:47 ET on the event date, so each came after the 16:00 close and before the next open. No release is excluded. Nigel ran `src/timing.py` with his own contact and committed the output. Company time stamps (Meta, Amazon, five Alphabet releases) and Microsoft's "after the close of the market" notices agree.
 
 ## G2 coverage by type
 
@@ -56,20 +47,21 @@ Sources: Microsoft and Alphabet call transcripts from their own sites, Meta rele
 
 - Closes exist for AVGO, MRVL, MU, NVDA, SPY, TXN and ADI at T and T+1 of all 45 events.
 - Splits: AVGO 10:1 (2024-07-15) and NVDA 4:1 (2021-07-20) and 10:1 (2024-06-10) are in `corporate_actions_v2026-11.yaml`. No non-event one-day move above 40% appears in any series, so no split is left unadjusted.
-- **Open:** TXN and ADI against a second source on 20 random non-event days (`data/price_check_days.csv`, seed 20261222). Nasdaq and Stooq both refused the connection from this session.
+- TXN and ADI: unadjusted closes compared with Nasdaq's own history on 20 random non-event days (`data/price_check_days.csv`, seed 20261222). Largest difference: 0.00%.
+- One event-window price *level* was seen in passing: the first line of the Nasdaq file shows TXN's close on 2026-11-05. No return was formed from it, and TXN is only a control.
 
-## G5 clashes so far
+## G5 clashes
 
-16 dates have a memory-company release (kind a), 12 a chip-company release (b) and 4 an FOMC decision (c). 14 of the 16 kind-a dates are in the regression sample.
+21 dates have a memory-company release between the close of T and the close of T+1 (kind a), 12 a chip-company release (b) and 4 an FOMC decision (c). 19 of the 21 kind-a dates are in the regression sample: 14 raise and 5 no-change.
 
 - SK Hynix and Samsung release at about 08:00 to 09:00 Seoul time, which is the evening of T in New York. SK Hynix times come from its newsroom; Samsung dates from its newsroom listings, taken as 08:40 Seoul time (`data/samsung_dates.csv`). One Samsung date (1Q25) is not confirmed by a dated page; it does not create a clash on the usual schedule.
-- MU, INTC, AMD and MRVL times come from their own sites. NVDA is not sourced yet either. It normally reports in late February, May, August and November, away from every event date; the same SEC run will confirm it.
+- MU, WDC, SNDK, NVDA, AVGO, MRVL, AMD and INTC: SEC acceptance times, cross-checked with company sites for MU, INTC, AMD and MRVL. WDC appears on five event dates and SNDK on one; together they add five dates to the kind-a list.
 
 ## G6 power
 
 - Noise ratio, 2016 to 2022 reporting dates against other days (83 dates): `CUS_MEM` 1.13, `CUS_GPU` 0.80, `GPU_MEM` 1.04. The larger of the ratio and 1.0 is used.
-- Rejection rate at a true zero, nominal 5%: 5.5%, 4.5% and 4.9% for H1, H2 and H3.
-- H1 power at p <= 0.05: 48% for a true effect of 2 points, 76% for 3, 91% for 4. The 80% point is **3.3 points**.
+- Rejection rate at a true zero, nominal 5%: 5.5%, 4.5% and 4.9% for H1, H2 and H3. Chance that Romano-Wolf at 0.10 rejects anything when all three effects are zero: 9.7%.
+- H1 power at raw p <= 0.05: 48% for a true effect of 2 points, 76% for 3, 91% for 4. The 80% point is **3.3 points**. Requiring the Romano-Wolf p <= 0.10 as well moves it to 3.4 points.
 
 ## G7 time mix
 

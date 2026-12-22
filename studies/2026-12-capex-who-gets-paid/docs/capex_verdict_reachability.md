@@ -5,10 +5,10 @@ Real event dates, `RAISE` vector, seasons and weights; season-blocked non-event 
 | Mode | True average effect (pts) | How it is spread over raise dates | DESCRIPTIVE ONLY | FRAGILE | SUPPORTED | OPPOSITE SIGN | NOT RESOLVED |
 |---|---|---|---|---|---|---|---|
 | CONFIRMATORY | -8 | even | 0.0% | 0.0% | 0.0% | 99.8% | 0.2% |
-| CONFIRMATORY | +0 | even | 0.0% | 0.0% | 1.5% | 2.8% | 95.8% |
+| CONFIRMATORY | +0 | even | 0.0% | 0.0% | 1.5% | 2.5% | 96.0% |
 | CONFIRMATORY | +8 | even | 0.0% | 0.0% | 100.0% | 0.0% | 0.0% |
 | DESCRIPTIVE | +8 | even | 100.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| CONFIRMATORY | +3 | even | 0.0% | 0.5% | 71.8% | 0.0% | 27.8% |
-| CONFIRMATORY | +3 | all on memory-clash dates | 0.0% | 29.0% | 45.2% | 0.0% | 25.8% |
+| CONFIRMATORY | +3 | even | 0.0% | 0.5% | 71.2% | 0.0% | 28.2% |
+| CONFIRMATORY | +3 | all on memory-clash dates | 0.0% | 28.7% | 44.2% | 0.0% | 27.0% |
 
 Every verdict row reached at least once: **yes**.
