@@ -1,6 +1,6 @@
 # Addendum to the 6 Nov note — which of seven calls survive?
 
-**Two pages.** Updated **2026-11-12 (Australia/Melbourne)** after P7 final (FDR + exhibits).  
+**Two pages.** Updated **2026-12-24** for study v2: the H4 test was corrected and no longer rejects, so outcome #2 is not triggered. The version of 2026-11-12 is frozen in [`versions/v1/docs/`](../versions/v1/docs/addendum_6nov_calls.md).  
 Study results pinned to **2026-11-05**. Monitor refresh is DESCRIPTIVE only.  
 Full magnitude table: `docs/gap_diagnosis.md` §6. Kill log: `outputs/killed_hypotheses.md`.
 
@@ -11,9 +11,9 @@ Full magnitude table: `docs/gap_diagnosis.md` §6. Kill log: `outputs/killed_hyp
 | Call | Claim | Survived? |
 |---|---|---|
 | 1 | Election = accelerant not origin | **Untested** (out of scope of H1–H5) |
-| 2 | Builder–supplier seesaw returned (unlike October) | **Direction intact; not a factor.** Magnitudes corrected (builders −2.98%, suppliers −13.53% on 5 Nov; gap larger than printed). **H2 killed (K004)** — seesaw is description, not signal. **H4 outcome #2 triggered.** |
+| 2 | Builder–supplier seesaw returned (unlike October) | **Direction intact; not a factor.** Magnitudes corrected (builders −2.98%, suppliers −13.53% on 5 Nov; gap larger than printed). **H2 killed (K004)** — seesaw is description, not signal. **Outcome #2 not triggered (v2).** |
 | 3 | Sort on crowding, not valuation | **Killed (K003).** Multivariate H3: neither crowding nor valuation adds power within layers; univariate crowding absorbed by layer dummies. |
-| 4 | Policy exposure large; funding a second channel | **Partially.** H4 null rejected (wild p &lt; 0.001; CR2 p=0.005). Funding-dominates-October **not** supported (Shapley E6=0.011). What rotated: **layer composition**. |
+| 4 | Policy exposure large; funding a second channel | **Unproven (v2).** H4 does not reject stability (p=0.17; low power). Funding-dominates-October **not** supported (Shapley E6=0.011). v1 said layer composition rotated; that is withdrawn. |
 | 5 | First-shock base rate favours bounce within a quarter | **Does not apply to the semis book (K002).** SOX on 5 Nov was a deep-DD cluster day, not a near-high first shock. H1b deep-DD: SOX 40% further-10% within 63d → **inconclusive**. |
 | 6 | S&P has paid &lt;1/3 midterm fee; semis double | **Descriptive only** — not tested as a hypothesis. |
 | 7 | Feed not capitulating; tally miscounted | **Survives** as an audit finding. |
@@ -23,7 +23,7 @@ Full magnitude table: `docs/gap_diagnosis.md` §6. Kill log: `outputs/killed_hyp
 | # | Outcome | Status |
 |---|---|---|
 | 1 | H2+H5 hold, L(5)&gt;0 → flush / patience | **Dead** (H2 K004; H5 PRIOR ONLY) |
-| 2 | H4 rejects + layer dominates Nov → profit pool to builders | **Triggered** |
+| 2 | H4 rejects + layer dominates Nov → profit pool to builders | **Not triggered** (v2; v1 said triggered) |
 | 3 | H1 semis worse continuation than S&P | **Inconclusive** (H1b 40%; Call 5 does not transfer) |
 | 4 | H3 valuation dominates → retract crowding | **Not triggered**; crowding unsupported (K003) |
 
@@ -37,7 +37,7 @@ Full magnitude table: `docs/gap_diagnosis.md` §6. Kill log: `outputs/killed_hyp
 
 **H3 / Call 3.** Layer Shapley R² dominates E5–E7 (~0.36–0.41). Crowding incremental adj-R² ≤ 0 in 5/6 counted episodes. Romano–Wolf stepdown on E3–E7 crowding/valuation PC1 p-values: no block survives multiplicity.
 
-**H4 / Call 4.** Only pre-registered test that rejects after Benjamini–Hochberg q=0.10 (raw &lt;0.001 → BH≈0.011). Do not pool E6 and E7.
+**H4 / Call 4.** Does not reject after its test was corrected (raw p=0.17, BH p=0.63), so no pre-registered test survives Benjamini–Hochberg at q=0.10. The pre-registered rule then treats E6 and E7 as one regime. The test is weak: it would find a rotation of the estimated size only about 35% of the time, so the rotation is unproven, not disproved.
 
 **H1 / Call 5.** Classification settles the transfer question before forward returns. Deep-DD history: coin-flip next quarter, strong following year for SOX — not a base-rate for patience from the S&P first-shock cell.
 

@@ -44,7 +44,7 @@ Status: complete | Run: 2026-11-25 | Source: quick-lookups/2026-11-25-mu-regime-
 
 ## studies/2026-11-flush-or-regime
 
-Status: complete | Run: 2026-11-12 | Source: RESULTS.md
+Status: complete | Run: 2026-12-24 | Source: RESULTS.md
 
 ```yaml
 - id: ud-flush-or-regime-h4-driver-rotation
@@ -53,19 +53,20 @@ Status: complete | Run: 2026-11-12 | Source: RESULTS.md
   region: US
   topic: ai-supply-chain
   hypothesis: What drove AI-stock returns changed between the October and November 2026 selloffs.
-  verdict: supported
-  finding: What drove AI-stock losses did change from October to November, mainly where each company sits in the supply chain rather than its funding.
+  verdict: inconclusive
+  finding: Unproven, not disproved. The earlier "supported" verdict rested on a faulty test; the corrected one does not reject, and it would often miss a real change.
   key_stats:
-    - "adjusted p-value 0.011"
-    - "the only one of 11 planned tests to pass the many-tests check"
+    - "corrected p-value 0.17, was below 0.001"
+    - "a real change of this size would be found about 35% of the time"
+    - "0 of 11 planned tests pass the many-tests check"
   confidence: null
   numbers:
-    - "CR2 p=0.005"
+    - "| p | &lt;0.001 (0 of 999) | **0.17** (1,721 of 9,999) |"
+    - "only about **35%** of the time"
+    - "| Pre-registered | (see csv) | 11 | **0** (v1: 1, `H4_WALD_E6_E7`; now BH p=0.63) |"
     - "funding Shapley E6=0.011"
-    - "BH≈0.011"
-    - "| 11 | **1** (`H4_WALD_E6_E7`, BH≈0.011) |"
   source_file: studies/2026-11-flush-or-regime/RESULTS.md
-  run_date: 2026-11-12
+  run_date: 2026-12-24
   valid_until: null
   owner: fx-115
   links_to: [ud-flush-or-regime-h3-crowding]

@@ -1,4 +1,13 @@
-"""Wild cluster bootstrap with Webb (2014) six-point weights."""
+"""Wild cluster bootstraps with Webb (2014) six-point weights.
+
+Two procedures live here, and only the second one imposes the null:
+
+- ``wild_cluster_bootstrap``: unrestricted. It resamples around the ESTIMATED
+  beta and is not studentised. Use it for descriptive standard errors only; its
+  p-values reject too often when clusters are few or parameters are many.
+- ``RestrictedWildClusterWald`` / ``wild_cluster_restricted_wald``: null-imposed
+  and studentised (WCR). Use it for tests, joint or single-coefficient.
+"""
 
 from __future__ import annotations
 
@@ -50,9 +59,14 @@ def wild_cluster_bootstrap(
     n_boot: int = 999,
     seed: int = 42,
 ) -> dict:
-    """Webb wild cluster bootstrap for coefficient SEs and p-values.
+    """Webb wild cluster bootstrap for coefficient SEs and percentile p-values.
 
-    Null imposed: residual wild bootstrap under estimated beta.
+    The null is NOT imposed: draws are generated around the estimated beta with
+    unrestricted residuals, and the statistic is the raw coefficient, not a
+    t-ratio. Percentile p-values built this way are anti-conservative with few
+    clusters or few residual degrees of freedom. A large p is therefore still a
+    non-rejection; a small p is not evidence on its own. For a test, use
+    ``wild_cluster_restricted_wald``.
     """
     rng = np.random.default_rng(seed)
     beta, resid, r2 = ols(y, X)
@@ -69,12 +83,10 @@ def wild_cluster_bootstrap(
         beta_star, *_ = np.linalg.lstsq(X, y_star, rcond=None)
         boot[b] = beta_star
     se = boot.std(axis=0, ddof=1)
-    # two-sided p: share of |beta*-beta| >= |beta| under centered draws
-    # Use percentile method relative to null of 0 for inference on coeffs
+    # two-sided percentile p: twice the smaller share of draws on either side of 0
+    # (no null imposed, not studentised; see the docstring)
     pvals = []
     for j in range(X.shape[1]):
-        # impose null beta_j=0: wild bootstrap of residual model without that restriction
-        # simpler: p = 2 * min(mean(boot[:,j]<=0), mean(boot[:,j]>=0))
         pj = 2 * min(float(np.mean(boot[:, j] <= 0)), float(np.mean(boot[:, j] >= 0)))
         pvals.append(min(pj, 1.0))
     return {
@@ -85,6 +97,92 @@ def wild_cluster_bootstrap(
         "n_boot": n_boot,
         "n_clusters": g,
     }
+
+
+class RestrictedWildClusterWald:
+    """Null-imposed, studentised wild cluster bootstrap for H0: beta[test_idx] = 0.
+
+    For each draw the outcome is rebuilt from the RESTRICTED fit (tested columns
+    dropped) with restricted residuals flipped by cluster-level Webb weights, and
+    the Wald statistic is recomputed with that draw's own CR1 covariance.
+
+    The design is factorised once, so many outcomes can be tested on one design
+    (used to measure the false-positive rate).
+    """
+
+    def __init__(self, X: np.ndarray, clusters: np.ndarray, test_idx: list[int]):
+        X = np.asarray(X, dtype=float)
+        self.n, self.k = X.shape
+        self.test_idx = [int(i) for i in test_idx]
+        self.q = len(self.test_idx)
+        if self.q == 0:
+            raise ValueError("test_idx is empty")
+        if np.linalg.matrix_rank(X) < self.k:
+            raise ValueError("X is rank deficient")
+        if self.n <= self.k:
+            raise ValueError("no residual degrees of freedom")
+        codes, uniq = pd.factorize(np.asarray(clusters))
+        self.cluster_codes = codes
+        self.n_clusters = len(uniq)
+        if self.n_clusters <= self.q:
+            raise ValueError("need more clusters than restrictions")
+        x_pinv = np.linalg.pinv(X)
+        x_r = np.delete(X, self.test_idx, axis=1)
+        self.hat = X @ x_pinv
+        self.hat_r = x_r @ np.linalg.pinv(x_r) if x_r.shape[1] else np.zeros((self.n, self.n))
+        self.a = x_pinv[self.test_idx]  # beta[test_idx] = a @ y
+        self.members = np.zeros((self.n_clusters, self.n))
+        self.members[codes, np.arange(self.n)] = 1.0
+        g = self.n_clusters
+        self.scale = (g / (g - 1)) * ((self.n - 1) / (self.n - self.k))
+
+    def wald(self, Y: np.ndarray) -> np.ndarray:
+        """CR1 Wald statistic for each row of Y (m x n)."""
+        Y = np.atleast_2d(np.asarray(Y, dtype=float))
+        resid = Y - Y @ self.hat.T
+        beta = Y @ self.a.T
+        # cluster scores of the tested coefficients: m x G x q
+        scores = np.stack([(resid * a_j) @ self.members.T for a_j in self.a], axis=-1)
+        cov = self.scale * np.einsum("mgj,mgk->mjk", scores, scores)
+        return np.einsum("mj,mj->m", beta, np.linalg.solve(cov, beta[..., None])[..., 0])
+
+    def test(
+        self, y: np.ndarray, n_boot: int = 9999, rng: np.random.Generator | None = None
+    ) -> dict:
+        """Observed Wald and bootstrap p = (1 + #{W* >= W}) / (n_boot + 1)."""
+        rng = np.random.default_rng() if rng is None else rng
+        y = np.asarray(y, dtype=float)
+        w_obs = float(self.wald(y)[0])
+        fit_r = self.hat_r @ y
+        resid_r = y - fit_r
+        n_ge, done, chunk = 0, 0, 2000
+        while done < n_boot:
+            m = min(chunk, n_boot - done)
+            v = rng.choice(WEBB_WEIGHTS, size=(m, self.n_clusters))[:, self.cluster_codes]
+            n_ge += int(np.sum(self.wald(fit_r + v * resid_r) >= w_obs))
+            done += m
+        return {
+            "wald_cr1": w_obs,
+            "df": self.q,
+            "p": (1 + n_ge) / (n_boot + 1),
+            "n_ge": n_ge,
+            "n_boot": int(n_boot),
+            "n_clusters": self.n_clusters,
+        }
+
+
+def wild_cluster_restricted_wald(
+    y: np.ndarray,
+    X: np.ndarray,
+    clusters: np.ndarray,
+    test_idx: list[int],
+    n_boot: int = 9999,
+    seed: int = 42,
+) -> dict:
+    """One-call form of ``RestrictedWildClusterWald`` with a fixed seed."""
+    return RestrictedWildClusterWald(X, clusters, test_idx).test(
+        y, n_boot=n_boot, rng=np.random.default_rng(seed)
+    )
 
 
 def episode_bootstrap_r2(

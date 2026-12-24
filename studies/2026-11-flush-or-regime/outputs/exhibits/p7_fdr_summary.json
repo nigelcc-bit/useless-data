@@ -2,8 +2,8 @@
   "q": 0.1,
   "n_preregistered": 50,
   "n_with_p": 11,
-  "n_reject_bh": 1,
-  "n_exploratory": 13,
+  "n_reject_bh": 0,
+  "n_exploratory": 14,
   "n_nop_listed": 39,
   "romano_wolf_h3": [
     {

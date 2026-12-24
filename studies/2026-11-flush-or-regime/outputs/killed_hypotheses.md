@@ -9,6 +9,12 @@ Equal in status to the findings. A project that kills nothing has learned nothin
 | K003 | Call 3 (crowding, not valuation) in multivariate H3 panel | P4 H3 primary | 2026-11-11 | **Call 3 (crowding, not valuation) not supported in multivariate panel; univariate crowding association (adj R² 0.37 E6, 0.23 E7) is absorbed by layer dummies.** Falsifier not triggered (val beats crowding 3/6 counted). Crowding incremental adj-R² ≤ 0 in 5/6 counted episodes; wild-bootstrap p 0.26–0.90 in E3–E7. Decision: **H3 UNSUPPORTED** — neither crowding nor valuation adds explanatory power within layers. |
 | K004 | Builder-supplier spread is a mean-reverting factor (H2) | P5 H2 hetero-robust VR + forwards | 2026-11-12 | **Killed by:** hetero-robust VR non-reject at all q, Chow–Denning p=0.45; pooled de-clustered forward spread returns not significant (N=9). Seesaw is description, not signal. **PRIOR (not a finding):** 63d point estimate +3.5% net, 7/9 positive — logged under Priors; do not cite as evidence. |
 
+## Withdrawn findings
+
+| ID | Finding | Withdrawn by | Date | Note |
+|---|---|---|---|---|
+| W001 | H4 / outcome #2 as issued in v1: the driver rotated from October to November and the profit pool moved toward builders | Corrected H4 test (null-imposed, studentised bootstrap) | 2026-12-24 | p goes from &lt;0.001 to **0.17** (BH 0.011 to **0.63**). The v1 test rejected in about 80% of runs with no rotation in the data. **Unproven, not disproved:** the corrected test has about 35% power. See `REVISIONS.md`. |
+
 ## Abandoned tests
 
 | ID | Why abandoned | Counted in FDR family? |
