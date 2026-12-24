@@ -1,8 +1,8 @@
 {
-  "status_primary": "REJECT",
+  "status_primary": "FAIL_TO_REJECT",
   "null": "H3 coefficient vector is stable across Oct 2026 and Nov 2026 episodes.",
   "falsifier": "Wald test fails to reject at 5% \u2192 treat as one regime.",
-  "method": "stacked_slope_x_E7_wild_cluster_by_name",
+  "method": "stacked_slope_x_E7_null_imposed_studentised_wild_cluster_by_name",
   "n_names": 36,
   "n_rows": 72,
   "n_E6": 36,
@@ -10,57 +10,55 @@
   "k_slopes": 11,
   "interaction_df": 11,
   "design_XtX_cond": 4822.689595009931,
-  "wald_stat_wild": 39.510228615373364,
-  "wald_p_chi2_wild": 4.337250177589134e-05,
-  "wald_p_wild_boot": 0.0,
-  "wald_p_wild_boot_report": "< 0.001 (0 of 999)",
-  "wald_cond_wild": 1633.1003276020276,
-  "wald_stat_cr2": 26.71481056754854,
-  "wald_p_chi2_cr2": 0.005073356240004492,
-  "wald_cond_cr2": 1499.519899520378,
-  "pool_allowed": false,
-  "decision": "REJECT stability @5% \u2014 do not pool E6 and E7",
-  "power_caveat": "Stacked N=72 (36 names \u00d7 2). k_slopes=11; interaction df=11. Name clusters=36. Design XtX cond=4.82e+03; interaction V cond (wild)=1.63e+03. A non-rejection does not prove equality with G\u224836 clusters.",
+  "wald_stat_cr1": 26.714810569004435,
+  "wald_p_wcr": 0.1722,
+  "wald_p_wcr_n_ge": 1721,
+  "wald_p_wcr_n_boot": 9999,
+  "classical_f_check": {
+    "f": 1.2346066526601227,
+    "df1": 11,
+    "df2": 48,
+    "p": 0.2911235255435661
+  },
+  "pool_allowed": true,
+  "decision": "FAIL TO REJECT stability @5%: treat E6 and E7 as one regime (pre-registered rule). Low power: rotation is unproven, not disproved",
+  "v1_procedure_invalid": {
+    "note": "Audit only. The v1 bootstrap did not impose the null and used one fixed covariance for all draws; the CR1 chi-square check (labelled CR2 in v1) also over-rejects. Rates in h4_size_power.json.",
+    "wald_stat": 39.510228615373364,
+    "p_wild_boot": 0.0,
+    "n_boot": 999,
+    "cr1_wald_stat": 26.71481056754854,
+    "cr1_p_chi2": 0.005073356240004492
+  },
+  "power_caveat": "Stacked N=72 (36 names \u00d7 2). k_slopes=11; interaction df=11. Name clusters=36. Design XtX cond=4.82e+03. The corrected test finds a rotation of the estimated size only about a third of the time (h4_size_power.json). A non-rejection does not prove equality.",
   "rotation": {
-    "null_rejected": true,
-    "wald_p_wild_boot_report": "< 0.001 (0 of 999)",
-    "wald_p_cr2": 0.005073356240004492,
+    "null_rejected": false,
     "pre_registered_alt_funding_dominates_october": {
       "supported": false,
       "funding_shapley_E6": 0.011025173118960938,
       "note": "Pre-registered alternative 'funding dominates October' NOT supported (funding Shapley E6 = 0.011)."
     },
-    "what_rotated": {
-      "primary": "layer composition",
-      "compute_semis_e7": "worse in E7 (layer_compute_semis:e7 < 0; robust)",
-      "neoclouds_e7": "borderline (percentile CI excludes 0; check Holm)",
-      "funding_e7": "borderline (percentile CI excludes 0; check Holm)"
-    },
-    "outcome_2_triggered": true,
+    "outcome_2_triggered": false,
     "outcome_2_text": "If H4 rejects stability and the layer dummy dominates in November \u2192 profit pool moved toward builders; a book with zero builder exposure is one bet expressed ten ways."
   },
   "robustness": {
     "orcl_as_neocloud": {
-      "wald_p_wild_boot": 0.0,
-      "wald_p_wild_boot_report": "< 0.001 (0 of 999)",
-      "rejection_survives": true,
+      "wald_cr1": 19.24367099033526,
+      "p_wcr": 0.3434,
+      "n_boot": 9999,
+      "rejects_5pct": false,
       "compute_semis_e7_coef": -0.14079184242789594,
-      "compute_semis_e7_ci": [
-        -0.23015396433398205,
-        -0.05458922215522522
-      ],
-      "compute_semis_excludes_zero": true
+      "compute_semis_e7_p_wcr": 0.0167,
+      "v1_p_wild_boot_invalid": 0.0
     },
     "zscore_returns": {
-      "wald_p_wild_boot": 0.0,
-      "wald_p_wild_boot_report": "< 0.001 (0 of 999)",
-      "rejection_survives": true,
+      "wald_cr1": 31.426150645999435,
+      "p_wcr": 0.1295,
+      "n_boot": 9999,
+      "rejects_5pct": false,
       "compute_semis_e7_coef": -0.6899894936429232,
-      "compute_semis_e7_ci": [
-        -1.385932039323661,
-        0.05887931392850844
-      ],
-      "compute_semis_excludes_zero": false
+      "compute_semis_e7_p_wcr": 0.1214,
+      "v1_p_wild_boot_invalid": 0.0
     }
   },
   "prior_run": {

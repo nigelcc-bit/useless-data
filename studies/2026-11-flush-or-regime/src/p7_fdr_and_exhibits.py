@@ -289,38 +289,32 @@ def make_exhibits() -> list[Path]:
     _style(ax, "H3 horse race: incremental adj-R² by episode", "panel regression")
     save(fig, "fig05_h3_horse_race.png")
 
-    # 6. H4 slope × E7 interactions — wild + CR2 CIs
+    # 6. H4 slope × E7 interactions: CR1 intervals, joint result from the null-imposed bootstrap
     inter = pd.read_csv(EXHIBITS / "h4_slope_interactions_ci.csv")
-    inter = inter.copy()
-    inter["ci95_lo_cr2"] = inter["coef"] - 1.96 * inter["se_cr2"]
-    inter["ci95_hi_cr2"] = inter["coef"] + 1.96 * inter["se_cr2"]
+    h4 = json.loads((EXHIBITS / "h4_wald_summary.json").read_text())
+    ledger = pd.read_csv(study_outputs() / "tests_run.csv").set_index("test_id")
+    h4_bh = float(ledger.loc["H4_WALD_E6_E7", "bh_p"])
     fig, ax = plt.subplots(figsize=(9.5, 5.5))
     y = np.arange(len(inter))
     ax.hlines(
-        y - 0.12,
-        inter["ci95_lo_pct"],
-        inter["ci95_hi_pct"],
-        color=ORANGE,
-        lw=1.6,
-        label="wild-boot 95% CI",
-    )
-    ax.hlines(
-        y + 0.12,
-        inter["ci95_lo_cr2"],
-        inter["ci95_hi_cr2"],
+        y,
+        inter["ci95_lo_cr1"],
+        inter["ci95_hi_cr1"],
         color=DARK,
-        lw=1.2,
-        label="CR2 95% CI",
+        lw=1.4,
+        label="CR1 95% interval (too narrow here)",
     )
     ax.plot(inter["coef"], y, "o", color=ORANGE, markersize=7, zorder=3)
     ax.axvline(0, color=DARK, lw=0.8)
     ax.set_yticks(y)
     ax.set_yticklabels(inter["interaction"], fontsize=8)
     ax.set_xlabel("Slope × E7 coefficient (N=72 stacked; 11 df)")
-    ax.legend(frameon=False, fontsize=8, loc="lower right")
+    ax.legend(frameon=False, fontsize=8, loc="lower right", bbox_to_anchor=(1, 0.05))
+    verdict = "rejects" if h4["wald_p_wcr"] < 0.05 else "does not reject"
     _style(
         ax,
-        "H4 slope×E7 — Holm: no interaction @5%; joint Wald rejects (BH p=0.011)",
+        f"H4 slope×E7: joint test {verdict} (p={h4['wald_p_wcr']:.2f}, BH p={h4_bh:.2f}); "
+        "no single interaction survives Holm",
         "panel regression",
     )
     save(fig, "fig06_h4_interactions.png")
@@ -401,7 +395,10 @@ def make_exhibits() -> list[Path]:
     ax.axis("off")
     rows = [
         ("#1 flush/patience (H2+H5)", "DEAD — H2 K004; H5 PRIOR ONLY"),
-        ("#2 profit pool to builders (H4)", "TRIGGERED"),
+        (
+            "#2 profit pool to builders (H4)",
+            "TRIGGERED" if h4["rotation"]["outcome_2_triggered"] else "NOT TRIGGERED (unproven, low power)",
+        ),
         ("#3 Call 5 does not apply (H1)", "INCONCLUSIVE (H1b 40%)"),
         ("#4 valuation dominates (H3)", "NOT TRIGGERED; crowding unsupported"),
     ]

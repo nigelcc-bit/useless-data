@@ -1,10 +1,16 @@
-"""H4 — Driver rotated between October and November 2026 (E6 vs E7).
+"""H4: did the driver rotate between October and November 2026 (E6 vs E7)?
 
-Frozen primary: stack E6 and E7 (same names), regress episode return on the
-H3 primary regressors plus each slope × E7 dummy. Cluster by **name**
-(≤36 clusters). Test all slope interactions = 0 (11 df). Intercepts /
-episode levels free. Center+scale log_mkt_cap first. Inference: wild
-cluster bootstrap (Webb) on name clusters; CR2 sandwich reported as check.
+Design (unchanged since v1): stack E6 and E7 (same names), regress episode
+return on the H3 primary regressors plus each slope x E7 dummy. Cluster by
+**name** (36 clusters). Test all slope interactions = 0 (11 df). Intercepts and
+episode levels are free. log_mkt_cap is centred and scaled first.
+
+Inference (changed in v2, 2026-12-24, see REVISIONS.md): null-imposed,
+studentised wild cluster bootstrap (Webb weights, CR1 recomputed per draw). The
+v1 bootstrap did not impose the null and compared every draw with one fixed
+covariance matrix; on data with no rotation it rejected at 5% in about 80% of
+runs (``src.h4_size_power_check``). The v1 numbers are still computed here, for
+the audit trail only, and never carry the decision.
 
 The earlier separate-episode GICS-cluster Wald was numerically degenerate
 (layer dummies nested in single GICS clusters). That run is INVALID.
@@ -23,13 +29,19 @@ import yaml
 
 from core.config_io import ROOT, study_outputs
 from src.h3_panel_regression import load_gics, prepare_episode
-from core.stats.wild_cluster_bootstrap import WEBB_WEIGHTS, ols
+from core.stats.wild_cluster_bootstrap import (
+    WEBB_WEIGHTS,
+    ols,
+    wild_cluster_restricted_wald,
+)
 
 STATUS = "RUNNING"
 NULL = "H3 coefficient vector is stable across Oct 2026 and Nov 2026 episodes."
 FALSIFIER = "Wald test fails to reject at 5% → treat as one regime."
 REQUIRES_FROM_H3 = ["layer_dummy_block", "funding_block", "crowding_block"]
-N_BOOT = 999
+N_BOOT = 9999  # null-imposed bootstrap (v2)
+N_BOOT_V1 = 999  # v1 procedure, audit only
+ALPHA = 0.05
 SLOPE_CORE = ["crowding_pc1", "valuation_pc1", "funding_pc1", "log_mkt_cap"]
 
 
@@ -102,8 +114,8 @@ def build_design(stacked: pd.DataFrame, slopes: list[str]) -> tuple[np.ndarray, 
     return y, X, names, clusters
 
 
-def cr2_sandwich(y: np.ndarray, X: np.ndarray, clusters: np.ndarray, beta: np.ndarray) -> np.ndarray:
-    """Cluster-robust HC1/CR1 variance (cluster by name)."""
+def cr1_sandwich(y: np.ndarray, X: np.ndarray, clusters: np.ndarray, beta: np.ndarray) -> np.ndarray:
+    """CR1 cluster-robust variance (cluster by name). Called ``cr2_sandwich`` in v1; it was never CR2."""
     resid = y - X @ beta
     uniq = pd.unique(clusters)
     g = len(uniq)
@@ -124,10 +136,13 @@ def wild_cluster_cov(
     y: np.ndarray,
     X: np.ndarray,
     clusters: np.ndarray,
-    n_boot: int = N_BOOT,
+    n_boot: int = N_BOOT_V1,
     seed: int = 42,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Webb wild cluster bootstrap; returns beta, boot draws, cov."""
+    """v1 procedure: unrestricted Webb bootstrap; returns beta, boot draws, cov.
+
+    Not a valid test on this design (see the module docstring). Audit only.
+    """
     rng = np.random.default_rng(seed)
     beta, resid, _ = ols(y, X)
     uniq = pd.unique(clusters)
@@ -151,7 +166,10 @@ def wald_interactions(
     names: list[str],
     boot: np.ndarray | None = None,
 ) -> dict:
-    """Wald test that all slope×e7 coefficients are zero."""
+    """Wald test that all slope×e7 coefficients are zero, against ONE fixed ``cov``.
+
+    ``p_wild_boot`` is the v1 bootstrap p: draws are not studentised. Audit only.
+    """
     from scipy.stats import chi2
 
     idx = [i for i, n in enumerate(names) if n.endswith(":e7")]
@@ -163,10 +181,10 @@ def wald_interactions(
     w = float(b @ inv @ b)
     df = len(idx)
     p = float(chi2.sf(w, df))
-    # Bootstrap p: share of boot Wald under recentered null
+    # v1 bootstrap p: recentred draws, every one weighed by the same cov
     p_boot = float("nan")
     if boot is not None and len(boot):
-        # Impose null: subtract point estimate from interaction draws
+        # recentring is not the same as imposing the null when generating draws
         boot_int = boot[:, idx] - b
         wb = []
         for row in boot_int:
@@ -181,6 +199,18 @@ def wald_interactions(
         "cond": cond,
         "interaction_idx": idx,
     }
+
+
+def classical_f(y: np.ndarray, X: np.ndarray, idx: list[int]) -> dict:
+    """Homoskedastic F test that the ``idx`` coefficients are zero (cross-check, no clustering)."""
+    from scipy.stats import f as f_dist
+
+    n, k = X.shape
+    e_u = ols(y, X)[1]
+    e_r = ols(y, np.delete(X, idx, axis=1))[1]
+    q = len(idx)
+    f = float(((e_r @ e_r - e_u @ e_u) / q) / (e_u @ e_u / (n - k)))
+    return {"f": f, "df1": q, "df2": n - k, "p": float(f_dist.sf(f, q, n - k))}
 
 
 def diagnose_layer_gics_nesting(panel: pd.DataFrame) -> pd.DataFrame:
@@ -226,109 +256,78 @@ def run() -> dict:
     stacked, slopes, meta = _prepare_stacked(panel)
     y, X, names, clusters = build_design(stacked, slopes)
     cond_x = float(np.linalg.cond(X.T @ X))
-    beta, boot, cov_wild = wild_cluster_cov(y, X, clusters, n_boot=N_BOOT, seed=417)
-    cov_cr2 = cr2_sandwich(y, X, clusters, beta)
-    wald_wild = wald_interactions(beta, cov_wild, names, boot=boot)
-    wald_cr2 = wald_interactions(beta, cov_cr2, names, boot=None)
+    int_idx = [i for i, nm in enumerate(names) if nm.endswith(":e7")]
+    primary = wild_cluster_restricted_wald(y, X, clusters, int_idx, n_boot=N_BOOT, seed=417)
+    f_check = classical_f(y, X, int_idx)
 
-    # Per-interaction CIs + raw two-sided bootstrap p, then Holm
-    n_boot = int(boot.shape[0])
+    # v1 procedure, kept for the audit trail only
+    beta, boot, cov_v1 = wild_cluster_cov(y, X, clusters, n_boot=N_BOOT_V1, seed=417)
+    cov_cr1 = cr1_sandwich(y, X, clusters, beta)
+    wald_v1 = wald_interactions(beta, cov_v1, names, boot=boot)
+    wald_cr1 = wald_interactions(beta, cov_cr1, names, boot=None)
+
+    # Per-interaction null-imposed bootstrap p, then Holm. CR1 intervals use t(G-1)
+    # and are descriptive: CR1 is itself too narrow on this design.
+    from scipy.stats import t as t_dist
+
+    t_crit = float(t_dist.ppf(0.975, meta["n_names"] - 1))
     int_rows = []
-    for i, nm in enumerate(names):
-        if not nm.endswith(":e7"):
-            continue
-        se = float(np.sqrt(max(cov_wild[i, i], 0.0)))
-        se_cr2 = float(np.sqrt(max(cov_cr2[i, i], 0.0)))
-        draws = boot[:, i]
-        lo, hi = float(np.percentile(draws, 2.5)), float(np.percentile(draws, 97.5))
-        # two-sided wild-boot p under null β=0 (recenter)
-        centered = draws - float(beta[i])
-        n_ge = int(np.sum(np.abs(centered) >= abs(float(beta[i]))))
-        p_raw = n_ge / n_boot
+    for j, i in enumerate(int_idx):
+        se = float(np.sqrt(cov_cr1[i, i]))
+        one = wild_cluster_restricted_wald(y, X, clusters, [i], n_boot=N_BOOT, seed=4170 + j)
         int_rows.append(
             {
-                "interaction": nm,
+                "interaction": names[i],
                 "coef": float(beta[i]),
-                "se_wild": se,
-                "se_cr2": se_cr2,
-                "ci95_lo_pct": lo,
-                "ci95_hi_pct": hi,
-                "ci95_lo_normal": float(beta[i] - 1.96 * se),
-                "ci95_hi_normal": float(beta[i] + 1.96 * se),
-                "excludes_zero_pct": not (lo <= 0 <= hi),
-                "p_raw_wild": p_raw,
-                "n_boot_extreme": n_ge,
-                "n_boot": n_boot,
+                "se_cr1": se,
+                "ci95_lo_cr1": float(beta[i] - t_crit * se),
+                "ci95_hi_cr1": float(beta[i] + t_crit * se),
+                "p_wcr": one["p"],
+                "n_boot": one["n_boot"],
             }
         )
     int_df = pd.DataFrame(int_rows)
     # Holm adjustment across 11 interactions
-    order = np.argsort(int_df["p_raw_wild"].to_numpy())
+    order = np.argsort(int_df["p_wcr"].to_numpy())
     m = len(int_df)
     holm = np.empty(m)
     prev = 0.0
     for rank, idx in enumerate(order):
-        adj = min(1.0, (m - rank) * float(int_df.iloc[idx]["p_raw_wild"]))
+        adj = min(1.0, (m - rank) * float(int_df.iloc[idx]["p_wcr"]))
         adj = max(adj, prev)  # enforce monotonicity
         holm[idx] = adj
         prev = adj
     int_df["p_holm"] = holm
-    int_df["sig_holm_05"] = int_df["p_holm"] < 0.05
+    int_df["sig_holm_05"] = int_df["p_holm"] < ALPHA
     int_df.to_csv(exhibits / "h4_slope_interactions_ci.csv", index=False)
 
     # All coefficients for audit
-    coef_rows = []
-    for i, nm in enumerate(names):
-        se = float(np.sqrt(max(cov_wild[i, i], 0.0)))
-        coef_rows.append(
-            {
-                "coef": nm,
-                "beta": float(beta[i]),
-                "se_wild": se,
-                "se_cr2": float(np.sqrt(max(cov_cr2[i, i], 0.0))),
-            }
-        )
-    pd.DataFrame(coef_rows).to_csv(exhibits / "h4_stacked_coefficients.csv", index=False)
+    pd.DataFrame(
+        {"coef": names, "beta": beta, "se_cr1": np.sqrt(np.diag(cov_cr1))}
+    ).to_csv(exhibits / "h4_stacked_coefficients.csv", index=False)
 
-    n_ge_wald = int(round(wald_wild["p_wild_boot"] * n_boot)) if np.isfinite(wald_wild["p_wild_boot"]) else n_boot
-    p_boot_report = (
-        f"< 0.001 (0 of {n_boot})"
-        if wald_wild["p_wild_boot"] == 0.0
-        else f"{wald_wild['p_wild_boot']:.4g} ({n_ge_wald} of {n_boot})"
-    )
-    p = wald_wild["p_wild_boot"] if np.isfinite(wald_wild["p_wild_boot"]) else wald_wild["p_chi2"]
-    if np.isfinite(p) and p >= 0.05:
-        decision = "FAIL TO REJECT stability @5% — may treat E6/E7 as one regime (power caveat)"
-        pool = True
-        status = "FAIL_TO_REJECT"
-    elif np.isfinite(p) and p < 0.05:
-        decision = "REJECT stability @5% — do not pool E6 and E7"
-        pool = False
+    p = primary["p"]
+    rejected = p < ALPHA
+    if rejected:
+        decision = "REJECT stability @5%: do not pool E6 and E7"
         status = "REJECT"
     else:
-        decision = "WALD_UNDEFINED"
-        pool = False
-        status = "UNDEFINED"
+        decision = (
+            "FAIL TO REJECT stability @5%: treat E6 and E7 as one regime (pre-registered rule). "
+            "Low power: rotation is unproven, not disproved"
+        )
+        status = "FAIL_TO_REJECT"
 
-    # What rotated (pre-registered alt "funding dominates October" NOT supported)
     shap = pd.read_csv(exhibits / "h3_shapley_r2_e5_e7.csv")
     fund_e6 = float(shap.loc[(shap.episode == "E6") & (shap.block == "funding"), "shapley_r2"].iloc[0])
     rotation = {
-        "null_rejected": True,
-        "wald_p_wild_boot_report": p_boot_report,
-        "wald_p_cr2": wald_cr2["p_chi2"],
+        "null_rejected": rejected,
         "pre_registered_alt_funding_dominates_october": {
             "supported": False,
             "funding_shapley_E6": fund_e6,
             "note": "Pre-registered alternative 'funding dominates October' NOT supported (funding Shapley E6 = 0.011).",
         },
-        "what_rotated": {
-            "primary": "layer composition",
-            "compute_semis_e7": "worse in E7 (layer_compute_semis:e7 < 0; robust)",
-            "neoclouds_e7": "borderline (percentile CI excludes 0; check Holm)",
-            "funding_e7": "borderline (percentile CI excludes 0; check Holm)",
-        },
-        "outcome_2_triggered": True,
+        "outcome_2_triggered": rejected,
         "outcome_2_text": (
             "If H4 rejects stability and the layer dummy dominates in November → "
             "profit pool moved toward builders; a book with zero builder exposure "
@@ -337,88 +336,79 @@ def run() -> dict:
     }
 
     # --- Robustness EXPLORATORY ---
-    robust = {}
     # (a) ORCL coded as neocloud
     panel_orcl = panel.copy()
     panel_orcl.loc[panel_orcl["ticker"] == "ORCL", "layer"] = "neoclouds"
     stacked_o, slopes_o, meta_o = _prepare_stacked(panel_orcl)
-    # rebuild layer cols after ORCL move: drop builders-only ORCL from builders
-    y_o, X_o, names_o, cl_o = build_design(stacked_o, slopes_o)
-    b_o, boot_o, cov_o = wild_cluster_cov(y_o, X_o, cl_o, n_boot=N_BOOT, seed=418)
-    w_o = wald_interactions(b_o, cov_o, names_o, boot=boot_o)
-    cs_idx = names_o.index("layer_compute_semis:e7") if "layer_compute_semis:e7" in names_o else None
-    cs_coef = float(b_o[cs_idx]) if cs_idx is not None else float("nan")
-    cs_lo, cs_hi = (
-        (float(np.percentile(boot_o[:, cs_idx], 2.5)), float(np.percentile(boot_o[:, cs_idx], 97.5)))
-        if cs_idx is not None
-        else (float("nan"), float("nan"))
-    )
-    robust["orcl_as_neocloud"] = {
-        "wald_p_wild_boot": w_o["p_wild_boot"],
-        "wald_p_wild_boot_report": (
-            f"< 0.001 (0 of {n_boot})" if w_o["p_wild_boot"] == 0.0 else f"{w_o['p_wild_boot']:.4g}"
-        ),
-        "rejection_survives": bool(w_o["p_wild_boot"] is not None and w_o["p_wild_boot"] < 0.05),
-        "compute_semis_e7_coef": cs_coef,
-        "compute_semis_e7_ci": [cs_lo, cs_hi],
-        "compute_semis_excludes_zero": not (cs_lo <= 0 <= cs_hi),
-    }
-
     # (b) within-episode z-scored returns
     stacked_z = stacked.copy()
-    for ep_flag, label in ((0.0, "E6"), (1.0, "E7")):
-        m = stacked_z["e7"] == ep_flag
-        mu = stacked_z.loc[m, "episode_return"].mean()
-        sd = stacked_z.loc[m, "episode_return"].std(ddof=0)
-        stacked_z.loc[m, "episode_return"] = (stacked_z.loc[m, "episode_return"] - mu) / (sd if sd else 1.0)
-    y_z, X_z, names_z, cl_z = build_design(stacked_z, slopes)
-    b_z, boot_z, cov_z = wild_cluster_cov(y_z, X_z, cl_z, n_boot=N_BOOT, seed=419)
-    w_z = wald_interactions(b_z, cov_z, names_z, boot=boot_z)
-    cs_idx_z = names_z.index("layer_compute_semis:e7")
-    cs_lo_z = float(np.percentile(boot_z[:, cs_idx_z], 2.5))
-    cs_hi_z = float(np.percentile(boot_z[:, cs_idx_z], 97.5))
-    robust["zscore_returns"] = {
-        "wald_p_wild_boot": w_z["p_wild_boot"],
-        "wald_p_wild_boot_report": (
-            f"< 0.001 (0 of {n_boot})" if w_z["p_wild_boot"] == 0.0 else f"{w_z['p_wild_boot']:.4g}"
-        ),
-        "rejection_survives": bool(w_z["p_wild_boot"] is not None and w_z["p_wild_boot"] < 0.05),
-        "compute_semis_e7_coef": float(b_z[cs_idx_z]),
-        "compute_semis_e7_ci": [cs_lo_z, cs_hi_z],
-        "compute_semis_excludes_zero": not (cs_lo_z <= 0 <= cs_hi_z),
-    }
+    for ep_flag in (0.0, 1.0):
+        mask = stacked_z["e7"] == ep_flag
+        mu = stacked_z.loc[mask, "episode_return"].mean()
+        sd = stacked_z.loc[mask, "episode_return"].std(ddof=0)
+        stacked_z.loc[mask, "episode_return"] = (stacked_z.loc[mask, "episode_return"] - mu) / (sd if sd else 1.0)
+
+    robust = {}
+    for key, st, sl, seed in (
+        ("orcl_as_neocloud", stacked_o, slopes_o, 418),
+        ("zscore_returns", stacked_z, slopes, 419),
+    ):
+        y_r, X_r, names_r, cl_r = build_design(st, sl)
+        idx_r = [i for i, nm in enumerate(names_r) if nm.endswith(":e7")]
+        joint = wild_cluster_restricted_wald(y_r, X_r, cl_r, idx_r, n_boot=N_BOOT, seed=seed)
+        cs = names_r.index("layer_compute_semis:e7")
+        one = wild_cluster_restricted_wald(y_r, X_r, cl_r, [cs], n_boot=N_BOOT, seed=seed + 1000)
+        b_v1, boot_v1, c_v1 = wild_cluster_cov(y_r, X_r, cl_r, n_boot=N_BOOT_V1, seed=seed)
+        robust[key] = {
+            "wald_cr1": joint["wald_cr1"],
+            "p_wcr": joint["p"],
+            "n_boot": joint["n_boot"],
+            "rejects_5pct": joint["p"] < ALPHA,
+            "compute_semis_e7_coef": float(b_v1[cs]),
+            "compute_semis_e7_p_wcr": one["p"],
+            "v1_p_wild_boot_invalid": wald_interactions(b_v1, c_v1, names_r, boot=boot_v1)["p_wild_boot"],
+        }
     (exhibits / "h4_robustness.json").write_text(json.dumps(robust, indent=2))
 
     power_caveat = (
         f"Stacked N={meta['n_rows']} ({meta['n_names']} names × 2). "
-        f"k_slopes={len(slopes)}; interaction df={wald_wild['df']}. "
-        f"Name clusters={meta['n_names']}. Design XtX cond={cond_x:.2e}; "
-        f"interaction V cond (wild)={wald_wild['cond']:.2e}. "
-        f"A non-rejection does not prove equality with G≈36 clusters."
+        f"k_slopes={len(slopes)}; interaction df={primary['df']}. "
+        f"Name clusters={meta['n_names']}. Design XtX cond={cond_x:.2e}. "
+        f"The corrected test finds a rotation of the estimated size only about a third of the "
+        f"time (h4_size_power.json). A non-rejection does not prove equality."
     )
 
     summary = {
         "status_primary": status,
         "null": NULL,
         "falsifier": FALSIFIER,
-        "method": "stacked_slope_x_E7_wild_cluster_by_name",
+        "method": "stacked_slope_x_E7_null_imposed_studentised_wild_cluster_by_name",
         "n_names": meta["n_names"],
         "n_rows": meta["n_rows"],
         "n_E6": meta["n_E6"],
         "n_E7": meta["n_E7"],
         "k_slopes": len(slopes),
-        "interaction_df": wald_wild["df"],
+        "interaction_df": primary["df"],
         "design_XtX_cond": cond_x,
-        "wald_stat_wild": wald_wild["wald_stat"],
-        "wald_p_chi2_wild": wald_wild["p_chi2"],
-        "wald_p_wild_boot": wald_wild["p_wild_boot"],
-        "wald_p_wild_boot_report": p_boot_report,
-        "wald_cond_wild": wald_wild["cond"],
-        "wald_stat_cr2": wald_cr2["wald_stat"],
-        "wald_p_chi2_cr2": wald_cr2["p_chi2"],
-        "wald_cond_cr2": wald_cr2["cond"],
-        "pool_allowed": pool,
+        "wald_stat_cr1": primary["wald_cr1"],
+        "wald_p_wcr": p,
+        "wald_p_wcr_n_ge": primary["n_ge"],
+        "wald_p_wcr_n_boot": primary["n_boot"],
+        "classical_f_check": f_check,
+        "pool_allowed": not rejected,
         "decision": decision,
+        "v1_procedure_invalid": {
+            "note": (
+                "Audit only. The v1 bootstrap did not impose the null and used one fixed "
+                "covariance for all draws; the CR1 chi-square check (labelled CR2 in v1) "
+                "also over-rejects. Rates in h4_size_power.json."
+            ),
+            "wald_stat": wald_v1["wald_stat"],
+            "p_wild_boot": wald_v1["p_wild_boot"],
+            "n_boot": N_BOOT_V1,
+            "cr1_wald_stat": wald_cr1["wald_stat"],
+            "cr1_p_chi2": wald_cr1["p_chi2"],
+        },
         "power_caveat": power_caveat,
         "rotation": rotation,
         "robustness": robust,
@@ -444,11 +434,11 @@ def run() -> dict:
     }
     (exhibits / "h4_wald_summary.json").write_text(json.dumps(summary, indent=2))
 
-    print("\n=== H4 frozen stacked SUR/Wald (cluster by name) ===")
-    print(f"wald_p_wild_boot = {p_boot_report}; CR2 p = {wald_cr2['p_chi2']:.4g}")
-    print(json.dumps({k: summary[k] for k in ("decision", "rotation", "robustness") if k in summary}, indent=2))
+    print("\n=== H4 stacked Wald (cluster by name; null-imposed, studentised bootstrap) ===")
+    print(f"p = {p:.4f} ({primary['n_ge']} of {primary['n_boot']}); classical F p = {f_check['p']:.4f}")
+    print(json.dumps({k: summary[k] for k in ("decision", "rotation", "robustness")}, indent=2))
     print("\nSlope × E7 interactions (Holm):")
-    print(int_df[["interaction", "coef", "p_raw_wild", "p_holm", "sig_holm_05", "excludes_zero_pct"]].to_string(index=False))
+    print(int_df[["interaction", "coef", "p_wcr", "p_holm", "sig_holm_05"]].to_string(index=False))
     print("\nPOWER CAVEAT:", power_caveat)
 
     # tests_run
@@ -456,29 +446,48 @@ def run() -> dict:
     tests = pd.read_csv(tests_path) if tests_path.exists() else pd.DataFrame()
     drop_ids = (
         "H4_WALD_E6_E7",
+        "H4_WALD_E6_E7_V1",
         "H4_CORE_WALD_EXPLORATORY",
         "H4_PRIOR_GICS_WALD_INVALID",
         "H4_ROBUST_ORCL_NEOCLOUD",
         "H4_ROBUST_ZSCORE_RETURNS",
     )
+    pos = len(tests)
     if len(tests):
-        tests = tests[~tests["test_id"].isin(drop_ids)]
+        is_h4 = tests["test_id"].isin(drop_ids)
+        pos = int(np.argmax(is_h4.to_numpy())) if is_h4.any() else len(tests)
+        tests = tests[~is_h4]
     extra = pd.DataFrame(
         [
             {
                 "test_id": "H4_WALD_E6_E7",
                 "hypothesis": "H4",
                 "description": (
-                    "Frozen stacked slope×E7 Wald; cluster by name; Webb wild bootstrap"
+                    "Stacked slope×E7 Wald; cluster by name; null-imposed studentised Webb wild bootstrap (v2)"
                 ),
                 "status": status,
-                "raw_p": p_boot_report,
+                "raw_p": p,
                 "bh_p": "",
-                "effect": wald_wild["wald_stat"],
+                "effect": primary["wald_cr1"],
                 "n": meta["n_rows"],
                 "notes": (
-                    f"CR2 p={wald_cr2['p_chi2']:.4g}; outcome#2 triggered; "
+                    f"v2 inference, see REVISIONS.md; {primary['n_ge']} of {primary['n_boot']} draws; "
+                    f"classical F p={f_check['p']:.4g}; outcome#2 {'triggered' if rejected else 'not triggered'}; "
                     f"funding Shapley E6={fund_e6:.3f} (alt NOT supported); {power_caveat}"
+                ),
+            },
+            {
+                "test_id": "H4_WALD_E6_E7_V1",
+                "hypothesis": "H4",
+                "description": "v1 inference: unrestricted Webb bootstrap against one fixed covariance",
+                "status": "SUPERSEDED",
+                "raw_p": f"< 0.001 (0 of {N_BOOT_V1})",
+                "bh_p": "",
+                "effect": wald_v1["wald_stat"],
+                "n": meta["n_rows"],
+                "notes": (
+                    "Invalid: rejects at 5% in about 80% of no-rotation simulations (h4_size_power.json). "
+                    f"CR1 chi-square check (labelled CR2 in v1) p={wald_cr1['p_chi2']:.4g}"
                 ),
             },
             {
@@ -508,7 +517,7 @@ def run() -> dict:
                 "hypothesis": "H4",
                 "description": "ORCL coded as neocloud (spec dual-code sensitivity)",
                 "status": "EXPLORATORY",
-                "raw_p": robust["orcl_as_neocloud"]["wald_p_wild_boot_report"],
+                "raw_p": robust["orcl_as_neocloud"]["p_wcr"],
                 "bh_p": "",
                 "effect": robust["orcl_as_neocloud"]["compute_semis_e7_coef"],
                 "n": meta_o["n_rows"],
@@ -519,7 +528,7 @@ def run() -> dict:
                 "hypothesis": "H4",
                 "description": "Within-episode z-scored returns; same stacked Wald",
                 "status": "EXPLORATORY",
-                "raw_p": robust["zscore_returns"]["wald_p_wild_boot_report"],
+                "raw_p": robust["zscore_returns"]["p_wcr"],
                 "bh_p": "",
                 "effect": robust["zscore_returns"]["compute_semis_e7_coef"],
                 "n": meta["n_rows"],
@@ -527,7 +536,8 @@ def run() -> dict:
             },
         ]
     )
-    pd.concat([tests, extra], ignore_index=True).to_csv(tests_path, index=False)
+    # keep the H4 rows where they were, so the ledger diff shows only what changed
+    pd.concat([tests.iloc[:pos], extra, tests.iloc[pos:]], ignore_index=True).to_csv(tests_path, index=False)
     return summary
 
 

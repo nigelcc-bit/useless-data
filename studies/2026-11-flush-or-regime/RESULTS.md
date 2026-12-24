@@ -1,9 +1,11 @@
+Version: v2, 2026-12-24
+
 # RESULTS — Flush or regime change?
 
 **What would change the book** (why this study exists):
 
 - **If H2 and H5 hold and L(5) is positive** → flush; supplier-heavy book is positioned correctly; patience. **Outcome #1 can no longer trigger:** H2 was required and is **killed (K004)** — seesaw is description, not signal.
-- **If H4 rejects stability and the layer dummy dominates in November** → profit pool moved toward builders; a book with zero builder exposure is one bet expressed ten ways. **Outcome #2 triggered (H4).**
+- **If H4 rejects stability and the layer dummy dominates in November** → profit pool moved toward builders; a book with zero builder exposure is one bet expressed ten ways. **Outcome #2 is not triggered (v2):** with a corrected test H4 does not reject (p=0.17). v1 said it was triggered. The rotation is unproven, not disproved.
 - **If H1 shows semis have a materially worse continuation base rate than the S&P** → the 6 Nov "don't sell into the hole" inference does not apply to this book; size differently before the next leg.
 - **If H3 flips and valuation dominates** → crowding framework from July/October/November is wrong; three prior notes need retracting.
 
@@ -12,7 +14,7 @@
 | # | Pre-registered outcome | Status |
 |---|---|---|
 | 1 | H2 + H5 hold and L(5) > 0 → flush / patience | **Dead** — H2 killed (K004); H5 PRIOR ONLY |
-| 2 | H4 rejects + layer dominates November → profit pool to builders | **Triggered** |
+| 2 | H4 rejects + layer dominates November → profit pool to builders | **Not triggered** (v2; v1 said triggered). H4 does not reject; low power |
 | 3 | H1 semis worse continuation than S&P → Call 5 does not apply | **Inconclusive** (H1b 40%; Call 5 does not transfer — K002) |
 | 4 | H3 flips, valuation dominates → retract crowding notes | **Not triggered**; crowding unsupported (K003) |
 
@@ -23,7 +25,7 @@ Fill **Result** and **Decision** only after code runs. Do not edit hypotheses af
 | H1 | Semis do not inherit S&P benign first-shock base rate | Conditional first-shock near-high fwd distribution indistinguishable from S&P | Further 10%+ DD frequency within bootstrap CI of S&P → Call 5 extends | Near-high first-shock underpowered (T002); H1b SOX 40% vs SPX 24%, Fisher p=0.465 (BH 0.73) | **Inconclusive** (25–50%); Call 5 does not transfer (K002) |
 | H2 | Builder–supplier spread is mean-reverting factor, not beta | Residual spread is random walk; extremes uninformative | VR≈1 and no sig. fwd spread return → seesaw is description only | CD p=0.45 (BH 0.73); fwd NW p 0.30–0.76; 63d +3.5% net 7/9 = PRIOR | **K004** — description, not signal; outcome #1 dead |
 | H3 | Crowding dominates valuation across episodes | Crowding has no incremental R² over valuation+fundamentals | Valuation incremental R² > crowding in ≥4/7 episodes → retract crowding claim | Falsifier not triggered (3/6); crowding incr ≤0 in 5/6; RW stepdown none | **UNSUPPORTED (K003)** — neither block wins within layers |
-| H4 | Driver rotated Oct → Nov 2026 | Coefficient vector stable across E6 and E7 | Wald fails to reject @5% → one regime; may pool | Wild p &lt;0.001 (BH **0.011**, only BH reject); CR2 p=0.005; funding Shapley E6=0.011 | **REJECT** — outcome #2 triggered; do not pool |
+| H4 | Driver rotated Oct → Nov 2026 | Coefficient vector stable across E6 and E7 | Wald fails to reject @5% → one regime; may pool | p=**0.17** (BH **0.63**); classical F p=0.29; power about 35%; funding Shapley E6=0.011 | **FAIL TO REJECT** (v2; v1 said REJECT). One regime under the rule; unproven, not disproved |
 | H5 | Pre-open L(k) forecasts 63d relative supplier performance | L(5)/L(10) uninformative OOS | OOS R²≤0 or hit≤50% → demote to commentary | Troughs=15; train=10 / OOS=5; OOS L10 N=4 | **PRIOR ONLY** — do not test; monitor ships |
 
 ## Fixture reproduction (P0)
@@ -357,62 +359,86 @@ episode          model  n_complete   adj_r2  coef_crowding_pc1  coef_valuation_p
      E7 secondary_full          36 0.730944                NaN                 NaN             NaN              NaN       -0.323699        0.168495     -0.284948 -0.180097 -0.969342  0.125002       -0.644232
 
 
-## H4 results (P4) — frozen stacked Wald
+## H4 results (v2): the rotation is unproven, not disproved
 
-**Run:** 2026-11-11 (Australia/Melbourne); additions accepted 2026-11-12.
+**Run:** 2026-12-24. Replaces the v1 inference of 2026-11-11, which is frozen in [`versions/v1/RESULTS.md`](versions/v1/RESULTS.md). What was wrong, and the deviation it caused, are in [`REVISIONS.md`](REVISIONS.md). Data, design and coefficients are unchanged; only the test changed.
 
 ### Status
-- Prior separate-episode GICS-cluster Wald: **FROZEN TEST INVALID** (numerically degenerate).
-- Post-hoc 4-df core Wald (p≈0.012): **DEVIATION_FROM_SPEC / EXPLORATORY** — own `tests_run` row; **must not carry the decision**.
-- **Primary (this run):** stacked E6+E7, H3 primary slopes + slope×E7, cluster by **name** (G=36), Webb wild bootstrap. Intercepts/episode levels free. `log_mkt_cap` centered+scaled.
-
-### Degeneracy diagnosis (layer ⊃ GICS)
-Several layer dummies nest inside a single GICS sub-industry cluster, so a GICS-cluster sandwich cannot separately identify those layer effects (singular / explosive V). Nested in one GICS cluster: **3/8** layers (compute_semis→Semiconductors; neoclouds→Application Software; semicap→Semiconductor Materials & Equipment). Confirmed cause of the invalid prior run. Full table: `h4_layer_gics_nesting.csv`.
+- **Primary:** stacked E6+E7, H3 primary slopes + slope×E7, cluster by **name** (G=36), 11 interactions tested jointly. Intercepts and episode levels free. `log_mkt_cap` centered and scaled.
+- **Inference (v2):** null-imposed, studentised wild cluster bootstrap (Webb weights, 9,999 draws, CR1 covariance recomputed in every draw).
+- Prior separate-episode GICS-cluster Wald: **FROZEN TEST INVALID** (numerically degenerate). Several layer dummies nest in one GICS sub-industry (**3/8** layers; `h4_layer_gics_nesting.csv`).
+- Post-hoc 4-df core Wald (p≈0.012): **DEVIATION_FROM_SPEC / EXPLORATORY**. It uses the same kind of chi-square reference that over-rejects below; it does not carry the decision.
 
 ### Primary Wald
-- N=72 (36 names × 2); interaction df=11
-- Design XtX cond=4.82e+03; interaction V cond (wild)=1.63e+03
-- Wald (wild) stat=39.51; p_chi2=4.337e-05; **wald_p_wild_boot = &lt; 0.001 (0 of 999)**
-- CR2 check: stat=26.71; **p_chi2=0.005**
-- **Decision:** H4 null **REJECTED** (wild p&lt;0.001, CR2 p=0.005) — do not pool E6 and E7
-- **Power caveat:** Stacked N=72 (36 names × 2). k_slopes=11; interaction df=11. Name clusters=36. A non-rejection does not prove equality with G≈36 clusters.
 
-### What rotated (pre-registered alternative)
-- Pre-registered alternative **"funding dominates October" NOT supported** (funding Shapley E6 = **0.011**).
-- What rotated: **layer composition** — compute semis worse in E7 (robust); neoclouds and funding borderline (percentile CI excludes 0; neither survives Holm @5%).
-- **Pre-registered outcome #2 triggered:** H4 rejects stability and the layer dummy dominates in November → profit pool moved toward builders; a book with zero builder exposure is one bet expressed ten ways.
+| | v1 (invalid) | v2 |
+|---|---:|---:|
+| Wald statistic | 39.51 | 26.71 |
+| p | &lt;0.001 (0 of 999) | **0.17** (1,721 of 9,999) |
+| BH p (11 tests, q=0.10) | 0.011 | **0.63** |
+| Decision at 5% | reject | **fail to reject** |
 
-### Slope × E7 interactions (raw + Holm)
+- Cross-check: a classical F test gives F(11, 48)=1.23, **p=0.29**.
+- The v1 "CR2 check" (p=0.005) was CR1 with a chi-square reference. It over-rejects too, so it no longer counts as support.
+- **Decision (pre-registered falsifier):** H4 does not reject at 5%, so E6 and E7 are treated as **one regime**. No pooled model was run in this revision.
 
-| interaction | coef | p_raw_wild | p_holm | sig_holm_05 | pct CI excl 0 |
-|---|---:|---:|---:|:---:|:---:|
-| crowding_pc1:e7 | −0.0049 | 0.844 | 1.000 | no | no |
-| valuation_pc1:e7 | 0.0209 | 0.051 | 0.459 | no | no |
-| funding_pc1:e7 | 0.0282 | 0.058 | 0.464 | no | yes |
-| log_mkt_cap:e7 | 0.0610 | 0.132 | 0.925 | no | no |
-| layer_compute_semis:e7 | −0.1131 | 0.006 | 0.066 | no | yes |
-| layer_memory_storage:e7 | −0.0236 | 0.809 | 1.000 | no | no |
-| layer_neoclouds:e7 | 0.1706 | 0.038 | 0.380 | no | yes |
-| layer_non_ai_control:e7 | −0.0483 | 0.622 | 1.000 | no | no |
-| layer_optics_networking:e7 | −0.0297 | 0.744 | 1.000 | no | no |
-| layer_power_cooling:e7 | 0.0185 | 0.760 | 1.000 | no | no |
-| layer_semicap:e7 | 0.0322 | 0.530 | 1.000 | no | no |
+### How far to trust this
 
-No individual interaction is Holm-significant @5%. Joint Wald (11 df) carries the rejection. Compute-semis is the strongest single move (raw p=0.006, Holm p=0.066).
+Share of simulated runs that reject at 5%, on the real 72 × 24 design with 36 clusters (1,000 runs each, `h4_size_power.json`):
+
+| Simulated truth | v1 bootstrap | CR1 chi-square ("CR2" in v1) | v2 test |
+|---|---:|---:|---:|
+| No rotation, normal noise | **78.9%** | 51.3% | **5.8%** |
+| No rotation, same-name noise correlated 0.5 | 78.5% | 44.1% | 4.6% |
+| No rotation, fat tails (t5) | 76.8% | 42.6% | 4.5% |
+| No rotation, noise differs by layer | 81.0% | 48.9% | 6.8% |
+| No rotation, but each layer shares a surprise shock (0.5 sd) | 96.2% | 80.2% | **22.5%** |
+| Rotation exactly as large as estimated | 99.1% | 91.2% | **34.9%** |
+
+- **Low power:** if the estimated rotation were real, this test would find it only about **35%** of the time. A non-rejection is weak evidence of stability.
+- **Limit:** if names in the same layer share a surprise shock, even the v2 test gives false alarms in about **22%** of runs, because it clusters by name and not by layer. That bias runs toward finding a rotation, and the test still did not find one.
+
+### What this does to outcome #2
+- **Outcome #2 is not triggered.** It needed H4 to reject stability. The v1 reading, that the profit pool moved toward builders, is **withdrawn**: unproven, not disproved.
+- The pre-registered alternative **"funding dominates October" is NOT supported** (funding Shapley E6 = **0.011**). Unchanged.
+
+### Slope × E7 interactions (null-imposed bootstrap p, Holm over 11)
+
+| interaction | coef | p | p_holm |
+|---|---:|---:|---:|
+| crowding_pc1:e7 | −0.0049 | 0.879 | 1.000 |
+| valuation_pc1:e7 | 0.0209 | 0.216 | 1.000 |
+| funding_pc1:e7 | 0.0282 | 0.204 | 1.000 |
+| log_mkt_cap:e7 | 0.0609 | 0.302 | 1.000 |
+| layer_compute_semis:e7 | −0.1131 | 0.030 | 0.333 |
+| layer_memory_storage:e7 | −0.0236 | 0.865 | 1.000 |
+| layer_neoclouds:e7 | 0.1706 | 0.172 | 1.000 |
+| layer_non_ai_control:e7 | −0.0483 | 0.716 | 1.000 |
+| layer_optics_networking:e7 | −0.0297 | 0.777 | 1.000 |
+| layer_power_cooling:e7 | 0.0185 | 0.813 | 1.000 |
+| layer_semicap:e7 | 0.0322 | 0.581 | 1.000 |
+
+No interaction survives Holm at 5%. The largest single move is compute semis (raw p=0.030, Holm p=0.33). `fig06` shows CR1 intervals, which are descriptive and too narrow on this design.
 
 ### Robustness (EXPLORATORY)
 
-| Check | Rejection survives? | compute_semis:e7 CI excl 0? |
-|---|---|---|
-| (a) ORCL coded as neocloud (spec dual-code) | **yes** (wild p &lt; 0.001) | **yes** (coef −0.141) |
-| (b) Within-episode z-scored returns | **yes** (wild p &lt; 0.001) | **no** (CI includes 0) |
+| Check | Joint p, v1 (invalid) | Joint p, v2 | Rejects at 5%? | compute_semis:e7 coef (p, v2) |
+|---|---:|---:|---|---|
+| (a) ORCL coded as neocloud (spec dual-code) | &lt;0.001 | **0.34** | no | −0.141 (0.017) |
+| (b) Within-episode z-scored returns | &lt;0.001 | **0.13** | no | −0.690 (0.121) |
 
-Logged as `H4_ROBUST_ORCL_NEOCLOUD` / `H4_ROBUST_ZSCORE_RETURNS` in `tests_run.csv`.
+Logged as `H4_ROBUST_ORCL_NEOCLOUD` / `H4_ROBUST_ZSCORE_RETURNS` in `tests_run.csv`. The v1 primary row is kept as `H4_WALD_E6_E7_V1` (SUPERSEDED, outside the BH family).
 
 ### Descriptive: layer Shapley is not November-specific
-Layer Shapley R² dominates in **all three** AI episodes — E5 **0.36**, E6 **0.41**, E7 **0.40** — so layer dominance alone is not November-specific. H4 tests which layer loadings changed; funding did not dominate October.
+Layer Shapley R² dominates in **all three** AI episodes (E5 **0.36**, E6 **0.41**, E7 **0.40**), so layer dominance alone is not November-specific.
 
-Exhibits: `h4_wald_summary.json`, `h4_slope_interactions_ci.csv`, `h4_stacked_coefficients.csv`, `h4_layer_gics_nesting.csv`, `h4_robustness.json`.
+### Does the same fault touch H3? No conclusion changes
+H3 quotes p-values from `wild_cluster_bootstrap`, which also does not impose the null (its docstring said it did; corrected in v2). Recomputed with the v2 test (`h3_pvalue_check.csv`):
+- **E3 to E7:** crowding p is **0.28 to 0.88** (v1: 0.26 to 0.90) and valuation p is **0.36 to 0.93** (v1: 0.29 to 0.88). Nothing reaches 5%, and no block survives Romano-Wolf.
+- **E2:** the flagged p=0.000 values become **0.03** (crowding) and **0.009** (valuation). E2 has 10 residual df and 10 clusters, was already marked FRAGILE, and is outside the Romano-Wolf set. E1 is saturated and cannot be tested.
+- The H3 falsifier uses adjusted R², not p-values. **K003 stands.**
+
+Exhibits: `h4_wald_summary.json`, `h4_slope_interactions_ci.csv`, `h4_stacked_coefficients.csv`, `h4_layer_gics_nesting.csv`, `h4_robustness.json`, `h4_size_power.json`, `h3_pvalue_check.csv`.
 
 ## H2 design (frozen before forward returns)
 
@@ -506,13 +532,13 @@ Exhibits: `h2_forward_events.csv`, `h2_forward_summary.csv`, `h2_forward_meta.js
 
 ## P7 — FDR (final)
 
-**Run:** 2026-11-12 (Australia/Melbourne). `src/studies/p7_fdr_and_exhibits.py`.
+**Run:** 2026-11-12 (Australia/Melbourne); rerun 2026-12-24 after the H4 correction (v2). `src/p7_fdr_and_exhibits.py`.
 
 Benjamini–Hochberg **q=0.10** over the pre-registered family in `tests_run.csv`. Rows without numeric p (NOT_RUN, underpowered, PRIOR_ONLY, gates) listed with reason. Exploratory / DEVIATION / robustness rows in a **separate** table, unadjusted.
 
 | Family | N | With p | BH rejects @ q=0.10 |
 |---|---:|---:|---:|
-| Pre-registered | (see csv) | 11 | **1** (`H4_WALD_E6_E7`, BH≈0.011) |
+| Pre-registered | (see csv) | 11 | **0** (v1: 1, `H4_WALD_E6_E7`; now BH p=0.63) |
 | Exploratory / deviation | (see csv) | — | not adjusted |
 
 **Romano–Wolf** stepdown on H3 crowding/valuation PC1 wild-bootstrap p-values (E3–E7): no test survives multiplicity (`p7_romano_wolf_h3_blocks.csv`).

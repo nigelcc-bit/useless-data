@@ -1,0 +1,51 @@
+{
+  "alpha": 0.05,
+  "design": {
+    "rows": 72,
+    "parameters": 24,
+    "clusters": 36,
+    "tested": 11
+  },
+  "n_boot": {
+    "v1": 499,
+    "null_imposed": 299
+  },
+  "share_rejecting_at_5pct": {
+    "no_rotation_normal": {
+      "v1_bootstrap": 0.789,
+      "cr1_chi2_labelled_cr2_in_v1": 0.513,
+      "null_imposed_studentised": 0.058,
+      "n_sim": 1000
+    },
+    "no_rotation_paired_rho_0.5": {
+      "v1_bootstrap": 0.785,
+      "cr1_chi2_labelled_cr2_in_v1": 0.441,
+      "null_imposed_studentised": 0.046,
+      "n_sim": 1000
+    },
+    "no_rotation_t5": {
+      "v1_bootstrap": 0.768,
+      "cr1_chi2_labelled_cr2_in_v1": 0.426,
+      "null_imposed_studentised": 0.045,
+      "n_sim": 1000
+    },
+    "no_rotation_noise_differs_by_layer": {
+      "v1_bootstrap": 0.81,
+      "cr1_chi2_labelled_cr2_in_v1": 0.489,
+      "null_imposed_studentised": 0.068,
+      "n_sim": 1000
+    },
+    "no_rotation_shared_layer_shock_0.5sd": {
+      "v1_bootstrap": 0.962,
+      "cr1_chi2_labelled_cr2_in_v1": 0.802,
+      "null_imposed_studentised": 0.225,
+      "n_sim": 1000
+    },
+    "rotation_as_estimated_power": {
+      "v1_bootstrap": 0.991,
+      "cr1_chi2_labelled_cr2_in_v1": 0.912,
+      "null_imposed_studentised": 0.349,
+      "n_sim": 1000
+    }
+  }
+}
