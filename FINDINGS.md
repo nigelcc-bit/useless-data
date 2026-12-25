@@ -715,7 +715,7 @@ Status: complete | Run: 2026-12-25 | Source: quick-lookups/2026-11-27-token-pric
   numbers:
     - "effective n = 5.8"
   source_file: quick-lookups/2026-11-27-token-pricing/RESULT.md
-  run_date: 2026-11-27
+  run_date: 2026-12-25
   valid_until: null
   owner: fx-115
   links_to: []

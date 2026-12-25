@@ -1,0 +1,16 @@
+{
+  "levels": {
+    "n": 23,
+    "slope": -13.34,
+    "nu": 200.0,
+    "p_published": 0.055,
+    "p_corrected": 0.056
+  },
+  "first_differences": {
+    "n": 22,
+    "slope": -9.02,
+    "nu": 2.9,
+    "p_published": 0.09,
+    "p_corrected": 0.163
+  }
+}
