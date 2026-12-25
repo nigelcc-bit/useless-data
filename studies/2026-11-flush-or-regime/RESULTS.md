@@ -566,6 +566,7 @@ Descriptive, run after the results were known, by `src/kill_power_check.py` (out
 
 Kill basis: ud-flush-or-regime-h2-seesaw | smallest effect that matters 3% net over 63 days | 90% range -5.5% to +12.6% | chance of finding it 25%
 Kill basis: ud-flush-or-regime-h3-crowding | smallest effect that matters 5 more points of the differences between stocks explained | 90% range n/a (no range was computed) | chance of finding it 32% to 70% in any one selloff
+Kill basis: ud-flush-or-regime-supplier-drop-corrected | fact
 
 Exhibits: `h2_forward_events.csv`, `h2_forward_summary.csv`, `h2_forward_meta.json`, `h2_variance_ratio.csv`, `h2_chow_denning.json`, `h2_events_m2p5sigma.csv`, `h2_nov4_nov5_beta_decomp.csv`.
 

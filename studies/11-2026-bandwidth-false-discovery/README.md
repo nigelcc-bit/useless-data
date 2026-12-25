@@ -31,4 +31,6 @@
 
 All runs, including killed results, are logged in [out/runs.csv](out/runs.csv).
 
+Kill basis: ud-bandwidth-false-discovery-h2-net-losses | smallest effect that matters +2% a year after costs (chosen after the results) | 90% range tops out at +1.9% a year across all 28 cells | chance of finding it not computed, the range decides
+
 **Status: complete.**

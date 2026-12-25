@@ -52,3 +52,4 @@ The BH p-values of `H2_VR_q10` and `H2_VR_q21` move from 0.558 to 0.631 because 
 ## Challenges that did not change the result
 
 - **2026-12-25, research desk check:** the unrestricted bootstrap in `core/stats/wild_cluster_bootstrap.py` still returned a key called `p`, which invites use as a test. Renamed `p_descriptive_not_a_test`, and `src/h3_panel_regression.py` updated to match. No number, exhibit or verdict changes.
+- **2026-12-25, research desk check of every killed finding:** the `Kill basis:` line was missing and has been added. No number, rule or verdict changes.
