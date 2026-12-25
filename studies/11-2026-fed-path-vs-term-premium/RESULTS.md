@@ -96,6 +96,7 @@ Descriptive, run after the results were known, by `src/kill_power_check.py` (out
 Kill basis: ud-fed-path-vs-term-premium-h1-path-driven | smallest effect that matters half the rise (the study's own bar) | 90% range n/a, no error band: -3% main model, 46.5% second model | chance of finding it cannot be judged
 Kill basis: ud-fed-path-vs-term-premium-h4-oil | smallest effect that matters 20bp per unit of log oil | 90% range -2.0 to +34.9 main model, 10.6 to 32.8 second model | chance of finding it 56% main model
 Kill basis: ud-fed-path-vs-term-premium-h5-fed-days | smallest effect that matters 0.20 | 90% range -0.10 to +0.19 main model, 0.28 to 0.37 second model | chance of finding it 73% main model
+Kill basis: ud-fed-path-vs-term-premium-h3-no-decoupling | smallest effect that matters R-squared at or below 0.43 (the study's own bar) | 90% range 0.61 to 0.71 | chance of finding it not computed, the range decides
 
 ## Model disagreement (ACM vs Kim-Wright)
 

@@ -191,6 +191,7 @@ The metric is (operating cash - capex - stock pay) / net income, so its change s
 - **No smallest effect or range can be given.** The limit was the study's own 10 points; the fault is what the measure mixes together, not the sample size.
 
 Kill basis: ud-growth-value-derating-cash-backed-catch-up | smallest effect that matters 10 points (the study's own limit) | 90% range n/a, the measure mixes capex with cash backing | chance of finding it cannot be judged
+Kill basis: ud-growth-value-derating-reshuffle-artefact | smallest effect that matters 30% of the drop (the study's own bar) | 90% range n/a, 5.1% to 10.1% across every variant run | chance of finding it n/a, an accounting split and not a sampled test
 
 ### Interpretation note (28 Nov 2026, post-results)
 

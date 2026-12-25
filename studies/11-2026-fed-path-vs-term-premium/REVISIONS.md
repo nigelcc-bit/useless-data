@@ -30,4 +30,4 @@ Checked before anything was changed, from `data/raw/` with the study's own code.
 
 ## Challenges that did not change the result
 
-- None logged.
+- **2026-12-25, research desk check of every killed finding:** the `Kill basis:` line was missing and has been added. No number, rule or verdict changes.

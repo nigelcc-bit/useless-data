@@ -37,4 +37,4 @@ Checked before anything was changed. The desk's scripts did not arrive with the 
 
 ## Challenges that did not change the result
 
-- None logged.
+- **2026-12-25, research desk check of every killed finding:** the `Kill basis:` line was missing and has been added. No number, rule or verdict changes.

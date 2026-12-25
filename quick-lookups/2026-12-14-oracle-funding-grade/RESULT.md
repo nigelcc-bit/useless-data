@@ -107,3 +107,6 @@ python3 run2.py            # day-1 scoring -> outputs/day1_scoring.json, outputs
 ```
 
 Inputs: `data/ibkr_daily/` (closes, dividends, event window; see `SOURCE.md`), `outputs/bars_classified.csv`. The event is appended to `data/event_log.csv` for the later multi-company study.
+
+Kill basis: ud-oracle-funding-grade-p1-funding-sign | fact
+Kill basis: ud-oracle-funding-grade-p2-eps-vs-funding | fact
