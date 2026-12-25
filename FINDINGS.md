@@ -425,24 +425,47 @@ Status: interim | Run: 2026-12-25 | Source: RESULTS.md
   type: quant
   region: US
   topic: equities
-  hypothesis: When the Nasdaq or S&P 500 climbs back above a broken low, returns afterwards beat those after similar drops.
+  hypothesis: When the S&P 500 climbs back above a broken low, returns afterwards beat those after similar drops.
   verdict: killed
-  finding: On full data, returns after an index climbed back above a broken low matched similar drops. None of 36 tests was significant.
+  finding: Still killed, now for the S&P 500 only. Edges of 2, 3 and 5 points at 20, 60 and 120 days are ruled out; smaller ones are not.
   key_stats:
-    - "Nasdaq 120-day return +11.6% vs +10.0%, p 0.32"
     - "S&P 120-day return +3.7% vs +3.6%, p 0.46"
-    - "smallest p-value 0.09 across 36 tests"
+    - "120-day gap likely between -2.9 and +3.2 points"
+    - "edges this size would be found 82%, 82% and 85% of the time"
   confidence: null
   numbers:
-    - "H0 not rejected"
-    - "Nasdaq 120-day return: +11.6%, against +10.0% for all days 5-20% below their high (p = 0.32)"
     - "S&P 120-day return: +3.7% against +3.6% (p = 0.46)"
-    - "Across 12 definitions and 3 horizons (36 tests), the smallest p-value is 0.09"
+    - "| S&P 500 | 120 | +0.1 | **-2.9 to +3.2** | 5 points | **85%** |"
+    - "edges of 2, 3 and 5 points at 20, 60 and 120 days are ruled out"
+    - "chance of finding it 82%, 82% and 85%"
   source_file: studies/2026-11-testing-nasdaq-bear-trap/RESULTS.md
-  run_date: 2026-11-10
+  run_date: 2026-12-25
   valid_until: null
   owner: fx-115
-  links_to: [ud-bandwidth-false-discovery-h1-noise-edges, ud-flush-or-regime-h1-semis-further-drop]
+  links_to: [ud-bandwidth-false-discovery-h1-noise-edges, ud-flush-or-regime-h1-semis-further-drop, ud-testing-nasdaq-bear-trap-reclaim-nasdaq]
+  people: []
+- id: ud-testing-nasdaq-bear-trap-reclaim-nasdaq
+  study: studies/2026-11-testing-nasdaq-bear-trap
+  type: quant
+  region: US
+  topic: equities
+  hypothesis: When the Nasdaq climbs back above a broken low, returns afterwards beat those after similar drops.
+  verdict: inconclusive
+  finding: Changed from killed, for the Nasdaq only. With 36 cases the test could only find an edge of about 11 points at 120 days.
+  key_stats:
+    - "Nasdaq 120-day return +11.6% vs +10.0%, p 0.32"
+    - "120-day gap likely between -5.9 and +9.0 points"
+    - "a 5-point edge at 120 days would be found 30% of the time"
+  confidence: null
+  numbers:
+    - "Nasdaq 120-day return: +11.6%, against +10.0% for all days 5-20% below their high (p = 0.32)"
+    - "| Nasdaq | 120 | +1.6 | **-5.9 to +9.0** | 5 points | **30%** | **11.2** | No |"
+    - "36 cases could only find an edge of about 11 points at 120 days"
+  source_file: studies/2026-11-testing-nasdaq-bear-trap/RESULTS.md
+  run_date: 2026-12-25
+  valid_until: null
+  owner: fx-115
+  links_to: [ud-testing-nasdaq-bear-trap-reclaim-returns]
   people: []
 - id: ud-testing-nasdaq-bear-trap-reclaim-rate
   study: studies/2026-11-testing-nasdaq-bear-trap
