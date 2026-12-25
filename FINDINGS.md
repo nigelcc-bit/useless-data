@@ -540,7 +540,7 @@ Status: interim | Run: 2026-12-25 | Source: RESULTS.md
 
 ## quick-lookups/2026-11-26-thanksgiving-week-drawdown
 
-Status: interim | Run: 2026-11-26 | Source: quick-lookups/2026-11-26-thanksgiving-week-drawdown/RESULT.md
+Status: interim | Run: 2026-12-25 | Source: quick-lookups/2026-11-26-thanksgiving-week-drawdown/RESULT.md
 
 ```yaml
 - id: ud-thanksgiving-week-drawdown-c1-seasonal
@@ -570,16 +570,20 @@ Status: interim | Run: 2026-11-26 | Source: quick-lookups/2026-11-26-thanksgivin
   region: US
   topic: equities
   hypothesis: The Thanksgiving-week edge has faded since 1988.
-  verdict: killed
-  finding: Thanksgiving week rose a bit less often after 1988 than before, but the drop is small enough to be chance.
+  verdict: inconclusive
+  finding: Changed from killed. Thanksgiving week rose less often after 1988, and the sample is too small to tell no fade from a complete one.
   key_stats:
     - "up 73.7% of years in 1950-1987, 65.8% in 1988-2025"
-    - "p-value 0.618"
-  confidence: 70
+    - "drop likely between -9.4 and +25.2 points; a complete fade is 17.1"
+    - "a complete fade would be found 27% of the time"
+  confidence: null
   numbers:
     - "hit rate **73.7% (1950-1987) vs 65.8% (1988-2025)**, Fisher p 0.618"
+    - "**90% range: -9.4 to +25.2 points**"
+    - "the whole edge, **17.1 points**"
+    - "**Chance of finding a complete fade:** **27%**"
   source_file: quick-lookups/2026-11-26-thanksgiving-week-drawdown/RESULT.md
-  run_date: 2026-11-26
+  run_date: 2026-12-25
   valid_until: 2027-01-04
   owner: fx-115
   links_to: [ud-thanksgiving-week-drawdown-c1-seasonal]

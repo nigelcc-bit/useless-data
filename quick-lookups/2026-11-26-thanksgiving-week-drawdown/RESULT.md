@@ -1,4 +1,8 @@
+Version: v2, 2026-12-25
+
 # Thanksgiving week and drawdown at entry (result)
+
+**v2 changes one label, not a number or a rule.** C2 (the edge has faded) goes from killed to **inconclusive**: 38 weeks per half cannot rule out even a complete fade. The idea is not revived. See [`REVISIONS.md`](REVISIONS.md); v1 is in [`versions/v1/`](versions/v1/RESULT.md).
 
 Run 2026-11-26 (Thanksgiving Day, before the 2026-11-27 session).
 Pre-registration: [`PREREG.md`](PREREG.md), committed in `851e663` before any
@@ -15,7 +19,7 @@ Benjamini-Hochberg across all 19.
 | Claim | Verdict | Decisive number |
 |---|---|---|
 | C1 Thanksgiving week is unusually strong | **WEAK** | week up in **53 of 76 years (69.7%)** vs 56.6% for other 4-day windows; raw p 0.022, BH p 0.053 |
-| C2 the edge has faded | **KILLED** | hit rate **73.7% (1950-1987) vs 65.8% (1988-2025)**, Fisher p 0.618 |
+| C2 the edge has faded | Rule: KILLED. **Reading (v2): INCONCLUSIVE** | hit rate **73.7% (1950-1987) vs 65.8% (1988-2025)**, Fisher p 0.618 |
 | C3 starting in a 10-20% correction changes year-end odds | **INCONCLUSIVE** | year-end up in **6 of 15 correction years (40.0%)** vs 43 of 60 other years (71.7%); 90% interval 22.7% to 60.9% spans 50% |
 | C4 Black Friday moves are unusually small | **WEAK** | median absolute move **0.92x** a normal day, Mann-Whitney p 0.880; halves disagree |
 
@@ -49,7 +53,8 @@ Nasdaq-100 (secondary, 1986-2025): week up 67.5% vs 57.5%, raw p 0.224; not sign
 ## C2 decay
 
 ```
-VERDICT: KILLED | confidence 70%
+pre-registered rule: KILLED | confidence 70% (v1)
+reading (v2): INCONCLUSIVE
 Claim: the Thanksgiving-week edge is smaller in 1988-2025 than in 1950-1987
 Method: Fisher exact on up-weeks by half (primary), Mann-Whitney on week returns; rolling 20-year hit rate
 Data: Yahoo ^GSPC, 1950-2025 | Trials counted: 19
@@ -64,6 +69,16 @@ Data: Yahoo ^GSPC, 1950-2025 | Trials counted: 19
 Conclusion: both numbers are lower in the second half, but neither difference is close to significant. The rolling 20-year rate dipped to about 55% in 2000-2013 and recovered to 70% by 2025 (`outputs/c2_rolling_hit_rate.png`).
 Would change if: a longer or out-of-sample record showed the 2000s dip persisting.
 Rival explanation: 38 weeks per half is too few to see a moderate decay.
+
+### Could the test have found it? (v2, 25 Dec 2026)
+
+Descriptive, run after the result was known, by [`kill_power_check.py`](kill_power_check.py) (output: `outputs/kill_power_check.json`). It re-runs no pre-registered test. **The smallest effect that matters was chosen after the result was known.**
+
+- **Smallest effect that matters:** the whole edge, **17.1 points** (73.7% in the first half against 56.6% for ordinary weeks). If the edge had vanished completely, the drop would be this size.
+- **Drop found:** 7.9 points. **90% range: -9.4 to +25.2 points**, so no fade and a complete fade both fit.
+- **Chance of finding a complete fade:** **27%**.
+
+Kill basis: ud-thanksgiving-week-drawdown-c2-decay | smallest effect that matters 17.1 points, the whole edge | 90% range drop of -9.4 to +25.2 points | chance of finding it 27%
 
 ## C3 drawdown conditioning
 
