@@ -15,8 +15,11 @@ Exit 1 (errors):
   - a string in `numbers` is not found verbatim in its `source_file`
   - a study folder (excluding _template) with a RESULTS.md or a README
     "## Answer" section has no section in FINDINGS.md
+  - a killed finding run on or after 2026-12-26 has no "Kill basis: <id> | ..."
+    line in its `source_file` ("Kill basis: <id> | fact" for a factual check)
 Exit 0 with a warning:
   - valid_until is in the past
+  - an older killed finding has no "Kill basis" line
 """
 
 from __future__ import annotations
@@ -45,6 +48,8 @@ OWNER_RE = re.compile(r"^(?:fx|cx)-\d{3}$")
 STATUSES = {"complete", "interim"}
 MAX_FINDING_WORDS = 30
 MAX_KEY_STATS = 3
+# A killed finding must say what its test could have found (RESEARCH_PROTOCOL.md, rule 7).
+KILL_BASIS_FROM = dt.date(2026, 12, 26)
 # A numeric token: 1,917 / 0.668 / 2026 / 3 (sign and % are not part of it).
 NUM_TOKEN_RE = re.compile(r"[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+)?|[0-9]+(?:\.[0-9]+)?")
 MARKDOWN_RE = re.compile(r"\*\*|__|`|\[[^\]]*\]\(")
@@ -220,6 +225,11 @@ def check(root: Path, today: dt.date) -> tuple[list[str], list[str]]:
         for n in nums:
             if n not in src_text:
                 errors.append(f"{where}: number {n!r} not found verbatim in {src}")
+        rd = _as_date(f["run_date"])
+        if f["verdict"] == "killed" and rd and isinstance(fid, str) and not re.search(
+                rf"^Kill basis: {re.escape(fid)} \|[ \t]*\S", src_text, re.M):
+            msg = f"{where}: killed, but {src} has no 'Kill basis: {fid} | ...' line"
+            (errors if rd >= KILL_BASIS_FROM else warnings).append(msg)
 
     # links must resolve (fw-* ids live in fed-watchers and are format-checked only)
     for name, f in findings:

@@ -156,7 +156,9 @@ Every finding has these fields (use `null` where not applicable). Read `hypothes
 | `links_to` | ids of related findings, including `fw-...` ids in fed-watchers |
 | `people` | `[]` |
 
-`python scripts/check_findings.py` fails if a block does not parse, a field is missing or invalid, `owner` is not a bot ID, `finding` is over 30 words, `key_stats` has markdown or more than 3 entries, an id or section is duplicated, a number is not found verbatim in its source file, a spoken number is missing from `numbers`, or a folder under `studies/` with a `RESULTS.md` (or a README `## Answer` section) has no section. It warns when `valid_until` has passed. CI runs it on every push.
+`python scripts/check_findings.py` fails if a block does not parse, a field is missing or invalid, `owner` is not a bot ID, `finding` is over 30 words, `key_stats` has markdown or more than 3 entries, an id or section is duplicated, a number is not found verbatim in its source file, a spoken number is missing from `numbers`, or a folder under `studies/` with a `RESULTS.md` (or a README `## Answer` section) has no section. It warns when `valid_until` has passed.
+
+A `killed` finding also needs a line in its source file: `Kill basis: <finding id> | smallest effect that matters <x> | 90% range <a> to <b> | chance of finding it <p>`, or `Kill basis: <finding id> | fact` for a plain factual check. Without one it fails if `run_date` is 2026-12-26 or later, and warns if older. See rule 7 in [`RESEARCH_PROTOCOL.md`](RESEARCH_PROTOCOL.md). CI runs it on every push.
 
 ## Related repos
 
