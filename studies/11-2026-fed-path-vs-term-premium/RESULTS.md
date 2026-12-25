@@ -1,4 +1,8 @@
+Version: v2, 2026-12-25
+
 # Study 4: results
+
+**v2 changes three labels, not a number or a rule.** H1, H4a and H5a go from killed to **inconclusive**, because the two standard models disagree and the term premium cannot be observed directly. None of the three ideas is revived. See [Could the tests have found it?](#could-the-tests-have-found-it-v2-25-dec-2026), [`REVISIONS.md`](REVISIONS.md) and the frozen [v1](versions/v1/RESULTS.md).
 
 Pre-registration frozen in `596af1d`; definitional deviations D1-D2 committed in `649d424` before any result; analysis code committed in `726d13b` before its first run. Numbers below are copied from `out/*.csv` and `out/tests_run.csv`. No narrative.
 
@@ -8,15 +12,15 @@ Changes in basis points (bp). 2026 windows end 2026-11-13 unless stated. BH at q
 
 | ID | Verdict | Key number | n | Raw p | BH p |
 |---|---|---|---|---|---|
-| **H1** | **Killed: "path driven"** (decision rule) | ACM: Δy10 +86.6, ΔRNY10 +89.0, ΔTP10 -2.4, share **-0.03**. KW: Δy10 +89.3, ΔRNY10 +47.8, ΔTP10 +41.5, share **0.47**. Both below 0.5. | 2 models | n/a | n/a |
+| **H1** | Rule: "path driven". **Reading (v2): INCONCLUSIVE** (v1: killed) | ACM: Δy10 +86.6, ΔRNY10 +89.0, ΔTP10 -2.4, share **-0.03**. KW: Δy10 +89.3, ΔRNY10 +47.8, ΔTP10 +41.5, share **0.47**. Both below 0.5. | 2 models | n/a | n/a |
 | **H2** | **Prior only (N = 6 < 8)** | 2026 window TP share: ACM **0.10**, KW **0.46**. Lower than every reported prior-window share under both models (4 of 6 prior windows reported; 1997 and 2004 have abs(Δy10) < 25bp) | 6 prior + 2026 | n/a | n/a |
 | **H3** | **Killed** | R² 2026 = **0.668** (β 0.73); 21 of 36 base years have R² ≤ 2026; 10th percentile of 1990-2025 = 0.429 | 218 days | 0.595 | **0.791** |
-| **H4a** | **Killed** (t < 2; fails BH) | β = 16.4 bp ACM TP10 per unit Δln WTI, **t 1.47** | 46 weeks | 0.071 | **0.285** |
+| **H4a** | Rule: killed (t < 2; fails BH). **Reading (v2): INCONCLUSIVE** | β = 16.4 bp ACM TP10 per unit Δln WTI, **t 1.47** | 46 weeks | 0.071 | **0.285** |
 | **H4b** | **Killed** (t < 2; fails BH) | 2026 × Δln WTI interaction = -12.3, **t -0.81** (base slope 28.7) | 1,917 weeks (46 in 2026) | 0.791 | **0.791** |
-| **H5a** | **Killed** (fails BH) | β = **0.042** bp ACM TP10 per bp ΔDGS2, sign positive, t 0.48, R² 0.002 | 255 days | 0.633 | **0.791** |
+| **H5a** | Rule: killed (fails BH). **Reading (v2): INCONCLUSIVE** | β = **0.042** bp ACM TP10 per bp ΔDGS2, sign positive, t 0.48, R² 0.002 | 255 days | 0.633 | **0.791** |
 | **H5b** | **Prior only (N = 7 < 8)** | 2026 mean D1 share **0.487** vs 1994-2025 mean **0.525**; 3 of 7 days above the benchmark | 7 days (benchmark 255) | n/a | n/a |
 
-**Survivors of BH: none.** All four tested claims are killed. Kill log: `out/killed_hypotheses.md`.
+**Survivors of BH: none.** All four tested claims fail the pre-registered rule. Two of them (H3, H4b) stay killed; H4a and H5a are now read as inconclusive (v2). Kill log: `out/killed_hypotheses.md`.
 
 ### H2 table (PRIOR ONLY, N = 6 < 8)
 
@@ -60,6 +64,38 @@ D1 share = abs(ΔTP10) / (abs(ΔTP10) + abs(ΔRNY10)), ACM. Benchmark: 1994-2025
 3. **R3, excluding 2020-03-01 to 2020-04-30 (H4).** H4a is unchanged (2026-only sample): t 1.47, p 0.071. H4b: interaction -20.3, t -1.38, p 0.916. **No flip.**
 4. **R4, H1 with end date 2026-11-17 (ACM).** Δy10 +82.5, ΔTP10 -0.1, share -0.001. **No flip** (still below 0.5).
 5. **R5, real vs breakeven split of ΔDGS10 over the H1 window.** ΔDGS10 **+97** = ΔDFII10 **+98** + ΔT10YIE **-1**; residual **0.0** (see data notes: in this data T10YIE equals DGS10 - DFII10 on every date).
+
+## Could the tests have found it? (v2, 25 Dec 2026)
+
+Descriptive, run after the results were known, by `src/kill_power_check.py` (output: `out/kill_power_check.json`). It re-runs no pre-registered test. **For H4a and H5a the smallest effects that matter were chosen after the results were known.** H1 uses the study's own bar.
+
+**H1, share of the rise in the 10-year.** The bar is half the rise.
+
+| Model | Rise | Term premium | Share | Short of half by |
+|---|---|---|---|---|
+| ACM (main) | +86.6bp | -2.4bp | **-3%** | 45.7bp |
+| Kim-Wright (second) | +89.3bp | +41.5bp | **46.5%** | **3.1bp** |
+
+- Both models put the term premium under half, on all 462 nearby pairs of start and end dates. The second model never goes above 49.0%.
+- But they differ by **44bp**, about 14 times the 3.1bp margin, and neither comes with an error band. "Probably no more than half" is what is shown. "Mostly the Fed path" holds only under the main model.
+
+**H4a and H5a.**
+
+| Test | Model | Slope | 90% range | Smallest effect that matters | Chance of finding it |
+|---|---|---|---|---|---|
+| Oil, H4a | ACM (main) | 16.4 | **-2.0 to +34.9** | 20bp per unit of log oil (about 2bp for a 10% oil move) | **56%** |
+| Oil, H4a | Kim-Wright (second) | 21.7 | **10.6 to 32.8** | same | 91% |
+| Fed days, H5a | ACM (main) | 0.04 | **-0.10 to +0.19** | 0.20, a fifth of the 2-year's move | **73%** |
+| Fed days, H5a | Kim-Wright (second) | 0.33 | **0.28 to 0.37** | same | above 99% |
+
+- **Oil.** The main model cannot rule out a 20bp slope. The second model finds one clearly above zero.
+- **Fed days.** The main model alone would rule out 0.20, just. The second model says clearly yes.
+- **Against reviving either idea.** Kim-Wright's daily term premium is close to half of whatever the yield does (NOTE.md, X1), so its positive slopes are partly built in. That is a reason for doubt, not proof that the main model is right.
+- **Not re-checked:** H4b (killed, no entry of its own in `FINDINGS.md`). H3 stays killed.
+
+Kill basis: ud-fed-path-vs-term-premium-h1-path-driven | smallest effect that matters half the rise (the study's own bar) | 90% range n/a, no error band: -3% main model, 46.5% second model | chance of finding it cannot be judged
+Kill basis: ud-fed-path-vs-term-premium-h4-oil | smallest effect that matters 20bp per unit of log oil | 90% range -2.0 to +34.9 main model, 10.6 to 32.8 second model | chance of finding it 56% main model
+Kill basis: ud-fed-path-vs-term-premium-h5-fed-days | smallest effect that matters 0.20 | 90% range -0.10 to +0.19 main model, 0.28 to 0.37 second model | chance of finding it 73% main model
 
 ## Model disagreement (ACM vs Kim-Wright)
 

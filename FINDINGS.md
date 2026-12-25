@@ -44,7 +44,7 @@ Status: complete | Run: 2026-11-25 | Source: quick-lookups/2026-11-25-mu-regime-
 
 ## studies/2026-11-flush-or-regime
 
-Status: complete | Run: 2026-12-24 | Source: RESULTS.md
+Status: complete | Run: 2026-12-25 | Source: RESULTS.md
 
 ```yaml
 - id: ud-flush-or-regime-h4-driver-rotation
@@ -77,19 +77,20 @@ Status: complete | Run: 2026-12-24 | Source: RESULTS.md
   region: US
   topic: ai-supply-chain
   hypothesis: After a sharp split between AI chip suppliers and big-tech buyers, the gap snaps back, so extremes predict a rebound.
-  verdict: killed
-  finding: After sharp splits between chip suppliers and big-tech buyers, the gap did not reliably snap back. The see-saw describes the past but does not predict.
+  verdict: inconclusive
+  finding: Changed from killed. Nine past cases are too few to tell. After sharp splits the gap might snap back by a useful amount, or not at all.
   key_stats:
-    - "no reliable snap-back at 5, 21 or 63 trading days after costs"
+    - "average 63-day return +3.5% net, 90% range -5.5% to +12.6%"
+    - "a 3% effect would be found 25% of the time"
     - "only 9 usable past cases"
   confidence: null
   numbers:
-    - "CD p=0.45 (BH 0.73)"
-    - "fwd NW p 0.30–0.76"
-    - "net of 30bp at 5/21/63"
-    - "pooled N=**9**"
+    - "+3.5% on average (9 cases, 7 positive)"
+    - "| 90% range | **-5.5% to +12.6%** |"
+    - "| Chance of finding a 3% effect | **25%** |"
+    - "| Net 63-day return after a sharp split |"
   source_file: studies/2026-11-flush-or-regime/RESULTS.md
-  run_date: 2026-11-12
+  run_date: 2026-12-25
   valid_until: null
   owner: fx-115
   links_to: [ud-flush-or-regime-h5-trough-signal]
@@ -100,17 +101,20 @@ Status: complete | Run: 2026-12-24 | Source: RESULTS.md
   region: US
   topic: ai-supply-chain
   hypothesis: Crowded positioning, more than valuation, explains which AI stocks fall most in a selloff.
-  verdict: killed
-  finding: Neither crowded positioning nor valuation explained which AI stocks fell most once each company's place in the supply chain was known.
+  verdict: inconclusive
+  finding: Changed from killed. The study's own kill rule was not triggered, and each selloff has too few stocks to settle whether crowding matters.
   key_stats:
-    - "crowding added nothing in 5 of 6 selloffs"
+    - "valuation beat crowding in 3 of 6 selloffs; the kill rule needed 4"
+    - "a 5-point crowding effect would be found 32% to 70% of the time"
+    - "pooled test, added afterwards, shows nothing: p-value 0.85"
   confidence: null
   numbers:
-    - "Falsifier not triggered (3/6)"
-    - "crowding incr ≤0 in 5/6"
-    - "adj R² 0.37 E6, 0.23 E7"
+    - "It needed valuation to beat crowding in 4 of 7 selloffs. Valuation won 3 of the 6 counted."
+    - "5 more points of the differences between stocks explained"
+    - "chance of finding it 32% to 70% in any one selloff"
+    - "shows nothing (p 0.85)"
   source_file: studies/2026-11-flush-or-regime/RESULTS.md
-  run_date: 2026-11-12
+  run_date: 2026-12-25
   valid_until: null
   owner: fx-115
   links_to: [ud-flush-or-regime-h4-driver-rotation]
@@ -182,7 +186,7 @@ Status: complete | Run: 2026-12-24 | Source: RESULTS.md
 
 ## studies/11-2026-fed-path-vs-term-premium
 
-Status: complete | Run: 2026-11-19 | Source: RESULTS.md
+Status: complete | Run: 2026-12-25 | Source: RESULTS.md
 
 ```yaml
 - id: ud-fed-path-vs-term-premium-h1-path-driven
@@ -191,19 +195,18 @@ Status: complete | Run: 2026-11-19 | Source: RESULTS.md
   region: US
   topic: rates
   hypothesis: The extra pay investors demand for holding long bonds, the term premium, accounts for more than half of the 2026 rise in the 10-year Treasury yield.
-  verdict: killed
-  finding: Most of the 2026 rise in the ten-year Treasury yield came from expected Fed rate moves, not from extra pay for holding long bonds.
+  verdict: inconclusive
+  finding: Changed from killed. Both models put the term premium under half of the rise, one by only 3.1 basis points, and the models disagree by far more.
   key_stats:
-    - "main model: yield up 86.6 basis points, term premium down 2.4"
-    - "second model: term premium up 41.5, still under half the rise"
+    - "main model: -3% of the rise, second model: 46.5%"
+    - "second model misses half by 3.1 basis points, the models differ by 44"
   confidence: null
   numbers:
-    - "2026 windows end 2026-11-13"
-    - "ACM: Δy10 +86.6, ΔRNY10 +89.0, ΔTP10 -2.4"
-    - "KW: Δy10 +89.3, ΔRNY10 +47.8, ΔTP10 +41.5"
-    - "Both below 0.5."
+    - "| ACM (main) | +86.6bp | -2.4bp | **-3%** | 45.7bp |"
+    - "| Kim-Wright (second) | +89.3bp | +41.5bp | **46.5%** | **3.1bp** |"
+    - "But they differ by **44bp**"
   source_file: studies/11-2026-fed-path-vs-term-premium/RESULTS.md
-  run_date: 2026-11-19
+  run_date: 2026-12-25
   valid_until: null
   owner: fx-115
   links_to: [ud-fed-path-vs-term-premium-tp-level]
@@ -256,18 +259,20 @@ Status: complete | Run: 2026-11-19 | Source: RESULTS.md
   region: US
   topic: rates
   hypothesis: Oil prices drove the term premium in 2026.
-  verdict: killed
-  finding: Under the main model, oil prices did not reliably move the term premium in 2026. A second model disagrees, so the link is unproven.
+  verdict: inconclusive
+  finding: Changed from killed. The two models disagree. The main one cannot rule out a useful oil effect, and the second finds one. The link is unproven.
   key_stats:
-    - "main model test score 1.47, below the 2 needed"
-    - "second model test score 3.22"
+    - "main model slope 16.4, 90% range -2.0 to +34.9"
+    - "second model slope 21.7, 90% range 10.6 to 32.8"
+    - "an effect of 20 would be found 56% of the time in the main model"
   confidence: null
   numbers:
-    - "t < 2; fails BH"
-    - "(2026-only sample): t 1.47, p 0.071"
-    - "β 21.7, **t 3.22**"
+    - "| Oil, H4a | ACM (main) | 16.4 | **-2.0 to +34.9** | 20bp per unit of log oil"
+    - "| Oil, H4a | Kim-Wright (second) | 21.7 | **10.6 to 32.8** |"
+    - "| Test | Model | Slope | 90% range |"
+    - "chance of finding it 56% main model"
   source_file: studies/11-2026-fed-path-vs-term-premium/RESULTS.md
-  run_date: 2026-11-19
+  run_date: 2026-12-25
   valid_until: null
   owner: fx-115
   links_to: []
@@ -278,18 +283,18 @@ Status: complete | Run: 2026-11-19 | Source: RESULTS.md
   region: US
   topic: rates
   hypothesis: On Fed decision days, the term premium responds to policy news in the 2-year yield.
-  verdict: killed
-  finding: On Fed decision days the term premium barely moved with policy news under the main model. A second model disagrees. December live check recorded, one fragile observation, verdict unchanged.
+  verdict: inconclusive
+  finding: Changed from killed. On Fed decision days the main model shows almost no term premium response, and a second model shows a clear one.
   key_stats:
-    - "main model slope 0.042, close to zero"
-    - "second model slope 0.325"
+    - "main model slope 0.04, 90% range -0.10 to +0.19"
+    - "second model slope 0.33, 90% range 0.28 to 0.37"
   confidence: null
   numbers:
-    - "β = **0.042**"
-    - "t 0.48, R² 0.002"
-    - "β **0.325**, **t 12.9**"
+    - "| Fed days, H5a | ACM (main) | 0.04 | **-0.10 to +0.19** |"
+    - "| Fed days, H5a | Kim-Wright (second) | 0.33 | **0.28 to 0.37** |"
+    - "| Test | Model | Slope | 90% range |"
   source_file: studies/11-2026-fed-path-vs-term-premium/RESULTS.md
-  run_date: 2026-11-19
+  run_date: 2026-12-25
   valid_until: null
   owner: fx-115
   links_to: []
@@ -420,24 +425,47 @@ Status: interim | Run: 2026-12-25 | Source: RESULTS.md
   type: quant
   region: US
   topic: equities
-  hypothesis: When the Nasdaq or S&P 500 climbs back above a broken low, returns afterwards beat those after similar drops.
+  hypothesis: When the S&P 500 climbs back above a broken low, returns afterwards beat those after similar drops.
   verdict: killed
-  finding: On full data, returns after an index climbed back above a broken low matched similar drops. None of 36 tests was significant.
+  finding: Still killed, now for the S&P 500 only. Edges of 2, 3 and 5 points at 20, 60 and 120 days are ruled out; smaller ones are not.
   key_stats:
-    - "Nasdaq 120-day return +11.6% vs +10.0%, p 0.32"
     - "S&P 120-day return +3.7% vs +3.6%, p 0.46"
-    - "smallest p-value 0.09 across 36 tests"
+    - "120-day gap likely between -2.9 and +3.2 points"
+    - "edges this size would be found 82%, 82% and 85% of the time"
   confidence: null
   numbers:
-    - "H0 not rejected"
-    - "Nasdaq 120-day return: +11.6%, against +10.0% for all days 5-20% below their high (p = 0.32)"
     - "S&P 120-day return: +3.7% against +3.6% (p = 0.46)"
-    - "Across 12 definitions and 3 horizons (36 tests), the smallest p-value is 0.09"
+    - "| S&P 500 | 120 | +0.1 | **-2.9 to +3.2** | 5 points | **85%** |"
+    - "edges of 2, 3 and 5 points at 20, 60 and 120 days are ruled out"
+    - "chance of finding it 82%, 82% and 85%"
   source_file: studies/2026-11-testing-nasdaq-bear-trap/RESULTS.md
-  run_date: 2026-11-10
+  run_date: 2026-12-25
   valid_until: null
   owner: fx-115
-  links_to: [ud-bandwidth-false-discovery-h1-noise-edges, ud-flush-or-regime-h1-semis-further-drop]
+  links_to: [ud-bandwidth-false-discovery-h1-noise-edges, ud-flush-or-regime-h1-semis-further-drop, ud-testing-nasdaq-bear-trap-reclaim-nasdaq]
+  people: []
+- id: ud-testing-nasdaq-bear-trap-reclaim-nasdaq
+  study: studies/2026-11-testing-nasdaq-bear-trap
+  type: quant
+  region: US
+  topic: equities
+  hypothesis: When the Nasdaq climbs back above a broken low, returns afterwards beat those after similar drops.
+  verdict: inconclusive
+  finding: Changed from killed, for the Nasdaq only. With 36 cases the test could only find an edge of about 11 points at 120 days.
+  key_stats:
+    - "Nasdaq 120-day return +11.6% vs +10.0%, p 0.32"
+    - "120-day gap likely between -5.9 and +9.0 points"
+    - "a 5-point edge at 120 days would be found 30% of the time"
+  confidence: null
+  numbers:
+    - "Nasdaq 120-day return: +11.6%, against +10.0% for all days 5-20% below their high (p = 0.32)"
+    - "| Nasdaq | 120 | +1.6 | **-5.9 to +9.0** | 5 points | **30%** | **11.2** | No |"
+    - "36 cases could only find an edge of about 11 points at 120 days"
+  source_file: studies/2026-11-testing-nasdaq-bear-trap/RESULTS.md
+  run_date: 2026-12-25
+  valid_until: null
+  owner: fx-115
+  links_to: [ud-testing-nasdaq-bear-trap-reclaim-returns]
   people: []
 - id: ud-testing-nasdaq-bear-trap-reclaim-rate
   study: studies/2026-11-testing-nasdaq-bear-trap
@@ -512,7 +540,7 @@ Status: interim | Run: 2026-12-25 | Source: RESULTS.md
 
 ## quick-lookups/2026-11-26-thanksgiving-week-drawdown
 
-Status: interim | Run: 2026-11-26 | Source: quick-lookups/2026-11-26-thanksgiving-week-drawdown/RESULT.md
+Status: interim | Run: 2026-12-25 | Source: quick-lookups/2026-11-26-thanksgiving-week-drawdown/RESULT.md
 
 ```yaml
 - id: ud-thanksgiving-week-drawdown-c1-seasonal
@@ -542,16 +570,20 @@ Status: interim | Run: 2026-11-26 | Source: quick-lookups/2026-11-26-thanksgivin
   region: US
   topic: equities
   hypothesis: The Thanksgiving-week edge has faded since 1988.
-  verdict: killed
-  finding: Thanksgiving week rose a bit less often after 1988 than before, but the drop is small enough to be chance.
+  verdict: inconclusive
+  finding: Changed from killed. Thanksgiving week rose less often after 1988, and the sample is too small to tell no fade from a complete one.
   key_stats:
     - "up 73.7% of years in 1950-1987, 65.8% in 1988-2025"
-    - "p-value 0.618"
-  confidence: 70
+    - "drop likely between -9.4 and +25.2 points; a complete fade is 17.1"
+    - "a complete fade would be found 27% of the time"
+  confidence: null
   numbers:
     - "hit rate **73.7% (1950-1987) vs 65.8% (1988-2025)**, Fisher p 0.618"
+    - "**90% range: -9.4 to +25.2 points**"
+    - "the whole edge, **17.1 points**"
+    - "**Chance of finding a complete fade:** **27%**"
   source_file: quick-lookups/2026-11-26-thanksgiving-week-drawdown/RESULT.md
-  run_date: 2026-11-26
+  run_date: 2026-12-25
   valid_until: 2027-01-04
   owner: fx-115
   links_to: [ud-thanksgiving-week-drawdown-c1-seasonal]
@@ -600,7 +632,7 @@ Status: interim | Run: 2026-11-26 | Source: quick-lookups/2026-11-26-thanksgivin
 
 ## quick-lookups/2026-11-27-token-pricing
 
-Status: complete | Run: 2026-11-27 | Source: quick-lookups/2026-11-27-token-pricing/RESULT.md
+Status: complete | Run: 2026-12-25 | Source: quick-lookups/2026-11-27-token-pricing/RESULT.md
 
 ```yaml
 - id: ud-token-pricing-crack
@@ -609,18 +641,20 @@ Status: complete | Run: 2026-11-27 | Source: quick-lookups/2026-11-27-token-pric
   region: US
   topic: ai-pricing
   hypothesis: Falling AI token prices are a crack in the AI revenue thesis, with business spending not keeping up as prices fall.
-  verdict: killed
-  finding: Not on the pre-registered tests, since spending still outran price cuts, but a reviewer found two test flaws favouring that result and reads it as weak.
+  verdict: inconclusive
+  finding: Changed from killed. One of the three tests was met largely by construction, so the result settles little. A corrected forward test starts 10 January 2027.
   key_stats:
     - "token prices down 43% and spend up 20% over the latest 13 weeks"
-    - "reviewer reading weak, about 55% confidence"
-  confidence: 45
+    - "price-sensitivity reading 1.33; a crack needs below 1"
+  confidence: null
   numbers:
     - "price -43%, volume +108%, spend +20%"
     - "latest 13 weeks"
-    - "Reviewer reading: WEAK, about 55% confidence."
+    - "(combined |e| 1.33)"
+    - "The forward test, due from 10 Jan 2027"
+    - "needs combined |e| < 1 for 8 consecutive weeks"
   source_file: quick-lookups/2026-11-27-token-pricing/RESULT.md
-  run_date: 2026-11-27
+  run_date: 2026-12-25
   valid_until: 2027-01-10
   owner: fx-115
   links_to: [ud-token-pricing-anthropic-elasticity, ud-token-pricing-mix, ud-token-pricing-revenue-per-compute]
@@ -692,18 +726,18 @@ Status: complete | Run: 2026-11-27 | Source: quick-lookups/2026-11-27-token-pric
   region: US
   topic: ai-pricing
   hypothesis: Anthropic's revenue per dollar of compute is falling.
-  verdict: killed
-  finding: Not versus the start of 2026, but revenue per compute dollar fell 17% in the latest quarter, from 2.08 to 1.72, which the reviewer counts as falling.
+  verdict: prior-only
+  finding: Changed from killed. Only 7 quarters exist, and the answer depends on the starting one. Up against early 2026, down 17% against the quarter before.
   key_stats:
     - "revenue per compute dollar of 1.40 in Q1 2026, 2.08 in Q2 and 1.72 in Q3"
-    - "compute margin proxy down 10.1 points in the latest quarter"
+    - "7 quarters of data, 8 needed for a test"
   confidence: null
   numbers:
     - "**1.40** (Q1 2026), **2.08** (Q2), **1.72** (Q3)"
     - "revenue per compute dollar fell **17%**, from **2.08** to **1.72**"
-    - "the compute margin proxy fell **10.1pp**"
+    - "There are **7 quarters** of data, below the 8 that protocol rule 6 needs"
   source_file: quick-lookups/2026-11-27-token-pricing/RESULT.md
-  run_date: 2026-11-27
+  run_date: 2026-12-25
   valid_until: null
   owner: fx-115
   links_to: [ud-token-pricing-crack]
@@ -862,15 +896,20 @@ Status: complete | Run: 2026-12-25 | Source: studies/11-2026-growth-value-derati
   region: US
   topic: equities
   hypothesis: Growth's earnings catch-up is backed by cash, with cash conversion holding up and estimate revisions positive.
-  verdict: killed
-  finding: No, revisions were positive, but cash conversion fell 21.1 points, well past the 10-point limit set for this benign reading.
+  verdict: inconclusive
+  finding: Changed from killed. The cash measure falls whenever companies invest more, so it cannot tell cash-backed earnings from inflated ones.
   key_stats:
     - "cash conversion down 21.1 points against a 10-point limit"
+    - "12.4 of those points are capex; without them the fall is 8.7"
+    - "without Tesla the fall apart from capex is 15.3 points"
   confidence: null
   numbers:
     - "-21.1pp against a floor of -10pp"
+    - "A's 10-point limit"
+    - "the fall is 8.7 points** (21.1 minus 12.4)"
+    - "Without Tesla, the fall apart from capex is 15.3 points"
   source_file: studies/11-2026-growth-value-derating/RESULTS.md
-  run_date: 2026-11-28
+  run_date: 2026-12-25
   valid_until: 2027-01-08
   owner: fx-115
   links_to: [ud-growth-value-derating-inflated-estimates]
@@ -1032,15 +1071,21 @@ Status: complete | Run: 2026-12-25 | Source: RESULT.md
   region: US
   topic: equities
   hypothesis: Death crosses with a rising 200-day average are followed by higher six-month returns than those with a falling one.
-  verdict: killed
-  finding: No, the rising group did worse, 10.9% against 14.7% over six months, and the gap is within noise.
+  verdict: inconclusive
+  finding: Changed from killed. The rising group did worse, but 17 against 8 cases could only find a gap near 20 points.
   key_stats:
     - "six-month return 10.9% with a rising average, 14.7% with a falling one"
+    - "gap likely between -20.0 and +12.5 points"
+    - "a 5-point gap would be found 15% of the time"
   confidence: null
   numbers:
     - "126d mean +10.9% rising vs +14.7% falling"
+    - "**90% range: -20.0 to +12.5 points** (17 against 8 cases)"
+    - "17 against 8 cases could only find a gap near 20 points"
+    - "smallest effect that matters 5 points over six months"
+    - "chance of finding it 15%"
   source_file: quick-lookups/2026-12-18-nasdaq-death-cross/RESULT.md
-  run_date: 2026-12-17
+  run_date: 2026-12-25
   valid_until: null
   owner: fx-115
   links_to: [ud-nasdaq-death-cross-vs-matched]

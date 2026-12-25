@@ -1,8 +1,10 @@
-Version: v2, 2026-12-25
+Version: v3, 2026-12-25
 
 # Results: Is the Growth discount real?
 
-**v2 changes the reading of B, not a number or a rule.** The pre-registered rule still returns B supported. The reading is now **INCONCLUSIVE**, because the rule cannot tell inflated earnings from heavy real investment. v2 also splits the 21.1-point fall into its parts and adds start-date caveats to Phase 1. See [`REVISIONS.md`](REVISIONS.md); v1 is in [`versions/v1/`](versions/v1/RESULTS.md).
+**v3 changes the reading of A, not a number or a rule.** A (a cash-backed earnings catch-up) goes from killed to **inconclusive**, for the same reason as B in v2: the measure falls when capex rises, so it cannot separate the two. See [Reading of A](#reading-of-a-v3-25-dec-2026).
+
+**v2 changes the reading of B, not a number or a rule.** The pre-registered rule still returns B supported. The reading is now **INCONCLUSIVE**, because the rule cannot tell inflated earnings from heavy real investment. v2 also splits the 21.1-point fall into its parts and adds start-date caveats to Phase 1. See [`REVISIONS.md`](REVISIONS.md); v1 is in [`versions/v1/`](versions/v1/RESULTS.md), v2 in [`versions/v2/`](versions/v2/RESULTS.md).
 
 Pre-registration: [`PREREG.md`](PREREG.md), dated 28 Nov 2026, committed in **d9238e3** before any computation. Run 2026-11-28, seed 7. Nothing here is a trading recommendation.
 
@@ -108,7 +110,7 @@ In plain terms, Growth's forward EPS rose about **67%** (a 51.5 log-point rise) 
 | Up vs down revisions, last 30 days (count breadth) | 1,538 up vs 898 down (**+0.263**) | 2,828 vs 2,419 (+0.078) |
 | FY1 consensus change over 90 days, weight-weighted | **+5.3%** (151 names) | +1.4% (428 names) |
 
-**Pre-registered rule: B supported. Reading (v2): INCONCLUSIVE**, see section 9. FCF-minus-SBC / NI fell 21.1pp (more than 15pp) and capex / depreciation is 2.98 (above 2.0). A is **not** supported: the cash-conversion leg fails (-21.1pp against a floor of -10pp), even though breadth is net positive. The biggest drops:
+**Pre-registered rule: B supported. Reading (v2): INCONCLUSIVE**, see section 9. FCF-minus-SBC / NI fell 21.1pp (more than 15pp) and capex / depreciation is 2.98 (above 2.0). A is **not** supported: the cash-conversion leg fails (-21.1pp against a floor of -10pp), even though breadth is net positive. **Reading of A (v3): INCONCLUSIVE.** The biggest drops:
 
 | Name | FCF-minus-SBC / NI, year earlier | Latest |
 |---|---|---|
@@ -148,7 +150,7 @@ Phase 2A's B verdict also holds on the ratio-of-sums aggregation (-23.3pp, 3.45x
 
 **Killed** (`outputs/killed_hypotheses.md`):
 - **E, artefact:** composition is 5.7% of the drop, under the 30% bar. The Dec 2025 reconstitution did not cause the de-rating.
-- **A, earnings catch-up with cash support:** FCF-minus-SBC / NI fell 21.1pp, beyond the -10pp floor.
+- **A, earnings catch-up with cash support:** FCF-minus-SBC / NI fell 21.1pp, beyond the -10pp floor. **Relabelled inconclusive in v3**; the rule result stands.
 
 **Not tested:** C and D (Phase 2B), because Phase 1 did not select them. The real-yield story was not examined here and should not be read as rejected or supported.
 
@@ -177,6 +179,18 @@ The metric is (operating cash - capex - stock pay) / net income, so its change s
 - **The rule can still fire on investment alone.** With only capex dollars changing, and profit, operating cash and stock pay held at year-earlier levels, the measure falls 46.0 points. So a pass cannot identify inflated earnings.
 - **The total is stable, the split is not.** Dropping any one company keeps the total between **-17.2** and **-26.5** points. The split leans on Tesla, whose profit fell: without it, operating cash is -19.8 and capex -2.6. On the ratio of weighted sums, operating cash is -22.5 and capex -5.1.
 - **What this means.** Cash earnings lagging reported profit is a real part of the fall, and it fits inflated earnings, working-capital build and timing alike. This pack cannot separate them. **Reading: INCONCLUSIVE.**
+
+### Reading of A (v3, 25 Dec 2026)
+
+**A is INCONCLUSIVE, no longer killed.** Judged from the split above, after the results were known. Nothing was re-run.
+
+- **The measure falls when capex rises.** Heavy real investment, with fully cash-backed earnings, would also break A's 10-point limit.
+- **Without the capex part, the fall is 8.7 points** (21.1 minus 12.4), inside the limit.
+- **That split is fragile.** Without Tesla, the fall apart from capex is 15.3 points (17.8 minus 2.6, before rounding), outside the limit. So the data do not clear A either.
+- **A is not revived.** Operating cash did lag profit, by 10.3 points. The rule still returns "not A".
+- **No smallest effect or range can be given.** The limit was the study's own 10 points; the fault is what the measure mixes together, not the sample size.
+
+Kill basis: ud-growth-value-derating-cash-backed-catch-up | smallest effect that matters 10 points (the study's own limit) | 90% range n/a, the measure mixes capex with cash backing | chance of finding it cannot be judged
 
 ### Interpretation note (28 Nov 2026, post-results)
 

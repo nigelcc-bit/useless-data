@@ -1,14 +1,18 @@
-# The 10-year at 5%: it is the Fed path, not the term premium
+Version: v2, 2026-12-25
+
+# The 10-year at 5%: the Fed path in our main model, an even split in another
+
+**v2 (25 Dec 2026).** H1, H4a and H5a are now **inconclusive**, not killed, because the two models disagree. The title was "it is the Fed path, not the term premium". No number changed. See [`REVISIONS.md`](REVISIONS.md); v1 is in [`versions/v1/`](versions/v1/NOTE.md).
 
 **US rates | Study 4 research note | 20 November 2026 | Data to 13 November 2026 (pulled 19 November 2026)**
 
-**One-line answer:** Under our primary model (ACM), the 2026 rise in the 10-year yield is almost entirely a higher expected path for policy rates. The term premium contributed close to nothing, and nothing about the 2026 mix passed a pre-registered test of being unusual.
+**One-line answer:** Under our primary model (ACM), the 2026 rise in the 10-year yield is almost entirely a higher expected path for policy rates. The term premium contributed close to nothing, and nothing about the 2026 mix passed a pre-registered test of being unusual. A second standard model (Kim-Wright) splits the rise almost evenly, so how much is the Fed path is not settled (v2).
 
 ---
 
 ## Key takeaways
 
-- **The rise is path-driven.** From 31 Dec 2025 to 13 Nov 2026 the ACM 10-year zero yield rose **+87bp**. Of that, **+89bp** was the risk-neutral (expected-path) component and **-2bp** the term premium. Kim-Wright splits it **+48bp path / +42bp term premium**. Both models put the term-premium share below one half (ACM -0.03, KW 0.47), so the pre-registered verdict is **"path driven"**.
+- **The rise is path-driven under the main model.** From 31 Dec 2025 to 13 Nov 2026 the ACM 10-year zero yield rose **+87bp**. Of that, **+89bp** was the risk-neutral (expected-path) component and **-2bp** the term premium. Kim-Wright splits it **+48bp path / +42bp term premium**. Both models put the term-premium share below one half (ACM -0.03, KW 0.47), so the pre-registered rule returns **"path driven"**. Kim-Wright misses half by only 3.1bp while the models differ by 44bp, so the reading is **inconclusive** (v2).
 - **It is real yields, not inflation compensation.** The 10-year par yield rose **+97bp**. The real yield (DFII10) rose **+98bp** and the breakeven (T10YIE) moved **-1bp**. At 2.91% the 10-year TIPS yield is near its 5 Oct peak of 2.95%, the highest since November 2008.
 - **The long end has not decoupled from policy.** The R² of daily 10-year changes on 2-year changes is **0.67** in 2026, ranked **21st of 36** years (1990-2025) from the bottom. The 10-year moved about **0.73bp per bp** of the 2-year.
 - **The term-premium level is high for the post-2008 era, but it did not drive 2026.** On 13 Nov the 10-year term premium stood at the **96th percentile since 2015** under ACM (0.72%) and the **99th** under Kim-Wright (0.99%). Over 1990-2026 it ranks only 43rd and 62nd, which understates it because term premia have trended down since 1990. ACM's was already 0.75% on 31 Dec 2025 (97th since 2015): high going into 2026, but not the driver of the 2026 rise.
@@ -56,9 +60,9 @@ A result that holds under only one model is labelled "model-dependent".
 
 ## Findings
 
-### H1. What drove 2026? The expected path (decision rule: "path driven")
+### H1. What drove 2026? The expected path under the main model (rule: "path driven"; reading: inconclusive)
 
-The claim tested was that the term premium accounts for more than half of the 2026 change. **The claim is killed.**
+The claim tested was that the term premium accounts for more than half of the 2026 change. **The claim is not shown, and not ruled out** (v2: inconclusive; v1 said killed).
 
 | 31 Dec 2025 to 13 Nov 2026 | Change in 10y zero | Risk-neutral | Term premium | Term-premium share |
 |---|---|---|---|---|
@@ -97,9 +101,9 @@ A term-premium-driven long end should track the 2-year less closely. **It does n
 
 *E4. R² of daily changes in the 10-year on the 2-year by calendar year, with the 1990-2025 10th percentile marked (H3).*
 
-### H4. Is oil moving the term premium? Not under the primary model (H4a and H4b killed)
+### H4. Is oil moving the term premium? Not shown (H4a inconclusive, H4b killed)
 
-**H4a** asked whether the ACM term premium has a positive weekly slope on oil in 2026. The slope is positive (16.4bp per unit change in log WTI) but weak: **t 1.47**, one-sided p 0.071, BH p 0.285 over 46 weeks. **Killed.**
+**H4a** asked whether the ACM term premium has a positive weekly slope on oil in 2026. The slope is positive (16.4bp per unit change in log WTI) but weak: **t 1.47**, one-sided p 0.071, BH p 0.285 over 46 weeks. The rule kills it. **Reading (v2): inconclusive.** The 90% range is -2.0 to +34.9, and a slope of 20 would be found 56% of the time.
 
 **H4b** asked whether oil sensitivity is larger in 2026 than in 1990-2025. The interaction term is **negative** (-12.3, t -0.81), with BH p 0.791. **Killed.** Excluding March-April 2020 (robustness check R3) changes neither result.
 
@@ -109,9 +113,9 @@ Under Kim-Wright the slope has t 3.22 (R1), formally model-dependent but discoun
 
 *E5. Rolling 52-week oil beta of the ACM 10-year term premium, 2026 shaded (descriptive, not a test).*
 
-### H5. How does the term premium react on Fed days? It does not, on average (H5a killed; H5b prior only)
+### H5. How does the term premium react on Fed days? Not under the main model (H5a inconclusive; H5b prior only)
 
-**H5a.** On 255 scheduled FOMC announcement days from 1994 to 2025, the slope of the ACM term premium's change on the 2-year's change is **0.04** (t 0.48, BH p 0.791): positive, but indistinguishable from zero. **Killed.** On a typical Fed day the 10-year reacts through the expected path, not the term premium. Under Kim-Wright the slope is 0.33 with t 12.9 (R1), which is model-dependent and discounted for the same reason as H4a.
+**H5a.** On 255 scheduled FOMC announcement days from 1994 to 2025, the slope of the ACM term premium's change on the 2-year's change is **0.04** (t 0.48, BH p 0.791): positive, but indistinguishable from zero. The rule kills it. **Reading (v2): inconclusive**, because the models disagree: the 90% range is -0.10 to +0.19 here and 0.28 to 0.37 under Kim-Wright. Under the main model, on a typical Fed day the 10-year reacts through the expected path, not the term premium. Under Kim-Wright the slope is 0.33 with t 12.9 (R1), which is model-dependent and discounted for the same reason as H4a.
 
 **H5b (PRIOR ONLY, N = 7 < 8).** Across the seven 2026 announcement days, the term premium's share of the absolute daily move averages **0.49**, against **0.53** for 1994-2025; three of seven are above it. The largest term-premium moves were 29 Jul (+12.4bp) and 28 Oct (+8.5bp), both days on which the 2-year fell and the 10-year rose. On the hike day, 16 Sep, the path rose 5.0bp and the term premium fell 3.9bp.
 
@@ -153,7 +157,7 @@ Day to day, Kim-Wright's term premium is almost exactly half of whatever the yie
 
 ## What it means for 9 December
 
-The long end trades off the policy path: in 2026 the 10-year followed the 2-year at about **0.73bp per bp** (R² 0.67), and the ACM term premium has not reacted systematically on Fed days (H5a).
+Under the main model, the long end trades off the policy path: in 2026 the 10-year followed the 2-year at about **0.73bp per bp** (R² 0.67), and the ACM term premium has not reacted systematically on Fed days (H5a).
 
 So **guidance on the path matters more than the hike itself**: an expected 25bp move should do little alone; what moves the 10-year is any change in the expected path implied by the statement, projections and press conference. A 10bp repricing of the 2-year would map to roughly 7bp on the 10-year on the 2026 relationship. That relationship is an average, not a forecast for one day: the 2026 Fed days show a wide spread around it (E6).
 

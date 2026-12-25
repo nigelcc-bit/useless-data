@@ -1,10 +1,12 @@
-Version: v2, 2026-12-24
+Version: v3, 2026-12-25
 
 # RESULTS — Flush or regime change?
 
+**v3 changes two labels, not a number or a rule.** H2 (see-saw) goes from killed to **inconclusive**, and H3 (crowding) from unsupported to **inconclusive**. Neither idea is revived: both are unproven. See [Could the tests have found it?](#could-the-tests-have-found-it-v3-25-dec-2026), [`REVISIONS.md`](REVISIONS.md) and the frozen [v2](versions/v2/RESULTS.md).
+
 **What would change the book** (why this study exists):
 
-- **If H2 and H5 hold and L(5) is positive** → flush; supplier-heavy book is positioned correctly; patience. **Outcome #1 can no longer trigger:** H2 was required and is **killed (K004)** — seesaw is description, not signal.
+- **If H2 and H5 hold and L(5) is positive** → flush; supplier-heavy book is positioned correctly; patience. **Outcome #1 is not triggered:** H2 was required and is **unproven** (v3; v2 said killed, K004). As far as shown, the seesaw is description, not signal.
 - **If H4 rejects stability and the layer dummy dominates in November** → profit pool moved toward builders; a book with zero builder exposure is one bet expressed ten ways. **Outcome #2 is not triggered (v2):** with a corrected test H4 does not reject (p=0.17). v1 said it was triggered. The rotation is unproven, not disproved.
 - **If H1 shows semis have a materially worse continuation base rate than the S&P** → the 6 Nov "don't sell into the hole" inference does not apply to this book; size differently before the next leg.
 - **If H3 flips and valuation dominates** → crowding framework from July/October/November is wrong; three prior notes need retracting.
@@ -13,18 +15,18 @@ Version: v2, 2026-12-24
 
 | # | Pre-registered outcome | Status |
 |---|---|---|
-| 1 | H2 + H5 hold and L(5) > 0 → flush / patience | **Dead** — H2 killed (K004); H5 PRIOR ONLY |
+| 1 | H2 + H5 hold and L(5) > 0 → flush / patience | **Not triggered** (v3; v2 said dead) — H2 inconclusive; H5 PRIOR ONLY |
 | 2 | H4 rejects + layer dominates November → profit pool to builders | **Not triggered** (v2; v1 said triggered). H4 does not reject; low power |
 | 3 | H1 semis worse continuation than S&P → Call 5 does not apply | **Inconclusive** (H1b 40%; Call 5 does not transfer — K002) |
-| 4 | H3 flips, valuation dominates → retract crowding notes | **Not triggered**; crowding unsupported (K003) |
+| 4 | H3 flips, valuation dominates → retract crowding notes | **Not triggered**; crowding unproven (v3; v2 said unsupported, K003) |
 
 Fill **Result** and **Decision** only after code runs. Do not edit hypotheses after seeing results.
 
 | ID | Hypothesis | Null | Decision rule / falsifier | Result | Decision |
 |---|---|---|---|---|---|
 | H1 | Semis do not inherit S&P benign first-shock base rate | Conditional first-shock near-high fwd distribution indistinguishable from S&P | Further 10%+ DD frequency within bootstrap CI of S&P → Call 5 extends | Near-high first-shock underpowered (T002); H1b SOX 40% vs SPX 24%, Fisher p=0.465 (BH 0.73) | **Inconclusive** (25–50%); Call 5 does not transfer (K002) |
-| H2 | Builder–supplier spread is mean-reverting factor, not beta | Residual spread is random walk; extremes uninformative | VR≈1 and no sig. fwd spread return → seesaw is description only | CD p=0.45 (BH 0.73); fwd NW p 0.30–0.76; 63d +3.5% net 7/9 = PRIOR | **K004** — description, not signal; outcome #1 dead |
-| H3 | Crowding dominates valuation across episodes | Crowding has no incremental R² over valuation+fundamentals | Valuation incremental R² > crowding in ≥4/7 episodes → retract crowding claim | Falsifier not triggered (3/6); crowding incr ≤0 in 5/6; RW stepdown none | **UNSUPPORTED (K003)** — neither block wins within layers |
+| H2 | Builder–supplier spread is mean-reverting factor, not beta | Residual spread is random walk; extremes uninformative | VR≈1 and no sig. fwd spread return → seesaw is description only | CD p=0.45 (BH 0.73); fwd NW p 0.30–0.76; 63d +3.5% net 7/9 = PRIOR | Rule: description only (K004). **Reading (v3): INCONCLUSIVE** — 9 cases could not find a 3% effect |
+| H3 | Crowding dominates valuation across episodes | Crowding has no incremental R² over valuation+fundamentals | Valuation incremental R² > crowding in ≥4/7 episodes → retract crowding claim | Falsifier not triggered (3/6); crowding incr ≤0 in 5/6; RW stepdown none | Falsifier not triggered. **INCONCLUSIVE** (v3; v2 said UNSUPPORTED, K003) — neither block wins within layers |
 | H4 | Driver rotated Oct → Nov 2026 | Coefficient vector stable across E6 and E7 | Wald fails to reject @5% → one regime; may pool | p=**0.17** (BH **0.63**); classical F p=0.29; power about 35%; funding Shapley E6=0.011 | **FAIL TO REJECT** (v2; v1 said REJECT). One regime under the rule; unproven, not disproved |
 | H5 | Pre-open L(k) forecasts 63d relative supplier performance | L(5)/L(10) uninformative OOS | OOS R²≤0 or hit≤50% → demote to commentary | Troughs=15; train=10 / OOS=5; OOS L10 N=4 | **PRIOR ONLY** — do not test; monitor ships |
 
@@ -291,6 +293,8 @@ Public-business-entity ASC 842 effective for fiscal years beginning after **2018
 **Run:** 2026-11-11 (Australia/Melbourne).
 
 ### Decision
+**v3 (25 Dec 2026): INCONCLUSIVE.** The kill rule was not triggered, and the test would usually miss a moderate crowding effect in a single selloff. The v1 decision is kept below as written.
+
 **H3 UNSUPPORTED: neither crowding nor valuation adds explanatory power within layers.**
 
 - Falsifier not triggered (valuation beats crowding in 3/6 counted; E1 excluded).
@@ -436,7 +440,7 @@ Layer Shapley R² dominates in **all three** AI episodes (E5 **0.36**, E6 **0.41
 H3 quotes p-values from `wild_cluster_bootstrap`, which also does not impose the null (its docstring said it did; corrected in v2). Recomputed with the v2 test (`h3_pvalue_check.csv`):
 - **E3 to E7:** crowding p is **0.28 to 0.88** (v1: 0.26 to 0.90) and valuation p is **0.36 to 0.93** (v1: 0.29 to 0.88). Nothing reaches 5%, and no block survives Romano-Wolf.
 - **E2:** the flagged p=0.000 values become **0.03** (crowding) and **0.009** (valuation). E2 has 10 residual df and 10 clusters, was already marked FRAGILE, and is outside the Romano-Wolf set. E1 is saturated and cannot be tested.
-- The H3 falsifier uses adjusted R², not p-values. **K003 stands.**
+- The H3 falsifier uses adjusted R², not p-values. **K003 stands.** (v3: relabelled inconclusive, for a different reason.)
 
 Exhibits: `h4_wald_summary.json`, `h4_slope_interactions_ci.csv`, `h4_stacked_coefficients.csv`, `h4_layer_gics_nesting.csv`, `h4_robustness.json`, `h4_size_power.json`, `h3_pvalue_check.csv`.
 
@@ -522,11 +526,46 @@ No horizon rejects mean=0 at 5% (NW or block bootstrap). Hit rates &gt;50% but u
 Logged as PRIOR ONLY; not used for the H2 decision. Exhibit: `h2_forward_summary.csv`.
 
 ### Decision
+**v3 (25 Dec 2026): INCONCLUSIVE.** Nine cases could not have found a 3% effect. The v1 decision is kept below as written.
+
 - VR (hetero-robust) + Chow–Denning: **fail to reject** VR=1 jointly (CD p=0.45).
 - Forward pooled: **no significant** positive mean-reversion net of 30bp at 5/21/63.
 - **K004:** Builder–supplier spread is **not** a mean-reverting factor. Seesaw is description, not signal.
 - **PRIOR (not a finding):** 63d mean_net +3.5%, hit 7/9 — point estimate only; do not cite as evidence.
 - **Outcome #1 cannot trigger** (required H2). Call 2’s directional description still stands.
+
+## Could the tests have found it? (v3, 25 Dec 2026)
+
+Descriptive, run after the results were known, by `src/kill_power_check.py` (output: `kill_power_check.json`). It re-runs no pre-registered test. **The smallest effects that matter were chosen after the results were known.**
+
+**H2, see-saw.** Smallest effect that matters: **3%** net over 63 days, well above the 0.30% cost.
+
+| | Value |
+|---|---|
+| Net 63-day return after a sharp split | +3.5% on average (9 cases, 7 positive) |
+| 90% range | **-5.5% to +12.6%** |
+| Chance of finding a 3% effect | **25%** |
+| Effect needed for an 80% chance | about 13% |
+
+- **25% is generous.** With no effect planted, this test still raises a false alarm 10% of the time, not 5%.
+- **What it means.** The see-saw is unproven. A useful effect, a zero effect and a loss all sit inside the range.
+
+**H3, crowding.** Smallest effect that matters: crowding explains **5 more points** of the differences between stocks.
+
+| Selloff | Stocks | Chance of finding it |
+|---|---:|---:|
+| E3 | 28 | 41% |
+| E4 | 31 | **32%** |
+| E5 | 35 | 42% |
+| E6 | 36 | **70%** |
+| E7 | 36 | 69% |
+
+- **The kill rule was not triggered.** It needed valuation to beat crowding in 4 of 7 selloffs. Valuation won 3 of the 6 counted. The study's own output file says "FAIL TO REJECT crowding claim on falsifier".
+- **Evidence against crowding, for balance.** Pooling the five selloffs would find an effect this size about 96% of the time, and shows nothing (p 0.85). That pooled test was thought of afterwards, so it leans against the idea but cannot kill it.
+- **Limits.** The chances assume normal, independent errors, so the true ones are probably lower.
+
+Kill basis: ud-flush-or-regime-h2-seesaw | smallest effect that matters 3% net over 63 days | 90% range -5.5% to +12.6% | chance of finding it 25%
+Kill basis: ud-flush-or-regime-h3-crowding | smallest effect that matters 5 more points of the differences between stocks explained | 90% range n/a (no range was computed) | chance of finding it 32% to 70% in any one selloff
 
 Exhibits: `h2_forward_events.csv`, `h2_forward_summary.csv`, `h2_forward_meta.json`, `h2_variance_ratio.csv`, `h2_chow_denning.json`, `h2_events_m2p5sigma.csv`, `h2_nov4_nov5_beta_decomp.csv`.
 

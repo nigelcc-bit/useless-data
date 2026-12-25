@@ -37,7 +37,13 @@ not optional and apply study-by-study.
 
 7. **Kill log.** `outputs/killed_hypotheses.md` records every claim that
    failed and the number that killed it. It has the same status as the
-   findings.
+   findings. KILLED needs the 90% range to rule out the smallest effect that
+   matters, or a test shown to find that effect at least 80% of the time.
+   Otherwise INCONCLUSIVE. Not significant is not killed. State the smallest
+   effect that matters in the pre-registration, before any outcome is
+   computed. (Added 25 Dec 2026; applies to new studies only. Each killed
+   finding needs a `Kill basis:` line in its result file, checked by
+   `scripts/check_findings.py`.)
 
 8. **Judgment inputs tagged.** Layer assignment, AI-exposure scores,
    episode dates and similar human codes are tagged (e.g.

@@ -8,6 +8,10 @@
 - Signal codebook: [`docs/capex_codebook.md`](docs/capex_codebook.md); ledger: [`data/capex_guidance_ledger.csv`](data/capex_guidance_ledger.csv); hand-check sheet: [`docs/capex_signal_spotcheck.md`](docs/capex_signal_spotcheck.md)
 - Power and verdict reachability: [`docs/capex_power.json`](docs/capex_power.json), [`docs/capex_verdict_reachability.md`](docs/capex_verdict_reachability.md)
 
+## Log
+
+- **25 Dec 2026, a cited result changed.** `PREREG.md` section 1 cites `ud-flush-or-regime-h2-seesaw` for "supplier-buyer splits do not reliably reverse". That finding went from killed to **inconclusive**: 9 past cases, 90% range -5.5% to +12.6% over 63 days, and a 3% effect would be found 25% of the time. Read the citation as "not shown to reverse", not "shown not to reverse". `PREREG.md` is not edited, and no design choice, rule or threshold changes.
+
 ## Run
 
 ```bash

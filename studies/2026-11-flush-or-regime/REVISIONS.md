@@ -10,6 +10,7 @@ Follows the repo rule in [`RESEARCH_REVISIONS.md`](../../RESEARCH_REVISIONS.md).
 |---|---|---|---|---|---|---|
 | v1 | 2026-11-12 | n/a (first issue, tag `flush-or-regime-v1`) | n/a | First issue | n/a -> H1 inconclusive, H2 killed (K004), H3 unsupported (K003), **H4 REJECT, outcome #2 triggered**, H5 prior only | See RESULTS.md (D6 trailing multiples, H4 GICS-cluster run void) |
 | v2 | 2026-12-24 | Research desk check, relayed by Nigel | The H4 bootstrap did not impose the null, compared every draw with one fixed covariance matrix, and its "CR2" check was CR1 | H4 and its two robustness checks rerun with a null-imposed, studentised wild cluster bootstrap; BH rerun; outcome #2, README, RESULTS, FINDINGS, the 6 Nov addendum and exhibits 6 and 12 updated; `cr2_sandwich` renamed `cr1_sandwich`; `wild_cluster_bootstrap` docstring corrected | **H4 REJECT -> FAIL TO REJECT (unproven, not disproved)**; **outcome #2 triggered -> not triggered**. H1, H2, H3 and H5 unchanged | **D-H4-1**, below |
+| v3 | 2026-12-25 | Research desk check of every killed finding, relayed by Nigel | H2 and H3 were filed as killed by tests that could not have found a useful effect. H3's own kill rule was never triggered | `src/kill_power_check.py` and `kill_power_check.json` added; labels changed in RESULTS, README, FINDINGS, the 6 Nov addendum, the kill log and exhibits 9, 12 and 13. No published number, p-value or test changed. **The smallest effects that matter (3% net over 63 days; 5 points of R-squared) were chosen after the results were known** | **H2 killed (K004) -> INCONCLUSIVE. H3 unsupported (K003, filed as killed) -> INCONCLUSIVE.** Outcome #1 dead -> not triggered. H1, H4 and H5 unchanged | **D-v3-1**, below |
 
 ## v2 in numbers
 
@@ -34,6 +35,14 @@ The BH p-values of `H2_VR_q10` and `H2_VR_q21` move from 0.558 to 0.631 because 
 - **What v2 runs:** the same hypothesis, data, design, clusters, weights and 5% rule. The bootstrap now builds each draw with the 11 interactions set to zero and recomputes the CR1 covariance per draw. Draws go from 999 to 9,999, to cut simulation noise in p.
 - **Chosen after the v1 result was known.** The choice rests on the false-positive rate, not on the p-value: the replacement is the version that holds its 5% rate on this design, and a test in `tests/test_h4_inference.py` now checks that.
 - **Not fixed:** clustering is by name. If names in a layer share a surprise shock, the v2 test gives false alarms in about 22% of runs.
+
+## D-v3-1: the deviation (25 Dec 2026)
+
+- **H2, pre-registered:** variance ratio near 1 and no significant forward return means "seesaw is description only". That rule result is kept. The ledger verdict now follows the reading: 9 cases find a 3% effect 25% of the time.
+- **H3, pre-registered:** retract the crowding claim if valuation beats crowding in at least 4 of 7 selloffs. It did so in 3 of 6, so the rule never fired. v1 filed it as killed anyway.
+- **Direction:** both labels move toward "not known". Neither idea is supported.
+- **Reproduced before anything was changed.** Range -5.5% to +12.6% and chances of 25% (H2) and 32% to 70% (H3), from the study's own exhibits. All match the desk's figures.
+- **Later citations.** `studies/2026-12-capex-who-gets-paid/PREREG.md` cites H2 as "do not reliably reverse". That file is locked; a dated note is in that study's README.
 
 ## Does it touch anything else?
 

@@ -52,7 +52,10 @@ def main() -> int:
     killed = [t for t in L.tests if t["status"] == "KILLED"]
     lines = ["# Killed hypotheses", "", "| ID | Claim | Killed by | Date |", "|---|---|---|---|"]
     lines += [f"| {t['test_id']} | {t['description']} | {t['effect']} | 2026-11-28 |" for t in killed]
-    (OUT / "killed_hypotheses.md").write_text("\n".join(lines) + "\n")
+    kill_md = OUT / "killed_hypotheses.md"
+    old = kill_md.read_text() if kill_md.exists() else ""
+    cut = old.find("\n## Relabelled")        # hand-written notes below the table survive a rerun
+    kill_md.write_text("\n".join(lines) + "\n" + (old[cut:] if cut >= 0 else ""))
     (OUT / "run_summary.json").write_text(json.dumps(summary, indent=1, default=str))
     print(f"trials: {len(L.trials)}; tests: {len(L.tests)}; killed: {len(killed)}")
     return 0

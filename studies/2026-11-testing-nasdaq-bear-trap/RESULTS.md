@@ -1,11 +1,13 @@
-Version: v2, 2026-12-25
+Version: v3, 2026-12-25
 
 # Results — testing-nasdaq-bear-trap
 
-**v2 changes two labels, not a number.** The reclaim and retest rates were listed as Supported with no baseline. Set against the study's own simulated paths they are **prior only**: base rates, mostly what chance produces. See [`REVISIONS.md`](REVISIONS.md); v1 is in [`versions/v1/`](versions/v1/RESULTS.md).
+**v3 splits one label by index.** "No return edge after a reclaim" stays killed for the S&P 500 only. For the Nasdaq it is now **inconclusive**: 36 cases could only find an edge of about 11 points at 120 days. See [What the return tests rule out](#what-the-return-tests-rule-out-v3-25-dec-2026).
+
+**v2 changes two labels, not a number.** The reclaim and retest rates were listed as Supported with no baseline. Set against the study's own simulated paths they are **prior only**: base rates, mostly what chance produces. See [`REVISIONS.md`](REVISIONS.md); v1 is in [`versions/v1/`](versions/v1/RESULTS.md), v2 in [`versions/v2/`](versions/v2/RESULTS.md).
 
 Run: 2026-11-10
-Last updated: 2026-12-25 (v2: Tier 1 A, B and C results entered; reclaim and retest rates relabelled)
+Last updated: 2026-12-25 (v3: return edge split by index, Nasdaq now inconclusive)
 
 **Status (2026-12-01):** Study 1's historical tests are full-data and final (the 10 Nov 2026 run in [`docs/Study1_Bear_Trap_Full_Report.md`](docs/Study1_Bear_Trap_Full_Report.md); see the 2026-12-01 revision below). Only the live 2026 case is interim, open until 2027-05-04. The Tier 1 table below was filled in on 2026-12-25 (v2).
 
@@ -126,13 +128,34 @@ The Study 1 rows above were filed as interim. Study 1 was run on full data on 10
 | 287 | Retest of sweep low within 60 days; 72% (26 of 36 with data); 79% (53 of 67) (table 7.2; columns: Measure; Nasdaq 100; S&P 500) |
 | 298 | 120 days; +11.6%; +10.0%; +8.0%; 0.32; +3.7%; +3.6%; +4.4%; 0.46 (table 7.3; columns: Horizon; Nasdaq after reclaim; Nasdaq drawdown-matched; Nasdaq all days; Nasdaq p; S&P after reclaim; S&P drawdown-matched; S&P all days; S&P p) |
 
-Verdicts (full data; the two rate rows relabelled in v2):
+Verdicts (full data; the two rate rows relabelled in v2, the return row split in v3):
 
 | Test | Verdict |
 |---|---|
-| Forward returns after a reclaim beat drawdown-matched days | Killed: no forward-return edge (H0 not rejected at any of 36 tests) |
+| Forward returns after a reclaim beat drawdown-matched days, S&P 500 | **Killed**: edges of 2, 3 and 5 points at 20, 60 and 120 days are ruled out (H0 not rejected at any of 36 tests) |
+| Forward returns after a reclaim beat drawdown-matched days, Nasdaq | **Inconclusive** (v3; v2: Killed). H0 not rejected either, but 36 cases are too few to rule out a useful edge |
 | Broken lows are usually reclaimed within 10 days | **Prior only** (v1: Supported): 86% Nasdaq, 78% S&P. True as a base rate, but simulated paths with no support levels give 79% and 75% |
 | Reclaims are usually followed by a retest within 60 days | **Prior only** (v1: Supported): 72% Nasdaq, 79% S&P. Simulated paths give 65% and 64%; only the S&P is above chance, and that is fragile |
+
+## What the return tests rule out (v3, 25 Dec 2026)
+
+Descriptive, run after the results were known, by `src/kill_power_check.py` (output: `results/N01_power/kill_power_check.csv`). It re-runs no pre-registered test. **The smallest edges that matter (2, 3 and 5 points) were chosen after the results were known.** Gap = return after a reclaim minus the drawdown-matched average.
+
+| Index | Days | Gap | 90% range | Smallest edge that matters | Chance of finding it | Edge found 80% of the time | Ruled out? |
+|---|---|---|---|---|---|---|---|
+| S&P 500 (67 cases) | 20 | -0.2 | **-1.5 to +1.1** | 2 points | **82%** | 1.9 | Yes |
+| S&P 500 | 60 | +0.1 | **-1.8 to +2.1** | 3 points | **82%** | 2.9 | Yes |
+| S&P 500 | 120 | +0.1 | **-2.9 to +3.2** | 5 points | **85%** | 4.6 | Yes |
+| Nasdaq (36 cases) | 20 | -0.1 | -2.3 to +2.2 | 2 points | **43%** | 3.4 | No |
+| Nasdaq | 60 | -0.4 | -5.5 to +4.7 | 3 points | **25%** | 7.6 | No |
+| Nasdaq | 120 | +1.6 | **-5.9 to +9.0** | 5 points | **30%** | **11.2** | No |
+
+- **S&P 500: a real kill, for edges of this size.** Smaller edges are not ruled out.
+- **Nasdaq: unproven, not revived.** The gap is near zero, but the test would miss a 5-point edge at 120 days about 70% of the time.
+- **Overlap.** Cases close together share returns, so these ranges are somewhat too narrow. Resampling whole calendar years gives -3.4 to +4.0 for the S&P at 120 days, which still rules out 5 points, and -7.0 to +11.3 for the Nasdaq.
+
+Kill basis: ud-testing-nasdaq-bear-trap-reclaim-returns | smallest effect that matters 2, 3 and 5 points at 20, 60 and 120 days | 90% range -2.9 to +3.2 points at 120 days | chance of finding it 82%, 82% and 85%
+Kill basis: ud-testing-nasdaq-bear-trap-reclaim-nasdaq | smallest effect that matters 2, 3 and 5 points at 20, 60 and 120 days | 90% range -5.9 to +9.0 points at 120 days | chance of finding it 43%, 25% and 30%
 
 ## Live 2026 case: interim scoring (1 Dec 2026)
 

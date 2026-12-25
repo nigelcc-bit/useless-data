@@ -275,3 +275,45 @@ def test_quick_lookups_section_passes(tmp_path):
     p.write_text(p.read_text().replace(qf, bad), encoding="utf-8")
     errors, _ = run(root)
     assert any(e.startswith("quick-lookups/2026-11-26-beta / ud-beta-one") for e in errors)
+
+
+# --- kill basis (RESEARCH_PROTOCOL.md, rule 7) ---
+
+BASIS = ("Kill basis: ud-alpha-one | smallest effect that matters 3% | 90% range -1% to +1% "
+         "| chance of finding it 85%")
+
+
+def killed_repo(tmp_path, line="", run_date="2026-12-26", verdict="killed"):
+    f = finding(verdict=verdict).replace("run_date: 2026-11-20", f"run_date: {run_date}")
+    root = make_repo(tmp_path, section("2026-11-alpha", f))
+    with (root / "studies/2026-11-alpha/RESULTS.md").open("a", encoding="utf-8") as fh:
+        fh.write(line + "\n")
+    return run(root)
+
+
+def test_killed_without_kill_basis_fails(tmp_path):
+    errors, _ = killed_repo(tmp_path)
+    assert len(errors) == 1 and "Kill basis: ud-alpha-one" in errors[0]
+
+
+def test_killed_with_kill_basis_passes(tmp_path):
+    assert killed_repo(tmp_path, BASIS) == ([], [])
+
+
+def test_killed_with_fact_line_passes(tmp_path):
+    assert killed_repo(tmp_path, "Kill basis: ud-alpha-one | fact") == ([], [])
+
+
+def test_old_killed_finding_only_warns(tmp_path):
+    errors, warnings = killed_repo(tmp_path, run_date="2026-12-25")
+    assert errors == [] and len(warnings) == 1 and "Kill basis" in warnings[0]
+
+
+@pytest.mark.parametrize("line", ["Kill basis: ud-alpha-one-b | fact", "Kill basis: ud-alpha-one |"])
+def test_wrong_id_or_empty_kill_basis_fails(tmp_path, line):
+    errors, _ = killed_repo(tmp_path, line)
+    assert len(errors) == 1
+
+
+def test_other_verdicts_need_no_kill_basis(tmp_path):
+    assert killed_repo(tmp_path, verdict="inconclusive") == ([], [])
