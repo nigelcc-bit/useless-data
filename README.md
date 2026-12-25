@@ -41,9 +41,18 @@ flowchart LR
     EV -. "gates edits" .-> DB & TR & GB
     classDef here fill:#1f6feb,color:#ffffff,stroke:#0b3d91,stroke-width:3px
     class UD here
+    PCV502(["PCV-502<br/>overfitting checks"]) --> UD
+    JKS501(["JKS-501<br/>Fed surprises"]) -.-> UD
+    EDG503(["EDG-503<br/>SEC filings"]) -.-> UD
+    MCK101(["MCK-101<br/>slide decks"]) -.-> UD
+    WYC401(["WYC-401<br/>attack tests"]) -.-> UD
+    classDef cat fill:#fff3cd,color:#000000,stroke:#d39e00,stroke-width:2px
+    class PCV502,JKS501,EDG503,MCK101,WYC401 cat
 ```
 
 Solid arrows are data flowing one way. Dotted arrows are checks. Grok bots are a separate bot team in the Grok app; their roster is drafted in `octopus-evolve/bots/` and they only read.
+
+Yellow pills are outside open-source tools saved in an offline archive for this repo. A solid line is the main fit, a dotted line is an idea or support. None is wired in yet. What each codename is: [ATLAS toolbox](https://github.com/nigelcc-bit/octopus-brain/blob/main/ATLAS.md#toolbox).
 
 ### Who uses this repo
 
@@ -84,6 +93,7 @@ Solid arrows are data flowing one way. Dotted arrows are checks. Grok bots are a
 | [11-2026-growth-value-derating](studies/11-2026-growth-value-derating/) | Why did the S&P 500 Growth forward P/E fall below Value's? | **Complete, v2** (25 Dec 2026; re-read after the 21 Dec 2026 style rebalance): rising forward EPS explains 95.5% of the de-rating; index reshuffle 5.7% (killed); inflated estimates (B) now **inconclusive**, at 50% confidence: the pre-registered rule passed (cash conversion fell 21.1 points), but it cannot separate inflated earnings from heavy AI investment |
 | [11-2026-retail-vs-funds-ai-selloff](studies/11-2026-retail-vs-funds-ai-selloff/) | In AI-led Nasdaq selloffs, do funds lead and retail absorb, or does retail fear lead and funds amplify? | **Complete** (re-read mid-Dec 2026): H1 weak (retail adds 3x longs, cuts inverse); H2 inconclusive (same-week link only); H3 descriptive |
 | [crypto: 11-2026-quantum-exposed-supply](crypto-archives/studies/11-2026-quantum-exposed-supply/) | How much BTC is quantum-exposed, how has it changed since 2009, and how much is irreducible? | **In progress** (data phase): structural exposure 1.935M BTC passes its benchmark check; operational and total exposure blocked: the full-history query is over the BigQuery cap and awaits the owner's decision |
+| [2026-12-capex-who-gets-paid](studies/2026-12-capex-who-gets-paid/) | The day after Microsoft, Alphabet, Amazon or Meta raises its capex plan, do custom-chip stocks beat memory, compared with reports where plans did not change? | **Design stage**: pre-registration locked 22 Dec 2026, Revision 1 sets the mode to descriptive (the smallest effect it can detect is 4.5 points, over its 4.0 limit). No event-day return computed yet |
 
 ## Quick lookups
 
@@ -93,15 +103,24 @@ Solid arrows are data flowing one way. Dotted arrows are checks. Grok bots are a
 | 2026-11-26 | [thanksgiving-week-drawdown](quick-lookups/2026-11-26-thanksgiving-week-drawdown/) | Interim: seasonal edge weak; correction-year effect inconclusive; year-end scored 4 Jan 2027 |
 | 2026-11-27 | [token-pricing](quick-lookups/2026-11-27-token-pricing/) | Killed as pre-registered (45%); reviewer reading weak; forward test from 10 Jan 2027 |
 
+### December 2026
+
+| Date | Lookup | Verdict |
+|---|---|---|
+| 2026-12-14 | [oracle-funding-grade](quick-lookups/2026-12-14-oracle-funding-grade/) | Contradicted once (one event): the stock followed the earnings beat, not the weak funding numbers |
+| 2026-12-15 | [bank-bear-signal](quick-lookups/2026-12-15-bank-bear-signal/) | Weak (55%): six-month returns not worse, but further 10% falls more common (38.9% vs 22.2%); one episode live since 10 Dec 2026 |
+| 2026-12-18 | [nasdaq-death-cross](quick-lookups/2026-12-18-nasdaq-death-cross/) | v2: main test inconclusive (no gap found, but a 10-point gap would be caught only 29% of the time); live cross 15 Dec 2026, re-check 19 Jan 2027 |
+
 ## Scheduled re-checks
 
 | Date | What |
 |---|---|
-| 9 Dec 2026 | Fed path vs term premium: live check |
-| 18 Dec 2026 | Retail vs funds: re-read with JPM and Robinhood November data |
+| 9 Dec 2026 | Fed path vs term premium: live check. **Done**, recorded 14 Dec; no verdict changed |
+| 18 Dec 2026 | Retail vs funds: re-read with JPM and Robinhood November data. **Overdue**: not done as of 25 Dec, and its two findings are past their `valid_until` date |
 | 4 Jan 2027 | Thanksgiving lookup: score year-end |
 | 8 Jan 2027 | Growth vs Value: re-read after the 21 Dec style rebalance |
 | 10 Jan 2027 | Token pricing: forward test |
+| 19 Jan 2027 | Nasdaq death cross: re-check the 15 Dec 2026 cross |
 | 5 Feb / 4 May 2027 | Bear trap live case: 60-day and 120-day windows close |
 | 8 Feb / 24 Feb 2027 | Exhaustion model: live checks |
 | 15 Feb 2027 | Micron regime read: finding expires (spell length re-checked weekly until then) |
