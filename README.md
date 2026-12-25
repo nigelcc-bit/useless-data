@@ -91,7 +91,7 @@ Solid arrows are data flowing one way. Dotted arrows are checks. Grok bots are a
 |---|---|---|
 | 2026-11-25 | [mu-regime-read](quick-lookups/2026-11-25-mu-regime-read/) | Weak (see RESULT.md) |
 | 2026-11-26 | [thanksgiving-week-drawdown](quick-lookups/2026-11-26-thanksgiving-week-drawdown/) | Interim, v2: seasonal edge weak; whether it has faded now **inconclusive** (was killed); correction-year effect inconclusive; year-end scored 4 Jan 2027 |
-| 2026-11-27 | [token-pricing](quick-lookups/2026-11-27-token-pricing/) | Killed as pre-registered (45%); reviewer reading weak; forward test from 10 Jan 2027 |
+| 2026-11-27 | [token-pricing](quick-lookups/2026-11-27-token-pricing/) | v2: **inconclusive** (pre-registered rule said killed, but one test leg was met largely by construction); forward test from 10 Jan 2027 |
 
 ## Scheduled re-checks
 

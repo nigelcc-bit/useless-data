@@ -1,4 +1,8 @@
+Version: v2, 2026-12-25
+
 # Token pricing: crack in the AI revenue thesis, or Jevons?
+
+**v2 changes two labels, not a number or a rule.** The pre-registered verdict below stays on record as KILLED. **The reading is now INCONCLUSIVE**, because one kill leg was met largely by construction. Revenue per compute dollar becomes **prior only**. The forward test, due from 10 Jan 2027, is untouched and decides this. See [Reading](#reading-v2-25-dec-2026), [`REVISIONS.md`](REVISIONS.md) and the frozen [v1](versions/v1/RESULT.md).
 
 ```
 VERDICT: KILLED | confidence 45%
@@ -171,6 +175,23 @@ Read quarter on quarter, the C4 kill leg fails and the HOLDS leg ("falling") is 
 With the legs split, the pre-registered rule's "anything else" branch gives WEAK.
 
 **Conflict of interest.** Claude, which Anthropic makes, ran this study about Anthropic's pricing power. Both flaws pushed toward the verdict favourable to Anthropic (KILLED). That is why they are written up here in full and why a forward test with the corrected specs is pre-registered in `FORWARD_PREREG.md`.
+
+## Reading (v2, 25 Dec 2026)
+
+Judged from what was already in this file. Nothing was simulated or re-run.
+
+**The crack claim: INCONCLUSIVE (pre-registered rule: KILLED).**
+- The rule needs three kill legs. The mix leg was met largely by construction: a same-version index cannot see cuts that arrive as cheaper new models, which is how these cuts came. Meeting it says little.
+- The compute leg depends on the base quarter: up against Q1 2026, down 17% against Q2.
+- What still stands against a crack: spend outran price cuts in the latest 13 weeks (combined |e| 1.33).
+- The reviewer note above read this as WEAK. v2 uses INCONCLUSIVE, because a faulty test settles little in either direction.
+
+**Revenue per compute dollar: PRIOR ONLY (was killed).** There are **7 quarters** of data, below the 8 that protocol rule 6 needs (`data/c4_s1_quarterly_unit_economics.csv`). And the answer flips with the base quarter: 1.40 to 1.72 against Q1 2026, 2.08 to 1.72 against Q2.
+
+No smallest effect or range can be given: the fault is in the test design, not the sample size.
+
+Kill basis: ud-token-pricing-crack | smallest effect that matters n/a, one kill leg was met largely by construction | 90% range n/a | chance of finding it cannot be judged
+Kill basis: ud-token-pricing-revenue-per-compute | smallest effect that matters n/a, 7 quarters against a minimum of 8 | 90% range n/a | chance of finding it cannot be judged
 
 ## Forward test (pre-registered 2026-11-27)
 

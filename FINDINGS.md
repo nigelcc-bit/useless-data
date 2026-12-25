@@ -632,7 +632,7 @@ Status: interim | Run: 2026-12-25 | Source: quick-lookups/2026-11-26-thanksgivin
 
 ## quick-lookups/2026-11-27-token-pricing
 
-Status: complete | Run: 2026-11-27 | Source: quick-lookups/2026-11-27-token-pricing/RESULT.md
+Status: complete | Run: 2026-12-25 | Source: quick-lookups/2026-11-27-token-pricing/RESULT.md
 
 ```yaml
 - id: ud-token-pricing-crack
@@ -641,18 +641,20 @@ Status: complete | Run: 2026-11-27 | Source: quick-lookups/2026-11-27-token-pric
   region: US
   topic: ai-pricing
   hypothesis: Falling AI token prices are a crack in the AI revenue thesis, with business spending not keeping up as prices fall.
-  verdict: killed
-  finding: Not on the pre-registered tests, since spending still outran price cuts, but a reviewer found two test flaws favouring that result and reads it as weak.
+  verdict: inconclusive
+  finding: Changed from killed. One of the three tests was met largely by construction, so the result settles little. A corrected forward test starts 10 January 2027.
   key_stats:
     - "token prices down 43% and spend up 20% over the latest 13 weeks"
-    - "reviewer reading weak, about 55% confidence"
-  confidence: 45
+    - "price-sensitivity reading 1.33; a crack needs below 1"
+  confidence: null
   numbers:
     - "price -43%, volume +108%, spend +20%"
     - "latest 13 weeks"
-    - "Reviewer reading: WEAK, about 55% confidence."
+    - "(combined |e| 1.33)"
+    - "The forward test, due from 10 Jan 2027"
+    - "needs combined |e| < 1 for 8 consecutive weeks"
   source_file: quick-lookups/2026-11-27-token-pricing/RESULT.md
-  run_date: 2026-11-27
+  run_date: 2026-12-25
   valid_until: 2027-01-10
   owner: fx-115
   links_to: [ud-token-pricing-anthropic-elasticity, ud-token-pricing-mix, ud-token-pricing-revenue-per-compute]
@@ -724,18 +726,18 @@ Status: complete | Run: 2026-11-27 | Source: quick-lookups/2026-11-27-token-pric
   region: US
   topic: ai-pricing
   hypothesis: Anthropic's revenue per dollar of compute is falling.
-  verdict: killed
-  finding: Not versus the start of 2026, but revenue per compute dollar fell 17% in the latest quarter, from 2.08 to 1.72, which the reviewer counts as falling.
+  verdict: prior-only
+  finding: Changed from killed. Only 7 quarters exist, and the answer depends on the starting one. Up against early 2026, down 17% against the quarter before.
   key_stats:
     - "revenue per compute dollar of 1.40 in Q1 2026, 2.08 in Q2 and 1.72 in Q3"
-    - "compute margin proxy down 10.1 points in the latest quarter"
+    - "7 quarters of data, 8 needed for a test"
   confidence: null
   numbers:
     - "**1.40** (Q1 2026), **2.08** (Q2), **1.72** (Q3)"
     - "revenue per compute dollar fell **17%**, from **2.08** to **1.72**"
-    - "the compute margin proxy fell **10.1pp**"
+    - "There are **7 quarters** of data, below the 8 that protocol rule 6 needs"
   source_file: quick-lookups/2026-11-27-token-pricing/RESULT.md
-  run_date: 2026-11-27
+  run_date: 2026-12-25
   valid_until: null
   owner: fx-115
   links_to: [ud-token-pricing-crack]
