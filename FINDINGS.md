@@ -1071,15 +1071,21 @@ Status: complete | Run: 2026-12-25 | Source: RESULT.md
   region: US
   topic: equities
   hypothesis: Death crosses with a rising 200-day average are followed by higher six-month returns than those with a falling one.
-  verdict: killed
-  finding: No, the rising group did worse, 10.9% against 14.7% over six months, and the gap is within noise.
+  verdict: inconclusive
+  finding: Changed from killed. The rising group did worse, but 17 against 8 cases could only find a gap near 20 points.
   key_stats:
     - "six-month return 10.9% with a rising average, 14.7% with a falling one"
+    - "gap likely between -20.0 and +12.5 points"
+    - "a 5-point gap would be found 15% of the time"
   confidence: null
   numbers:
     - "126d mean +10.9% rising vs +14.7% falling"
+    - "**90% range: -20.0 to +12.5 points** (17 against 8 cases)"
+    - "17 against 8 cases could only find a gap near 20 points"
+    - "smallest effect that matters 5 points over six months"
+    - "chance of finding it 15%"
   source_file: quick-lookups/2026-12-18-nasdaq-death-cross/RESULT.md
-  run_date: 2026-12-17
+  run_date: 2026-12-25
   valid_until: null
   owner: fx-115
   links_to: [ud-nasdaq-death-cross-vs-matched]

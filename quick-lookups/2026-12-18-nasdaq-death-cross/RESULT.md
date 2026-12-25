@@ -1,8 +1,10 @@
-Version: v2, 2026-12-25
+Version: v3, 2026-12-25
 
 # Nasdaq death cross vs drawdown-matched days (result)
 
-**v2 changes the reading of P2, not a number or a test.** The pre-registered label stays SUPPORTED. The reading is now **INCONCLUSIVE**, because the test would flag a true one-year gap of 10 points only about 29% of the time. See [`REVISIONS.md`](REVISIONS.md); v1 is in [`versions/v1/`](versions/v1/RESULT.md).
+**v3 changes the ledger label of P3 (rising 200-day average), not a number or a test.** It goes from killed to **inconclusive**: 17 against 8 cases could only find a gap near 20 points. See [P3: could the test have found it?](#p3-could-the-test-have-found-it-v3-25-dec-2026).
+
+**v2 changes the reading of P2, not a number or a test.** The pre-registered label stays SUPPORTED. The reading is now **INCONCLUSIVE**, because the test would flag a true one-year gap of 10 points only about 29% of the time. See [`REVISIONS.md`](REVISIONS.md); v1 is in [`versions/v1/`](versions/v1/RESULT.md), v2 in [`versions/v2/`](versions/v2/RESULT.md).
 
 Run 17 Dec 2026, data to the 16 Dec 2026 close.
 - **Pre-registration:** [`PREREG.md`](PREREG.md), hash-locked in `121b48a` before any forward return was computed, plus one dated deviation (D1).
@@ -26,6 +28,7 @@ Variants counted: 4 event sets (NDX/Composite x whipsaw filter 0/21), 4 horizons
 ```
 P3 (bulls' conditional, rising 200-day): direction OPPOSITE to expected; not significant | n = 25 (17 rising, 8 falling)
 126d mean +10.9% rising vs +14.7% falling; difference -3.75 pts, permutation p 0.690, BH p 0.845
+reading (v3): INCONCLUSIVE. 90% range -20.0 to +12.5 pts; a 5-point gap would be found about 15% of the time
 ```
 
 ```
@@ -77,6 +80,17 @@ With blocks of 252 sessions instead of 20, the false-alarm rate is 0.8% and dete
 
 - **Limits of the check:** a simulated path replaces the six NDX P2 p-values in the 20-test family. The other 14 are held at their published values, because the paths carry no Composite or fed-funds series.
 - **Files:** `outputs/power_detection.csv`, `outputs/power_range90.csv`, `outputs/power_paths.csv`, `outputs/power_check.json`.
+
+## P3: could the test have found it? (v3, 25 Dec 2026)
+
+Descriptive, run after the result was known, by [`kill_power_check.py`](kill_power_check.py) (output: `outputs/kill_power_check.json`). It re-runs no pre-registered test. **The smallest effect that matters was chosen after the result was known.**
+
+- **Smallest effect that matters:** the rising group doing better by **5 points** over 126 sessions.
+- **Gap found:** -3.75 points, the wrong way. **90% range: -20.0 to +12.5 points** (17 against 8 cases).
+- **Chance of finding it:** **15%**. A gap of 10 points would be found 35% of the time, and it takes a gap near **20 points** to be found 80% of the time.
+- **Reading: INCONCLUSIVE.** The bulls' conditional is unproven, not revived: the point estimate still goes against it.
+
+Kill basis: ud-nasdaq-death-cross-rising-200 | smallest effect that matters 5 points over six months | 90% range -20.0 to +12.5 points | chance of finding it 15%
 
 ## Published claims vs our numbers
 
