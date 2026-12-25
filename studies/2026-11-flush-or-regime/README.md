@@ -2,7 +2,7 @@
 
 A pre-registered study of whether the November 2026 selloff in the AI supply chain was a **positioning flush** (crowded names sold, then bought back) or a **regime change** (the market moving the AI profit pool away from suppliers and toward the companies paying for the buildout).
 
-**Status:** **Complete, v2** (24 Dec 2026; v1 is tagged `flush-or-regime-v1` and frozen in [`versions/v1/`](versions/v1/), changes in [`REVISIONS.md`](REVISIONS.md)). H2 killed (**K004**); H3 unsupported (**K003**); H4 does **not** reject after its test was corrected (p=0.17, low power: a rotation is unproven, not disproved); H5 **PRIOR ONLY** (OOS N=4); P7 FDR/exhibits done. Study pin **2026-11-05**. Nothing in this README is a trading recommendation.
+**Status:** **Complete, v3** (25 Dec 2026; v1 is tagged `flush-or-regime-v1`; v1 and v2 are frozen in [`versions/`](versions/), changes in [`REVISIONS.md`](REVISIONS.md)). H2 and H3 **inconclusive** (v3; both were filed as killed, but their tests would usually miss a useful effect); H4 does **not** reject after its test was corrected (p=0.17, low power: a rotation is unproven, not disproved); H5 **PRIOR ONLY** (OOS N=4); P7 FDR/exhibits done. Study pin **2026-11-05**. Nothing in this README is a trading recommendation.
 
 Governing rules: repository root [`RESEARCH_PROTOCOL.md`](../../RESEARCH_PROTOCOL.md).
 
@@ -95,24 +95,24 @@ See [`RESEARCH_PROTOCOL.md`](../../RESEARCH_PROTOCOL.md). This study’s ledger 
 
 ## 5. Final results
 
-Study as-of pin: **2026-11-05**. Current version: **v2**, 2026-12-24. Full table: [`RESULTS.md`](RESULTS.md). Kill log: [`outputs/killed_hypotheses.md`](outputs/killed_hypotheses.md). Addendum: [`docs/addendum_6nov_calls.md`](docs/addendum_6nov_calls.md). Exhibits: `outputs/exhibits/fig01_*.png` … `fig14_*.png`.
+Study as-of pin: **2026-11-05**. Current version: **v3**, 2026-12-25. Full table: [`RESULTS.md`](RESULTS.md). Kill log: [`outputs/killed_hypotheses.md`](outputs/killed_hypotheses.md). Addendum: [`docs/addendum_6nov_calls.md`](docs/addendum_6nov_calls.md). Exhibits: `outputs/exhibits/fig01_*.png` … `fig14_*.png`.
 
 ### Outcomes scorecard
 
 | # | Outcome | Status |
 |---|---|---|
-| 1 | H2+H5 hold, L(5)>0 → flush / patience | **Dead** (K004; H5 PRIOR ONLY) |
+| 1 | H2+H5 hold, L(5)>0 → flush / patience | **Not triggered** (v3; v2 said dead). H2 unproven; H5 PRIOR ONLY |
 | 2 | H4 rejects + layer dominates Nov → profit pool to builders | **Not triggered** (v2; v1 said triggered) |
 | 3 | H1 semis worse than S&P → Call 5 does not apply | **Inconclusive** (H1b 40%; K002) |
-| 4 | H3 valuation dominates → retract crowding | **Not triggered**; crowding unsupported (K003) |
+| 4 | H3 valuation dominates → retract crowding | **Not triggered**; crowding unproven (v3; was unsupported, K003) |
 
 ### Hypotheses
 
 | ID | Decision |
 |---|---|
 | H1 / H1b | Call 5 does not transfer (K002). Deep-DD continuation **inconclusive** (SOX 40%). |
-| H2 | **K004** — seesaw is description, not a mean-reverting factor. |
-| H3 | **K003 / UNSUPPORTED** — neither crowding nor valuation wins within layers. |
+| H2 | **Inconclusive** (v3; was killed, K004). 9 cases, 90% range -5.5% to +12.6% over 63 days; a 3% effect would be found 25% of the time. |
+| H3 | **Inconclusive** (v3; was unsupported, K003). The kill rule was not triggered; a 5-point crowding effect would be found 32% to 70% of the time in any one selloff. |
 | H4 | **FAIL TO REJECT** stability (v2: p=0.17, BH 0.63; v1 said reject). One regime under the pre-registered rule. Unproven, not disproved: the test would find a rotation of the estimated size only about 35% of the time. |
 | H5 | **PRIOR ONLY** (OOS N=4). Monitor ships; untested. |
 
@@ -129,8 +129,8 @@ ETF 5 Nov: SOXX **−12.15%**, SPY **−4.41%**, QQQ **−6.49%**, SMH **−11.2
 | Call | Status |
 |---|---|
 | 1. Election = accelerant | Untested |
-| 2. Seesaw returned | Direction yes; **not a factor (K004)**; outcome #2 not triggered (v2) |
-| 3. Crowding not valuation | **K003** |
+| 2. Seesaw returned | Direction yes; **as a predictor, unproven** (v3; was K004); outcome #2 not triggered (v2) |
+| 3. Crowding not valuation | **Unproven** (v3; was K003) |
 | 4. Funding / policy channel | H4 does not reject (v2); funding-dominates-Oct **no**; a rotation in layer composition is unproven |
 | 5. First-shock bounce base rate | **Does not apply to semis** |
 | 6. Midterm fee paid | Descriptive only |
@@ -148,6 +148,7 @@ Snapshot through **2026-11-10** (`data/processed/monitor_snapshots/`). Study pin
 - **Survivorship.** The universe is today's names. Many did not exist in early episodes (E1 has 33 listed names of 45). Counts per episode are printed rather than corrected.
 - **Judgment inputs.** Layer assignment, AI-exposure scores and episode dates are judgment calls, several made after outcomes were known. They are tagged and tested with and without.
 - **Trailing, not forward, valuation.** No point-in-time consensus source was available.
+- **H2 and H3 power.** 9 see-saw cases, and 28 to 36 stocks per selloff, are too few to rule out useful effects (`kill_power_check.json`).
 - **H4 power.** The corrected H4 test finds a rotation of the estimated size only about 35% of the time, and gives false alarms in about 22% of runs if names in a layer share a surprise shock (`h4_size_power.json`).
 - **Merger contamination.** MRVL's all-stock deal for LITE (around 2 Nov 2026) makes LITE's later returns partly a merger spread. A dummy is applied and a without-LITE sensitivity is logged.
 

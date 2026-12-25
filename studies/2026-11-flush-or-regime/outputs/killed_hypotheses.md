@@ -9,6 +9,15 @@ Equal in status to the findings. A project that kills nothing has learned nothin
 | K003 | Call 3 (crowding, not valuation) in multivariate H3 panel | P4 H3 primary | 2026-11-11 | **Call 3 (crowding, not valuation) not supported in multivariate panel; univariate crowding association (adj R² 0.37 E6, 0.23 E7) is absorbed by layer dummies.** Falsifier not triggered (val beats crowding 3/6 counted). Crowding incremental adj-R² ≤ 0 in 5/6 counted episodes; wild-bootstrap p 0.26–0.90 in E3–E7. Decision: **H3 UNSUPPORTED** — neither crowding nor valuation adds explanatory power within layers. |
 | K004 | Builder-supplier spread is a mean-reverting factor (H2) | P5 H2 hetero-robust VR + forwards | 2026-11-12 | **Killed by:** hetero-robust VR non-reject at all q, Chow–Denning p=0.45; pooled de-clustered forward spread returns not significant (N=9). Seesaw is description, not signal. **PRIOR (not a finding):** 63d point estimate +3.5% net, 7/9 positive — logged under Priors; do not cite as evidence. |
 
+## Relabelled inconclusive (v3, 2026-12-25)
+
+K003 and K004 stay in the table above as first logged, but **neither is a kill any more**. Both ideas are unproven, not revived. See `REVISIONS.md`.
+
+| ID | Why it is not a kill |
+|---|---|
+| K003 | The kill rule was not triggered (3 of 6; it needed 4). In any one selloff the test finds a 5-point crowding effect 32% to 70% of the time |
+| K004 | 9 cases. 90% range -5.5% to +12.6% over 63 days; a 3% effect would be found 25% of the time |
+
 ## Withdrawn findings
 
 | ID | Finding | Withdrawn by | Date | Note |

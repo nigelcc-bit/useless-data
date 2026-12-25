@@ -355,7 +355,7 @@ def make_exhibits() -> list[Path]:
     )
     ax.axhline(0, color=DARK, lw=0.8)
     ax.set_ylabel("Mean net forward spread (%)")
-    _style(ax, "H2 pooled fwd spread net 30bp (N=9; K004)", "event study")
+    _style(ax, "H2 pooled fwd spread net 30bp (N=9; inconclusive)", "event study")
     save(fig, "fig09_h2_forward.png")
 
     # 10. H2 event z path sample year
@@ -394,13 +394,13 @@ def make_exhibits() -> list[Path]:
     fig, ax = plt.subplots(figsize=(8, 3.5))
     ax.axis("off")
     rows = [
-        ("#1 flush/patience (H2+H5)", "DEAD — H2 K004; H5 PRIOR ONLY"),
+        ("#1 flush/patience (H2+H5)", "NOT TRIGGERED (H2 unproven; H5 prior)"),
         (
             "#2 profit pool to builders (H4)",
             "TRIGGERED" if h4["rotation"]["outcome_2_triggered"] else "NOT TRIGGERED (unproven, low power)",
         ),
         ("#3 Call 5 does not apply (H1)", "INCONCLUSIVE (H1b 40%)"),
-        ("#4 valuation dominates (H3)", "NOT TRIGGERED; crowding unsupported"),
+        ("#4 valuation dominates (H3)", "NOT TRIGGERED; crowding unproven"),
     ]
     for i, (a, b) in enumerate(rows):
         ax.text(0.02, 0.85 - i * 0.22, a, fontsize=11, color=DARK, fontweight="bold")
@@ -414,8 +414,8 @@ def make_exhibits() -> list[Path]:
     kills = [
         ("K001", "Call 3 magnitudes / supplier EW"),
         ("K002", "Call 5 transfers to semis"),
-        ("K003", "Crowding-not-valuation (H3)"),
-        ("K004", "Seesaw is a mean-reverting factor (H2)"),
+        ("K003", "Crowding-not-valuation (H3): now inconclusive"),
+        ("K004", "Seesaw is a mean-reverting factor (H2): now inconclusive"),
     ]
     for i, (k, t) in enumerate(kills):
         ax.text(0.05, 0.8 - i * 0.2, k, fontsize=12, color=ORANGE, fontweight="bold")

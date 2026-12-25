@@ -44,7 +44,7 @@ Status: complete | Run: 2026-11-25 | Source: quick-lookups/2026-11-25-mu-regime-
 
 ## studies/2026-11-flush-or-regime
 
-Status: complete | Run: 2026-12-24 | Source: RESULTS.md
+Status: complete | Run: 2026-12-25 | Source: RESULTS.md
 
 ```yaml
 - id: ud-flush-or-regime-h4-driver-rotation
@@ -77,19 +77,20 @@ Status: complete | Run: 2026-12-24 | Source: RESULTS.md
   region: US
   topic: ai-supply-chain
   hypothesis: After a sharp split between AI chip suppliers and big-tech buyers, the gap snaps back, so extremes predict a rebound.
-  verdict: killed
-  finding: After sharp splits between chip suppliers and big-tech buyers, the gap did not reliably snap back. The see-saw describes the past but does not predict.
+  verdict: inconclusive
+  finding: Changed from killed. Nine past cases are too few to tell. After sharp splits the gap might snap back by a useful amount, or not at all.
   key_stats:
-    - "no reliable snap-back at 5, 21 or 63 trading days after costs"
+    - "average 63-day return +3.5% net, 90% range -5.5% to +12.6%"
+    - "a 3% effect would be found 25% of the time"
     - "only 9 usable past cases"
   confidence: null
   numbers:
-    - "CD p=0.45 (BH 0.73)"
-    - "fwd NW p 0.30–0.76"
-    - "net of 30bp at 5/21/63"
-    - "pooled N=**9**"
+    - "+3.5% on average (9 cases, 7 positive)"
+    - "| 90% range | **-5.5% to +12.6%** |"
+    - "| Chance of finding a 3% effect | **25%** |"
+    - "| Net 63-day return after a sharp split |"
   source_file: studies/2026-11-flush-or-regime/RESULTS.md
-  run_date: 2026-11-12
+  run_date: 2026-12-25
   valid_until: null
   owner: fx-115
   links_to: [ud-flush-or-regime-h5-trough-signal]
@@ -100,17 +101,20 @@ Status: complete | Run: 2026-12-24 | Source: RESULTS.md
   region: US
   topic: ai-supply-chain
   hypothesis: Crowded positioning, more than valuation, explains which AI stocks fall most in a selloff.
-  verdict: killed
-  finding: Neither crowded positioning nor valuation explained which AI stocks fell most once each company's place in the supply chain was known.
+  verdict: inconclusive
+  finding: Changed from killed. The study's own kill rule was not triggered, and each selloff has too few stocks to settle whether crowding matters.
   key_stats:
-    - "crowding added nothing in 5 of 6 selloffs"
+    - "valuation beat crowding in 3 of 6 selloffs; the kill rule needed 4"
+    - "a 5-point crowding effect would be found 32% to 70% of the time"
+    - "pooled test, added afterwards, shows nothing: p-value 0.85"
   confidence: null
   numbers:
-    - "Falsifier not triggered (3/6)"
-    - "crowding incr ≤0 in 5/6"
-    - "adj R² 0.37 E6, 0.23 E7"
+    - "It needed valuation to beat crowding in 4 of 7 selloffs. Valuation won 3 of the 6 counted."
+    - "5 more points of the differences between stocks explained"
+    - "chance of finding it 32% to 70% in any one selloff"
+    - "shows nothing (p 0.85)"
   source_file: studies/2026-11-flush-or-regime/RESULTS.md
-  run_date: 2026-11-12
+  run_date: 2026-12-25
   valid_until: null
   owner: fx-115
   links_to: [ud-flush-or-regime-h4-driver-rotation]
