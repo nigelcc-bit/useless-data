@@ -10,7 +10,7 @@ Tests available in `octopus/tests_registry.py` when this was written: `breakeven
 
 ## Study 4 (11-2026-fed-path-vs-term-premium)
 
-- **Trigger 4 / P1 ("P1 is term-premium-led", NOTE.md line 171): not exported, by instruction.** It is a one-day live check on 9 Dec 2026 run by `src/live_p1.py`. Exporting it would also need a test for the D1 share (|dTP| / (|dTP| + |dRNY|) above 0.5 with the same sign as the yield change on one date) and an ACM risk-neutral yield indicator, neither of which exists.
+- **Trigger 4 / P1 ("P1 is term-premium-led", NOTE.md line 175): not exported, by instruction.** It is a one-day live check on 9 Dec 2026 run by `src/live_p1.py`. Exporting it would also need a test for the D1 share (|dTP| / (|dTP| + |dRNY|) above 0.5 with the same sign as the yield change on one date) and an ACM risk-neutral yield indicator, neither of which exists.
 - **Seed metadata differs.** The seeds in `octopus-brain/config/hypotheses/` use `frozen_commit: 596af1d`, `frozen_date: 2026-11-20`. 596af1d is the pre-registration commit and does not contain the triggers. The exports use the first commit of each claim's wording in NOTE.md (`git log --follow`): 42bb9e6 for T1 and T3, c117d73 for T2 (trigger 2 was changed from a percentile-level rule to the +50bp rule there). Both commits are dated 2026-11-19 (UTC). Once octopus-brain loads these exports, the seeds can be deleted there.
 
 ## Other studies

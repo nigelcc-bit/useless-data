@@ -186,7 +186,7 @@ Status: complete | Run: 2026-12-25 | Source: RESULTS.md
 
 ## studies/11-2026-fed-path-vs-term-premium
 
-Status: complete | Run: 2026-11-19 | Source: RESULTS.md
+Status: complete | Run: 2026-12-25 | Source: RESULTS.md
 
 ```yaml
 - id: ud-fed-path-vs-term-premium-h1-path-driven
@@ -195,19 +195,18 @@ Status: complete | Run: 2026-11-19 | Source: RESULTS.md
   region: US
   topic: rates
   hypothesis: The extra pay investors demand for holding long bonds, the term premium, accounts for more than half of the 2026 rise in the 10-year Treasury yield.
-  verdict: killed
-  finding: Most of the 2026 rise in the ten-year Treasury yield came from expected Fed rate moves, not from extra pay for holding long bonds.
+  verdict: inconclusive
+  finding: Changed from killed. Both models put the term premium under half of the rise, one by only 3.1 basis points, and the models disagree by far more.
   key_stats:
-    - "main model: yield up 86.6 basis points, term premium down 2.4"
-    - "second model: term premium up 41.5, still under half the rise"
+    - "main model: -3% of the rise, second model: 46.5%"
+    - "second model misses half by 3.1 basis points, the models differ by 44"
   confidence: null
   numbers:
-    - "2026 windows end 2026-11-13"
-    - "ACM: Δy10 +86.6, ΔRNY10 +89.0, ΔTP10 -2.4"
-    - "KW: Δy10 +89.3, ΔRNY10 +47.8, ΔTP10 +41.5"
-    - "Both below 0.5."
+    - "| ACM (main) | +86.6bp | -2.4bp | **-3%** | 45.7bp |"
+    - "| Kim-Wright (second) | +89.3bp | +41.5bp | **46.5%** | **3.1bp** |"
+    - "But they differ by **44bp**"
   source_file: studies/11-2026-fed-path-vs-term-premium/RESULTS.md
-  run_date: 2026-11-19
+  run_date: 2026-12-25
   valid_until: null
   owner: fx-115
   links_to: [ud-fed-path-vs-term-premium-tp-level]
@@ -260,18 +259,20 @@ Status: complete | Run: 2026-11-19 | Source: RESULTS.md
   region: US
   topic: rates
   hypothesis: Oil prices drove the term premium in 2026.
-  verdict: killed
-  finding: Under the main model, oil prices did not reliably move the term premium in 2026. A second model disagrees, so the link is unproven.
+  verdict: inconclusive
+  finding: Changed from killed. The two models disagree. The main one cannot rule out a useful oil effect, and the second finds one. The link is unproven.
   key_stats:
-    - "main model test score 1.47, below the 2 needed"
-    - "second model test score 3.22"
+    - "main model slope 16.4, 90% range -2.0 to +34.9"
+    - "second model slope 21.7, 90% range 10.6 to 32.8"
+    - "an effect of 20 would be found 56% of the time in the main model"
   confidence: null
   numbers:
-    - "t < 2; fails BH"
-    - "(2026-only sample): t 1.47, p 0.071"
-    - "β 21.7, **t 3.22**"
+    - "| Oil, H4a | ACM (main) | 16.4 | **-2.0 to +34.9** | 20bp per unit of log oil"
+    - "| Oil, H4a | Kim-Wright (second) | 21.7 | **10.6 to 32.8** |"
+    - "| Test | Model | Slope | 90% range |"
+    - "chance of finding it 56% main model"
   source_file: studies/11-2026-fed-path-vs-term-premium/RESULTS.md
-  run_date: 2026-11-19
+  run_date: 2026-12-25
   valid_until: null
   owner: fx-115
   links_to: []
@@ -282,18 +283,18 @@ Status: complete | Run: 2026-11-19 | Source: RESULTS.md
   region: US
   topic: rates
   hypothesis: On Fed decision days, the term premium responds to policy news in the 2-year yield.
-  verdict: killed
-  finding: On Fed decision days the term premium barely moved with policy news under the main model. A second model disagrees. December live check recorded, one fragile observation, verdict unchanged.
+  verdict: inconclusive
+  finding: Changed from killed. On Fed decision days the main model shows almost no term premium response, and a second model shows a clear one.
   key_stats:
-    - "main model slope 0.042, close to zero"
-    - "second model slope 0.325"
+    - "main model slope 0.04, 90% range -0.10 to +0.19"
+    - "second model slope 0.33, 90% range 0.28 to 0.37"
   confidence: null
   numbers:
-    - "β = **0.042**"
-    - "t 0.48, R² 0.002"
-    - "β **0.325**, **t 12.9**"
+    - "| Fed days, H5a | ACM (main) | 0.04 | **-0.10 to +0.19** |"
+    - "| Fed days, H5a | Kim-Wright (second) | 0.33 | **0.28 to 0.37** |"
+    - "| Test | Model | Slope | 90% range |"
   source_file: studies/11-2026-fed-path-vs-term-premium/RESULTS.md
-  run_date: 2026-11-19
+  run_date: 2026-12-25
   valid_until: null
   owner: fx-115
   links_to: []

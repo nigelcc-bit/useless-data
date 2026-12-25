@@ -87,7 +87,9 @@ def main() -> pd.DataFrame:
 
     lines = ["# Killed hypotheses", "", "| ID | Claim | Killed by | Date |", "|---|---|---|---|"]
     lines += [f"| {k} | {c} | {why} | {d} |" for k, c, why, d in kills]
-    KILLED_MD.write_text("\n".join(lines) + "\n")
+    old = KILLED_MD.read_text() if KILLED_MD.exists() else ""
+    cut = old.find("\n## Relabelled")        # hand-written notes below the table survive a rerun
+    KILLED_MD.write_text("\n".join(lines) + "\n" + (old[cut:] if cut >= 0 else ""))
 
     out = bh.assign(status=[rows[latest[t]]["status"] for t in FAMILY])
     log_run("src/fdr.py", {"family": FAMILY, "q": Q}, {t: {"raw_p": out.loc[t, "raw_p"], "bh_p": out.loc[t, "bh_p"],
