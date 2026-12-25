@@ -409,7 +409,7 @@ def t_fit(y, x, iters=500):
         b, s2, nu = b_new, s2_new, nu_new
     delta = e ** 2 / s2
     w = (nu + 1) / (nu - 2 + delta)
-    cov = s2 * np.linalg.inv(X.T @ np.diag(w) @ X)
+    cov = s2 * np.linalg.inv(X.T @ np.diag(w) @ X) * (nu + 3) / (nu + 1)  # factor added in v3, 25 Dec 2026; results.json and trials.csv still hold the v2 values
     se = np.sqrt(np.diag(cov))
     llt = ll(nu, e, s2)
     lln = np.sum(stats.norm.logpdf(y - X @ np.linalg.lstsq(X, y, rcond=None)[0], scale=np.std(y - X @ np.linalg.lstsq(X, y, rcond=None)[0])))

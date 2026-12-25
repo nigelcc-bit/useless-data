@@ -1,6 +1,8 @@
-Version: v2, 2026-12-25
+Version: v3, 2026-12-25
 
 # Token pricing: crack in the AI revenue thesis, or Jevons?
+
+**v3 corrects two fat-tail p-values and changes no verdict.** The formula left out a factor: 0.055 becomes 0.056 and 0.090 becomes 0.163. See [`REVISIONS.md`](REVISIONS.md) and the frozen [v2](versions/v2/RESULT.md).
 
 **v2 changes two labels, not a number or a rule.** The pre-registered verdict below stays on record as KILLED. **The reading is now INCONCLUSIVE**, because one kill leg was met largely by construction. Revenue per compute dollar becomes **prior only**. The forward test, due from 10 Jan 2027, is untouched and decides this. See [Reading](#reading-v2-25-dec-2026), [`REVISIONS.md`](REVISIONS.md) and the frozen [v1](versions/v1/RESULT.md).
 
@@ -30,7 +32,7 @@ Conflict of interest: this study is about Anthropic's pricing power and was run 
 | Same, OpenAI only | **\|e\| = 1.76** | |
 | Mix vs like-for-like since the 1 Mar 2026 peak (same model version, chain Fisher) | Covered-model price **-70%**. Like-for-like **+2%**, so **mix = 102%** of the fall | Mix >= 50%. **Kill leg met** |
 | Same, successors linked by tier (**exploratory**) | Like-for-like **-65%**: **87%** of the fall (Anthropic **108%**, OpenAI **38%**) | Would fail the kill leg |
-| Anthropic share vs ln(relative price), 4-week | **-13.4pp per log point**. Newey-West p **0.093**; block-bootstrap 90% CI **[-26.8, +2.1]**; t-fit p 0.055; **n = 23, effective n = 5.8** | Hypothesis "share does not respond" **survives** (not significant at 5% in either fit). Under `RESEARCH_PROTOCOL.md` rule 6 (N < 8) this is a **prior only**, not a test |
+| Anthropic share vs ln(relative price), 4-week | **-13.4pp per log point**. Newey-West p **0.093**; block-bootstrap 90% CI **[-26.8, +2.1]**; t-fit p 0.056; **n = 23, effective n = 5.8** | Hypothesis "share does not respond" **survives** (not significant at 5% in either fit). Under `RESEARCH_PROTOCOL.md` rule 6 (N < 8) this is a **prior only**, not a test |
 | Gross margin | **Not reported**: the 424B4 no longer presents cost of revenue or gross profit | Logged limitation |
 | Compute margin (proxy: revenue minus compute and infrastructure, over revenue) | **28.4%** (Q1 2026), **51.9%** (Q2), **41.8%** (Q3) | Q3 vs Q1: stable or rising. **Kill leg met** |
 | Revenue per compute dollar | **1.40** (Q1 2026), **2.08** (Q2), **1.72** (Q3) | Q3 vs Q1: stable or rising. **Kill leg met** |
@@ -90,7 +92,7 @@ It is not consistent with spend still rising faster than prices fall (C1).
 - **The crack reading in C1:** zero qualifying windows (needs >= 8 consecutive weeks of |e| < 1 with the price falling; longest run 0).
 - **The HOLDS rule:** none of its three conditions is met.
 - **C3's kill rule** ("negative and significant in both fits") was **not** met, so the hypothesis "share does not respond to relative price" survives. Two caveats:
-  - The slope is negative, with p = 0.09 (Newey-West) and 0.055 (t-fit), on an effective n of only **5.8**.
+  - The slope is negative, with p = 0.09 (Newey-West) and 0.056 (t-fit), on an effective n of only **5.8**.
   - In first differences the slope is -6.0 (p 0.53). tail-audit labels that variant WEAK (the coefficient moves 50% under the t-fit; nu = 2.9).
 - **The brief's "-41% from the March 2026 peak" does not reproduce on current-vintage data.** Ramp's combined blended price went from **$1.16** (7 days to 1 Mar) to **$0.45** (7 days to 15 Nov), **-61%**. The brief's figure may come from an earlier vintage.
 - **The example share jumps** (51.3% to 60.5%, 53.2% to 49.3%) do not appear in the current-vintage weekly data. Scored by size against the weekly noise in Anthropic's share (SD 4.35pp, or 2.56pp in 2026):
@@ -125,6 +127,7 @@ Caveats on the revision check:
 - **"Compute and infrastructure" is not cost of revenue.** It includes research, model training and internal usage, so the proxy margin is not comparable to a software gross margin.
 - **Realised elasticity is not causal.** New models shift demand at the same time as prices change.
 - **C3 has a spurious-regression risk:** both series trend. Residual autocorrelation is 0.60, hence effective n 5.8.
+- **The t-fit p-values are still rough.** They assume equally noisy, independent observations. The levels residuals are serially correlated (0.60 from one period to the next), so 0.056 is probably too small.
 - **OpenRouter (C5) is descriptive only.** Its open-weight token share rose from **27.1%** to **77.1%** (1 Dec 2025 to 23 Nov 2026), while OpenAI + Anthropic still hold **97.5%** of Ramp token volume. OpenRouter is developer-skewed and Ramp is enterprise; the two samples barely overlap.
 
 ## Deviations from pre-registration
@@ -138,7 +141,7 @@ Caveats on the revision check:
 The study was first written in fed-watchers, without access to this repo's `quick-lookups/README.md` and `RESEARCH_PROTOCOL.md`. On the move it was checked against both. None of the changes below alters the pre-registered verdict.
 
 - **Rule 6, small N.** C3's effective sample is 5.8, below 8, so C3 is a **prior only** and is not counted as a test of the hypothesis. The 23 four-week observations behind it are listed in `data/c3_share_vs_relative_price_4wk.csv`. The C1 small-sample card (4 non-overlapping 13-week windows, all with \|e\| > 1) is also a prior only.
-- **Rule 5, false discovery rate.** Benjamini-Hochberg at q = 0.10 over the four C3 p-values: Newey-West levels 0.093, t-fit levels 0.055, Newey-West differences 0.528, t-fit differences 0.090. **None passes**; the smallest needs 0.025. No other test in this lookup produces a p-value.
+- **Rule 5, false discovery rate.** Benjamini-Hochberg at q = 0.10 over the four C3 p-values: Newey-West levels 0.093, t-fit levels 0.056, Newey-West differences 0.528, t-fit differences 0.163. **None passes**; the smallest needs 0.025. No other test in this lookup produces a p-value.
 - **Rule 1, freeze before results.** The freeze commit lives in fed-watchers (link above), because history was not carried over.
 - **Earlier "not done" items, now resolved.**
   - The MU regime-read results (commit `16e3557`) were already on `main` via PR #28.
