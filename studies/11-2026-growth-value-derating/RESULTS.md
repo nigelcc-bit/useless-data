@@ -1,4 +1,8 @@
+Version: v2, 2026-12-25
+
 # Results: Is the Growth discount real?
+
+**v2 changes the reading of B, not a number or a rule.** The pre-registered rule still returns B supported. The reading is now **INCONCLUSIVE**, because the rule cannot tell inflated earnings from heavy real investment. v2 also splits the 21.1-point fall into its parts and adds start-date caveats to Phase 1. See [`REVISIONS.md`](REVISIONS.md); v1 is in [`versions/v1/`](versions/v1/RESULTS.md).
 
 Pre-registration: [`PREREG.md`](PREREG.md), dated 28 Nov 2026, committed in **d9238e3** before any computation. Run 2026-11-28, seed 7. Nothing here is a trading recommendation.
 
@@ -16,8 +20,9 @@ Decision cells were filled 2026-11-28, after each test ran. The rule text is unc
 ## 1. Verdict box
 
 ```
-VERDICT: B HOLDS (inflated estimates over earnings catch-up) | confidence 50% (was 60%; revised 28 Nov 2026 post-results, see section 9)
-Claim: the 2026 Growth P/E de-rating is earnings-driven, and the earnings are not backed by cash
+pre-registered rule: B supported (inflated estimates over earnings catch-up)
+reading (v2): INCONCLUSIVE | confidence 50% (was 60%; revised 28 Nov 2026 post-results, see section 9). The rule cannot identify the claim
+Claim: the 2026 Growth P/E de-rating is earnings-driven (supported), and the earnings are not backed by cash (inconclusive)
 Method: log identity dln(PE) = dln(Price) - dln(EPS) split into legs (Phase 1); top-15 cash conversion vs revisions (Phase 2A)
 Data: Yardeni digitised fwd P/E + S&P DJI index levels (weekly, 2024-01 to 2026-11-27), SEC XBRL cash flows for the top-15 IVW names, Yahoo consensus snapshot 2026-11-28 | Trials counted: 30
 ```
@@ -84,6 +89,11 @@ The crossing (Growth's P/E falling 46.6 log points more than Value's):
 
 In plain terms, Growth's forward EPS rose about **67%** (a 51.5 log-point rise) while its price barely moved.
 
+**The shares depend on the start date (v2).** They describe the fall from the 31 Oct 2025 peak. Repeating the split for every start week from 3 Jan 2025 (`outputs/v2_start_weeks.csv`):
+- **Earnings-driven:** of the 86 start weeks with a fall of at least 20 log points, 82 are earnings-driven. The other **4 of 86** are the four weeks of August 2026, where the fall is about half price (48% to 54%).
+- **Later starts:** most starts from September 2026 cover a smaller fall and are price-driven. Over all 99 start weeks, 15 are not earnings-driven.
+- **Crossing:** the 66% is for the 31 Oct 2025 start. Across the same 86 weeks the share from faster Growth EPS growth runs from **23% to 116%**.
+
 **Phase 2A, top 15 Growth names, IVW-weighted (weighted mean of company ratios)**
 
 | Metric | Year earlier | Latest | Change | Names | Ratio of weighted sums (robustness) |
@@ -98,7 +108,7 @@ In plain terms, Growth's forward EPS rose about **67%** (a 51.5 log-point rise) 
 | Up vs down revisions, last 30 days (count breadth) | 1,538 up vs 898 down (**+0.263**) | 2,828 vs 2,419 (+0.078) |
 | FY1 consensus change over 90 days, weight-weighted | **+5.3%** (151 names) | +1.4% (428 names) |
 
-**Rule result: B supported.** FCF-minus-SBC / NI fell 21.1pp (more than 15pp) and capex / depreciation is 2.98 (above 2.0). A is **not** supported: the cash-conversion leg fails (-21.1pp against a floor of -10pp), even though breadth is net positive. The biggest drops:
+**Pre-registered rule: B supported. Reading (v2): INCONCLUSIVE**, see section 9. FCF-minus-SBC / NI fell 21.1pp (more than 15pp) and capex / depreciation is 2.98 (above 2.0). A is **not** supported: the cash-conversion leg fails (-21.1pp against a floor of -10pp), even though breadth is net positive. The biggest drops:
 
 | Name | FCF-minus-SBC / NI, year earlier | Latest |
 |---|---|---|
@@ -151,6 +161,22 @@ Phase 2A's B verdict also holds on the ratio-of-sums aggregation (-23.3pp, 3.45x
 **Rival explanation for B:** this is an investment phase, not inflated estimates. Capex at about 3x depreciation lowers free cash flow mechanically while it lasts, even if the earnings behind the estimates are real. The pre-registered rule cannot separate "estimates too high" from "earnings real but reinvested". Separating them needs accruals data, or estimate accuracy over time, which this pack does not contain.
 
 **Rival explanation for Phase 1:** the forward-EPS window roll. As the 12-month forward window moves into 2027, a strong expected growth year enters mechanically. Part of the 95.5% EPS leg may be that roll, not new optimism. The pack does not separate the roll from estimate revisions. The 90-day FY1 change (+5.3% for Growth vs +1.4% for Value) shows revisions did contribute.
+
+### What the 21.1-point fall is made of (v2, 25 Dec 2026)
+
+The metric is (operating cash - capex - stock pay) / net income, so its change splits exactly into three ratios (`src/v2_checks.py`, `outputs/v2_cash_split.csv`):
+
+| Part | Contribution |
+|---|---|
+| Capex rising against profit | **-12.4 points** |
+| Operating cash falling against profit | **-10.3 points** |
+| Stock pay falling against profit | **+1.6 points** |
+| Total | **-21.1 points** |
+
+- **Correction to v1.** The note below says the measure "mechanically falls when capex rises". That is true but covers only part of the fall: **nearly half is operating cash falling against profit**. With only the capex-to-profit ratio changing, the fall is 12.4 points and the 15-point rule does not fire.
+- **The rule can still fire on investment alone.** With only capex dollars changing, and profit, operating cash and stock pay held at year-earlier levels, the measure falls 46.0 points. So a pass cannot identify inflated earnings.
+- **The total is stable, the split is not.** Dropping any one company keeps the total between **-17.2** and **-26.5** points. The split leans on Tesla, whose profit fell: without it, operating cash is -19.8 and capex -2.6. On the ratio of weighted sums, operating cash is -22.5 and capex -5.1.
+- **What this means.** Cash earnings lagging reported profit is a real part of the fall, and it fits inflated earnings, working-capital build and timing alike. This pack cannot separate them. **Reading: INCONCLUSIVE.**
 
 ### Interpretation note (28 Nov 2026, post-results)
 

@@ -103,3 +103,14 @@ def test_published_h4_result_is_a_non_rejection():
     assert row["status"] == "FAIL_TO_REJECT"
     assert float(row["raw_p"]) == pytest.approx(0.17, abs=0.02)
     assert float(row["bh_p"]) > 0.10
+
+
+def test_unrestricted_bootstrap_does_not_offer_a_test_p():
+    """Its p-values over-reject, so the key must say so and never be plain ``p``."""
+    from core.stats.wild_cluster_bootstrap import wild_cluster_bootstrap
+
+    rng = np.random.default_rng(7)
+    X = np.column_stack([np.ones(24), rng.normal(size=24)])
+    out = wild_cluster_bootstrap(rng.normal(size=24), X, np.repeat(np.arange(6), 4), n_boot=19)
+    assert "p" not in out
+    assert out["p_descriptive_not_a_test"].shape == (2,)
