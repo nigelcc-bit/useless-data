@@ -1,6 +1,6 @@
 # Findings: useless-data
 
-Last updated: 2026-12-15
+Last updated: 2026-12-25
 
 Nothing here is a trading recommendation.
 
@@ -412,7 +412,7 @@ Status: complete | Run: 2026-11-17 | Source: README.md
 
 ## studies/2026-11-testing-nasdaq-bear-trap
 
-Status: interim | Run: 2026-11-10 | Source: RESULTS.md
+Status: interim | Run: 2026-12-25 | Source: RESULTS.md
 
 ```yaml
 - id: ud-testing-nasdaq-bear-trap-reclaim-returns
@@ -445,17 +445,18 @@ Status: interim | Run: 2026-11-10 | Source: RESULTS.md
   region: US
   topic: equities
   hypothesis: Broken lows in the Nasdaq and S&P 500 are usually reclaimed within 10 days.
-  verdict: supported
-  finding: On full data, broken lows were usually reclaimed within 10 trading days, 86% of the time for the Nasdaq and 78% for the S&P.
+  verdict: prior-only
+  finding: A base rate, no longer "supported". Broken lows are usually reclaimed within 10 days, but fake price paths with no support levels do it almost as often.
   key_stats:
-    - "Nasdaq 37 of 43 cases"
-    - "S&P 67 of 86 cases"
+    - "Nasdaq 86%, fake paths 79%, p 0.283"
+    - "S&P 78%, fake paths 75%, p 0.487"
   confidence: null
   numbers:
     - "Nasdaq 100: 86% of breaks (37 of 43) were reclaimed within 10 trading days"
-    - "S&P 500: 78% (67 of 86)"
+    - "86% observed, 79% on simulated paths (p 0.283)"
+    - "78% observed, 75% on simulated paths (p 0.487)"
   source_file: studies/2026-11-testing-nasdaq-bear-trap/RESULTS.md
-  run_date: 2026-11-10
+  run_date: 2026-12-25
   valid_until: null
   owner: fx-115
   links_to: [ud-testing-nasdaq-bear-trap-retest-rate]
@@ -466,18 +467,20 @@ Status: interim | Run: 2026-11-10 | Source: RESULTS.md
   region: US
   topic: equities
   hypothesis: After a reclaim, prices usually fall back to test the old low within 60 days.
-  verdict: supported
-  finding: On full data, prices usually closed back below the low of the break within 60 days, 72% of the time for the Nasdaq and 79% for the S&P.
+  verdict: prior-only
+  finding: A base rate, no longer "supported". Retests within 60 days match chance for the Nasdaq. The S&P is above chance on the main test, but that is fragile.
   key_stats:
-    - "Nasdaq 26 of 36 cases with data"
-    - "S&P 53 of 67 cases"
+    - "Nasdaq 72%, fake paths 65%, p 0.399"
+    - "S&P 79%, fake paths 64%, p 0.004"
+    - "S&P p-value rises to 0.140 on another way of building fake paths"
   confidence: null
   numbers:
     - "Nasdaq 72%; S&P 79% within 60 days"
-    - "72% (26 of 36 with data)"
-    - "79% (53 of 67)"
+    - "72% observed, 65% on simulated paths (p 0.399)"
+    - "79% observed, 64% on simulated paths (p 0.004)"
+    - "p runs from 0.004 (block) to 0.140 (gbm)"
   source_file: studies/2026-11-testing-nasdaq-bear-trap/RESULTS.md
-  run_date: 2026-11-10
+  run_date: 2026-12-25
   valid_until: null
   owner: fx-115
   links_to: [ud-testing-nasdaq-bear-trap-reclaim-rate]
@@ -758,7 +761,7 @@ Status: complete | Run: 2026-12-15 | Source: quick-lookups/2026-12-14-oracle-fun
 
 ## studies/11-2026-growth-value-derating
 
-Status: complete | Run: 2026-11-28 | Source: studies/11-2026-growth-value-derating/RESULTS.md
+Status: complete | Run: 2026-12-25 | Source: studies/11-2026-growth-value-derating/RESULTS.md
 
 ```yaml
 - id: ud-growth-value-derating-earnings-driven
@@ -768,15 +771,18 @@ Status: complete | Run: 2026-11-28 | Source: studies/11-2026-growth-value-derati
   topic: equities
   hypothesis: The 2026 fall in the S&P 500 Growth forward P/E was driven by rising forward earnings rather than falling prices.
   verdict: supported
-  finding: Yes, rising earnings forecasts explain 95.5% of the drop from 29.32 to 17.10 times earnings, while Growth stock prices barely moved.
+  finding: Yes, rising forecasts explain 95.5% of the fall from the October 2025 peak. Measured from August 2026, the fall is about half price.
   key_stats:
     - "rising earnings explain 95.5% of the P/E drop"
     - "P/E down from 29.32 to 17.10 between 31 Oct 2025 and 27 Nov 2026"
+    - "4 of 86 start weeks with a 20-point log fall are not earnings-driven"
   confidence: null
   numbers:
     - "account for **95.5%** of the Growth P/E drop from **29.32x** (31 Oct 2025) to **17.10x** (27 Nov 2026)"
+    - "of the 86 start weeks with a fall of at least 20 log points, 82 are earnings-driven"
+    - "The other **4 of 86** are the four weeks of August 2026, where the fall is about half price"
   source_file: studies/11-2026-growth-value-derating/RESULTS.md
-  run_date: 2026-11-28
+  run_date: 2026-12-25
   valid_until: 2027-01-08
   owner: fx-115
   links_to: [ud-growth-value-derating-reshuffle-artefact, ud-growth-value-derating-crossing, ud-growth-value-derating-inflated-estimates]
@@ -808,16 +814,19 @@ Status: complete | Run: 2026-11-28 | Source: studies/11-2026-growth-value-derati
   topic: equities
   hypothesis: Growth fell below Value on P/E mainly because Growth earnings estimates rose faster, not because Growth prices fell.
   verdict: supported
-  finding: Mostly, faster Growth earnings growth explains 66% of the gap that closed, and Value's stronger prices explain 23%.
+  finding: Mostly. From 31 October 2025, faster Growth earnings explain 66% of the gap that closed and stronger Value prices 23%. The shares depend heavily on the start date.
   key_stats:
     - "faster Growth earnings growth explains 66% of the gap"
     - "Value's stronger prices explain 23% of the gap"
+    - "the 66% runs from 23% to 116% across start weeks"
   confidence: null
   numbers:
     - "**66%** from faster Growth EPS growth"
     - "**23%** from Value's price outperforming"
+    - "the 66% is for the 31 Oct 2025 start"
+    - "runs from **23% to 116%**"
   source_file: studies/11-2026-growth-value-derating/RESULTS.md
-  run_date: 2026-11-28
+  run_date: 2026-12-25
   valid_until: 2027-01-08
   owner: fx-115
   links_to: [ud-growth-value-derating-earnings-driven]
@@ -828,20 +837,21 @@ Status: complete | Run: 2026-11-28 | Source: studies/11-2026-growth-value-derati
   region: US
   topic: equities
   hypothesis: The earnings behind the Growth de-rating are inflated, with the biggest Growth companies' cash flow not keeping up with their reported profits.
-  verdict: supported
-  finding: The pre-set test passed because free cash after investment fell, but operating cash still roughly covers profits, so this signals heavy spending, not proven inflated earnings.
+  verdict: inconclusive
+  finding: Inconclusive, was "supported". Cash fell behind profits and the pre-set rule passed, but heavy real investment alone would also pass it, so inflated earnings are not shown.
   key_stats:
     - "free cash after stock pay down 21.1 points, to 39.9% of profits"
+    - "12.4 points from capex, 10.3 from operating cash lagging profit"
     - "operating cash 1.14 times profits, from 1.21"
-    - "capex at 2.98 times depreciation"
   confidence: 50
   numbers:
     - "**61.0%** to **39.9%**"
     - "-21.1pp"
-    - "capex ran at **2.98x** depreciation"
+    - "| Capex rising against profit | **-12.4 points** |"
+    - "| Operating cash falling against profit | **-10.3 points** |"
     - "1.21 to 1.14"
   source_file: studies/11-2026-growth-value-derating/RESULTS.md
-  run_date: 2026-11-28
+  run_date: 2026-12-25
   valid_until: 2027-01-08
   owner: fx-115
   links_to: [ud-growth-value-derating-cash-backed-catch-up]
@@ -989,7 +999,7 @@ Status: complete | Run: 2026-12-15 | Source: quick-lookups/2026-12-15-bank-bear-
 
 ## quick-lookups/2026-12-18-nasdaq-death-cross
 
-Status: complete | Run: 2026-12-17 | Source: RESULT.md
+Status: complete | Run: 2026-12-25 | Source: RESULT.md
 
 ```yaml
 - id: ud-nasdaq-death-cross-vs-matched
@@ -998,17 +1008,20 @@ Status: complete | Run: 2026-12-17 | Source: RESULT.md
   region: US
   topic: equities
   hypothesis: After a Nasdaq-100 death cross, returns are no different from days with the same drawdown and no cross.
-  verdict: supported
-  finding: Supported, since one-year returns were 21.67% after crosses against 19.87% on similar-drawdown days, and none of 20 tests survived correction.
+  verdict: inconclusive
+  finding: Inconclusive, was "supported". No gap was found, but the test catches a 10-point one-year gap only 29.3% of the time, so moderate effects are not ruled out.
   key_stats:
     - "one-year return 21.67% after crosses, 19.87% on matched days"
+    - "one-year gaps not ruled out: -8.3 to +12.3 points"
     - "none of 20 tests significant after correction"
   confidence: null
   numbers:
     - "We get **+21.67%** after crosses against **+19.87%** on matched days, at 252 sessions"
     - "None of the 20 tests survives correction."
+    - "| 10 points | 24.8% | 33.8% | **29.3%** |"
+    - "**-8.3 to +12.3 pts**"
   source_file: quick-lookups/2026-12-18-nasdaq-death-cross/RESULT.md
-  run_date: 2026-12-17
+  run_date: 2026-12-25
   valid_until: null
   owner: fx-115
   links_to: [ud-nasdaq-death-cross-rising-200, ud-nasdaq-death-cross-hiking, ud-nasdaq-death-cross-live-2026]

@@ -188,7 +188,7 @@ def run_primary_episode(g: pd.DataFrame, gics: dict[str, str], seed: int) -> dic
     epb = episode_bootstrap_r2(y, X, n_boot=N_BOOT, seed=seed + 1)
     out["coef"] = {names[i]: float(wcb["beta"][i]) for i in range(len(names))}
     out["se_wild_cluster"] = {names[i]: float(wcb["se"][i]) for i in range(len(names))}
-    out["p_wild_cluster"] = {names[i]: float(wcb["p"][i]) for i in range(len(names))}
+    out["p_wild_cluster"] = {names[i]: float(wcb["p_descriptive_not_a_test"][i]) for i in range(len(names))}
     out["r2"] = float(wcb["r2"])
     out["adj_r2"] = float(epb["adj_r2"])
     out["adj_r2_boot"] = {
@@ -288,7 +288,7 @@ def run_secondary(g: pd.DataFrame, with_ai: bool, gics: dict[str, str], seed: in
         "adj_r2": adj_r2(wcb["r2"], len(design), len(names) - 1),
         "coef": {names[i]: float(wcb["beta"][i]) for i in range(len(names))},
         "se_wild_cluster": {names[i]: float(wcb["se"][i]) for i in range(len(names))},
-        "p_wild_cluster": {names[i]: float(wcb["p"][i]) for i in range(len(names))},
+        "p_wild_cluster": {names[i]: float(wcb["p_descriptive_not_a_test"][i]) for i in range(len(names))},
         "ai_tag": "JUDGMENT_CODED_POST_OUTCOME" if with_ai else None,
         "status": "OK",
     }

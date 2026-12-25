@@ -65,8 +65,8 @@ def wild_cluster_bootstrap(
     unrestricted residuals, and the statistic is the raw coefficient, not a
     t-ratio. Percentile p-values built this way are anti-conservative with few
     clusters or few residual degrees of freedom. A large p is therefore still a
-    non-rejection; a small p is not evidence on its own. For a test, use
-    ``wild_cluster_restricted_wald``.
+    non-rejection; a small p is not evidence on its own, so the key is named
+    ``p_descriptive_not_a_test``. For a test, use ``wild_cluster_restricted_wald``.
     """
     rng = np.random.default_rng(seed)
     beta, resid, r2 = ols(y, X)
@@ -92,7 +92,7 @@ def wild_cluster_bootstrap(
     return {
         "beta": beta,
         "se": se,
-        "p": np.array(pvals),
+        "p_descriptive_not_a_test": np.array(pvals),
         "r2": r2,
         "n_boot": n_boot,
         "n_clusters": g,

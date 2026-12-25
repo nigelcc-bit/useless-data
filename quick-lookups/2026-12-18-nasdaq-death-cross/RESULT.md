@@ -1,4 +1,8 @@
+Version: v2, 2026-12-25
+
 # Nasdaq death cross vs drawdown-matched days (result)
+
+**v2 changes the reading of P2, not a number or a test.** The pre-registered label stays SUPPORTED. The reading is now **INCONCLUSIVE**, because the test would flag a true one-year gap of 10 points only about 29% of the time. See [`REVISIONS.md`](REVISIONS.md); v1 is in [`versions/v1/`](versions/v1/RESULT.md).
 
 Run 17 Dec 2026, data to the 16 Dec 2026 close.
 - **Pre-registration:** [`PREREG.md`](PREREG.md), hash-locked in `121b48a` before any forward return was computed, plus one dated deviation (D1).
@@ -8,7 +12,10 @@ Run 17 Dec 2026, data to the 16 Dec 2026 close.
 Nothing here is a trading recommendation.
 
 ```
-VERDICT P2: SUPPORTED | n = 24 (NDX-21, primary)
+VERDICT P2 | n = 24 (NDX-21, primary)
+pre-registered rule: SUPPORTED
+reading after the power check: INCONCLUSIVE. No gap found; a gap of up to about 10 points either way is not ruled out
+Ruled out at 90% (252 sessions): crosses doing worse than matched days by more than 8.3 points, or better by more than 12.3 points
 Claim: after an NDX death cross, forward returns are not different from drawdown-matched days at 63, 126 and 252 sessions
 Numbers: 63d +5.76% vs +7.12% matched (BH p 0.845); 126d +11.16% vs +10.33% (BH p 0.845); 252d +21.67% vs +19.87% (BH p 0.845)
 Method: entry at close t+1; drawdown-matched pool by 252-session drawdown bucket, days within 21 sessions of any cross excluded; stratified placebo B = 5,000, seed 7, two-sided; BH q = 0.10 over 20 tests
@@ -31,7 +38,7 @@ P1 (replication): 3 of 4 published counts within 2; TheStreet's Composite count 
 P5 (live cross, descriptive): 15 Dec 2026, drawdown -17.6%, 200-day rising (+0.57%), hiking flag on (at the 25bp threshold exactly)
 ```
 
-**Conclusion.** The cross carries no information beyond the drawdown it arrives with.
+**Conclusion.** No sign that the cross carries information beyond the drawdown it arrives with, and not enough data to rule out a moderate effect in either direction.
 - **Returns:** after 24 NDX crosses, returns were within about two percentage points of ordinary days at the same drawdown, at every horizon. None of the 20 tests survives correction.
 - **Darabos claim:** the figure quoted on X (+20.46% after crosses, +20.63% after similar declines) is reproduced in substance. We get **+21.67%** after crosses against **+19.87%** on matched days, at 252 sessions.
 - **What both camps are really arguing about:** the drawdown, not the cross. Ordinary days 15-20% off a high have historically been followed by above-average returns.
@@ -41,6 +48,35 @@ P5 (live cross, descriptive): 15 Dec 2026, drawdown -17.6%, 200-day rising (+0.5
   - Neither is close to significant.
 
 **Rival explanation.** The crosses that went badly (2000, 2008, 2022) were inside bear markets already under way, and matching on drawdown bucket alone does not separate a bear market from a correction. The 25 events also cluster (2000-02, 2008) and overlap at 252 sessions, so the effective n is smaller than 24.
+
+## Power check (v2, 25 Dec 2026)
+
+Descriptive, run after the result was known, by [`power_check.py`](power_check.py). It re-runs no pre-registered test. The plan gave SUPPORTED to any non-rejection, so the question is what the test could have seen.
+
+**1. False alarms: the test is sound.** On 400 price paths rebuilt from shuffled 20-session blocks of real NDX returns, where a cross means nothing, the locked rule says CONTRADICTED **3.5%** of the time.
+
+**2. Detection: only large gaps.** A gap planted in the 252-session return after every cross is flagged this often (400 paths per cell, so each rate is good to roughly 5 points):
+
+| Planted gap (252 sessions) | Crosses better | Crosses worse | Average |
+|---|---|---|---|
+| 5 points | 6.5% | 9.0% | **7.8%** |
+| 10 points | 24.8% | 33.8% | **29.3%** |
+| 15 points | 53.5% | 72.3% | **62.9%** |
+| 20 points | 84.5% | 93.5% | **89.0%** |
+| 25 points | 95.3% | 99.5% | **97.4%** |
+
+With blocks of 252 sessions instead of 20, the false-alarm rate is 0.8% and detection is slightly lower (21.1% at 10 points, 82.3% at 20).
+
+**3. What the data rule out.** Gaps outside these ranges are rejected at the 10% level:
+
+| Horizon | Gap found | 90% range | 90% range, resampling crosses by calendar year |
+|---|---|---|---|
+| 63 sessions | -1.36 pts | -6.1 to +3.4 pts | -5.4 to +2.8 pts |
+| 126 sessions | +0.83 pts | -6.4 to +8.2 pts | -5.7 to +7.3 pts |
+| 252 sessions | +1.80 pts | **-8.3 to +12.3 pts** | -9.2 to +13.0 pts |
+
+- **Limits of the check:** a simulated path replaces the six NDX P2 p-values in the 20-test family. The other 14 are held at their published values, because the paths carry no Composite or fed-funds series.
+- **Files:** `outputs/power_detection.csv`, `outputs/power_range90.csv`, `outputs/power_paths.csv`, `outputs/power_check.json`.
 
 ## Published claims vs our numbers
 
@@ -86,7 +122,7 @@ The brief gave only counts for Costa, AEY and Kev, so their averages and hit rat
 **Further downside (secondary line, NDX-21, not a separate test):**
 - **A further fall of 10% or more within 63 sessions:** **25.0%** of crosses (6 of 24; Beta 90% interval 14.0% to 42.0%), against 21.0% on matched days and 22.3% on any day.
 - **Maximum further drawdown within 126 sessions:** -9.4% after crosses, against -9.5% on matched days.
-- No difference worth the name.
+- No clear difference on 24 events.
 
 ## P3 and P4 groups (n under 10 printed in full)
 
@@ -157,7 +193,7 @@ All three were shallower than today's drawdown, because no past hiking-cycle cro
   - "buy signal" (published base rates);
   - "further downside" (the 2022 parallel, weak breadth).
 - **Both camps cite the same numbers:** the cross arriving after a 15-18% drawdown.
-- **On this evidence the cross itself adds nothing.** So the debate is really about whether this drawdown is a correction or the start of a bear market.
+- **On this evidence the cross shows no effect of its own, though a moderate one is not ruled out (power check).** So the debate is mostly about whether this drawdown is a correction or the start of a bear market.
 - **Not checked here:** positioning, options pricing and breadth. That second-level question is left open.
 
 ## Re-checks (live cross, from the 16 Dec 2026 entry close)
@@ -179,6 +215,7 @@ Dates are counted on the NYSE calendar with these holidays removed: 25 Dec 2026;
 
 ## Limitations
 
+- **Low power:** a true one-year gap of 10 points would be flagged about 29% of the time (power check).
 - **Price index, not total return.**
 - **Overlapping windows:** the 252-session windows of pool days, and of crosses close together, overlap.
 - **Clustering:** crosses cluster in 2000-02 and 2008, so the effective n is below 24.

@@ -1,11 +1,11 @@
 # Testing the Nasdaq "bear trap"
 
 Run: 2026-11-10
-Last updated: 2026-12-01 (live 2026 case scored, FINDINGS brought to full-data verdicts)
+Last updated: 2026-12-25 (v2: Tier 1 A, B and C results entered; reclaim and retest rates relabelled prior only)
 
 Separate study from [`2026-11-flush-or-regime`](../2026-11-flush-or-regime/). Asks whether a failed breakdown of a swing low (a "bear trap" / reclaim) carries forward-return information, and extends that with Tier 1 null / second-sweep / survival / panel tests.
 
-**Status:** interim — Study 1 write-up filed; **Tier 1 runnable code filed; not yet run on full 1950/1985–2026 clean data**. Nothing here is a trading recommendation.
+**Status:** interim — Study 1 write-up filed; **Tier 1 A, B and C run on full data (14 Nov 2026) and scored in [`RESULTS.md`](RESULTS.md) v2**; D has results on disk but is not scored. Nothing here is a trading recommendation.
 
 Slug: `testing-nasdaq-bear-trap`
 
@@ -21,9 +21,9 @@ Governing rules: repository root [`RESEARCH_PROTOCOL.md`](../../RESEARCH_PROTOCO
 
 Full write-up: [`docs/Study1_Bear_Trap_Full_Report.md`](docs/Study1_Bear_Trap_Full_Report.md).
 
-Headline (run 10 Nov 2026; write-up 13 Nov 2026): reclaiming a broken 6-month low is common (~86% Nasdaq / ~78% S&P within 10 days), most reclaims retest, and forward returns after reclaim match drawdown-matched benchmarks (no edge; smallest placebo p = 0.09 across 36 tests).
+Headline (run 10 Nov 2026; write-up 13 Nov 2026): reclaiming a broken 6-month low is common (~86% Nasdaq / ~78% S&P within 10 days, against 79% / 75% on simulated paths with no support levels), most reclaims retest, and forward returns after reclaim match drawdown-matched benchmarks (no edge; smallest placebo p = 0.09 across 36 tests).
 
-## Tier 1 extensions (code filed; full-data run pending)
+## Tier 1 extensions (A, B and C scored in RESULTS.md; D not scored)
 
 | Study | Question | Script |
 |---|---|---|
