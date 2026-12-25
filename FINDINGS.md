@@ -896,15 +896,20 @@ Status: complete | Run: 2026-12-25 | Source: studies/11-2026-growth-value-derati
   region: US
   topic: equities
   hypothesis: Growth's earnings catch-up is backed by cash, with cash conversion holding up and estimate revisions positive.
-  verdict: killed
-  finding: No, revisions were positive, but cash conversion fell 21.1 points, well past the 10-point limit set for this benign reading.
+  verdict: inconclusive
+  finding: Changed from killed. The cash measure falls whenever companies invest more, so it cannot tell cash-backed earnings from inflated ones.
   key_stats:
     - "cash conversion down 21.1 points against a 10-point limit"
+    - "12.4 of those points are capex; without them the fall is 8.7"
+    - "without Tesla the fall apart from capex is 15.3 points"
   confidence: null
   numbers:
     - "-21.1pp against a floor of -10pp"
+    - "A's 10-point limit"
+    - "the fall is 8.7 points** (21.1 minus 12.4)"
+    - "Without Tesla, the fall apart from capex is 15.3 points"
   source_file: studies/11-2026-growth-value-derating/RESULTS.md
-  run_date: 2026-11-28
+  run_date: 2026-12-25
   valid_until: 2027-01-08
   owner: fx-115
   links_to: [ud-growth-value-derating-inflated-estimates]
